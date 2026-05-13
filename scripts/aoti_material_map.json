@@ -1,0 +1,96 @@
+{
+  "buildingRoof": {
+    "0100IR": {
+      "name": "AOTI_0100IR_roof",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1400,
+      "cap": 880,
+      "lambda1": 0.28,
+      "lambda2": 0.0
+    },
+    "default": {
+      "name": "AOTI_roof_default",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1600,
+      "cap": 860,
+      "lambda1": 0.45,
+      "lambda2": 0.0
+    }
+  },
+  "buildingWall": {
+    "0100G1": {
+      "name": "AOTI_0100G1_wall",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1700,
+      "cap": 900,
+      "lambda1": 0.42,
+      "lambda2": 0.0
+    },
+    "default": {
+      "name": "AOTI_wall_default",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1800,
+      "cap": 840,
+      "lambda1": 0.72,
+      "lambda2": 0.0
+    }
+  },
+  "groundSoil": {
+    "000000": {
+      "name": "AOTI_000000_placeholder",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1980,
+      "cap": 820,
+      "lambda1": 1.35,
+      "lambda2": 0.0
+    },
+    "0000GG": {
+      "name": "AOTI_0000GG_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1980,
+      "cap": 820,
+      "lambda1": 1.35,
+      "lambda2": 0.0
+    },
+    "0100ST": {
+      "name": "AOTI_0100ST_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1850,
+      "cap": 900,
+      "lambda1": 0.95,
+      "lambda2": 0.0
+    },
+    "0000AR": {
+      "name": "AOTI_0000AR_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 2100,
+      "cap": 850,
+      "lambda1": 1.6,
+      "lambda2": 0.0
+    },
+    "0100WW": {
+      "name": "AOTI_0100WW_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 2000,
+      "cap": 800,
+      "lambda1": 1.1,
+      "lambda2": 0.0
+    },
+    "0000WW": {
+      "name": "AOTI_0000WW_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1920,
+      "cap": 810,
+      "lambda1": 1.25,
+      "lambda2": 0.0
+    },
+    "default": {
+      "name": "AOTI_ground_default",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1980,
+      "cap": 820,
+      "lambda1": 1.35,
+      "lambda2": 0.0
+    }
+  }
+}

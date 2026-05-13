@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.2                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant/ground";
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// AOTI sync (multi solid): soil IDs on ground cells=['0000AR', '0000GG', '0000WW', '0100ST', '0100WW']
+// cellZones: ground_soil_* (assign_solid_material_zones.py)
+// AOTI sync: dominantSoilProfiles=[('000000', 21025), ('0000GG', 6845), ('0100ST', 3918), ('0000AR', 1313)]
+buildingMaterials
+(
+    {
+        name    ground_soil_0000AR;
+        buildingMaterialModel HamstadConcrete;
+        rho     2100;
+        cap     850;
+        lambda1    1.6;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+    {
+        name    ground_soil_0000GG;
+        buildingMaterialModel HamstadConcrete;
+        rho     1980;
+        cap     820;
+        lambda1    1.35;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+    {
+        name    ground_soil_0000WW;
+        buildingMaterialModel HamstadConcrete;
+        rho     1920;
+        cap     810;
+        lambda1    1.25;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+    {
+        name    ground_soil_0100ST;
+        buildingMaterialModel HamstadConcrete;
+        rho     1850;
+        cap     900;
+        lambda1    0.95;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+    {
+        name    ground_soil_0100WW;
+        buildingMaterialModel HamstadConcrete;
+        rho     2000;
+        cap     800;
+        lambda1    1.1;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+);
+
+// ************************************************************************* //

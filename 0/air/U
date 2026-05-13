@@ -1,0 +1,83 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.4.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0/air";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// AOTI-aligned inflow from NE: ENVI reference value at z=2 m.
+Uinlet          (-0.4382 -0.6295 0);
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform $Uinlet; 
+
+boundaryField
+{
+
+    
+    buildings
+    {
+        type            fixedValue;
+        value           uniform (0 0 0);
+    }
+
+    
+    east
+    {
+        type            fixedValue;
+        value           uniform $Uinlet;
+    }
+
+    
+    ground
+    {
+        type            fixedValue;
+        value           uniform (0 0 0);
+    }
+
+    
+    north
+    {
+        type            fixedValue;
+        value           uniform $Uinlet;
+    }
+
+    
+    south
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform $Uinlet;
+    }
+
+    
+    top
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform $Uinlet;
+    }
+    trees
+    {
+        type            zeroGradient;
+    }
+
+    
+    west
+    {
+        type            pressureInletOutletVelocity;
+        value           uniform $Uinlet;
+    }
+}
+
+
+// ************************************************************************* //

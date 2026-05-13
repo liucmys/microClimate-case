@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      viewFactorsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+writeFacesAgglomeration   true;
+writeViewFactorMatrix     false;
+
+debug                     0;
+dumpRays                  false;
+
+maxDynListLength 500000000;
+
+skyPosVector    (0 0 1);
+
+west
+{
+    nFacesInCoarsestLevel     2000;
+    featureAngle              10;
+}
+east
+{
+    nFacesInCoarsestLevel     2000;
+    featureAngle              10;
+}
+north
+{
+    nFacesInCoarsestLevel     2000;
+    featureAngle              10;
+}
+south
+{
+    nFacesInCoarsestLevel     2000;
+    featureAngle              10;
+}
+top
+{
+    nFacesInCoarsestLevel     5000;
+    featureAngle              10;
+}
+ground
+{
+    nFacesInCoarsestLevel     60000;
+    featureAngle              10;
+}
+buildings
+{
+    nFacesInCoarsestLevel     100000;
+    featureAngle              10;
+}
+trees
+{
+    nFacesInCoarsestLevel     30000;
+    featureAngle              150;
+}
+
+// ************************************************************************* //

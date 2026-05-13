@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.2                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant/buildings";
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// AOTI sync (multi solid): BuildingWallMaterial=0100G1, BuildingRoofMaterial=0100IR
+// cellZones: buildings_wall, buildings_roof (assign_solid_material_zones.py)
+// AOTI sync: dominantSoilProfiles=[('000000', 21025), ('0000GG', 6845), ('0100ST', 3918), ('0000AR', 1313)]
+buildingMaterials
+(
+    {
+        name    buildings_wall;
+        buildingMaterialModel Hamstad5Brick;
+        rho     1700;
+        cap     900;
+        lambda1    0.42;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+    {
+        name    buildings_roof;
+        buildingMaterialModel Hamstad5Brick;
+        rho     1400;
+        cap     880;
+        lambda1    0.28;    //lambda = lambda1 + ws*lambda2
+        lambda2    0.0;
+    }
+);
+
+// ************************************************************************* //

@@ -1,0 +1,136 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// AOTI reference domain
+// Buildings STL: x=[92,516] y=[88,908] z=[0,48]
+// Trees STL:    x=[46,523] y=[17,962] z=[2,8]
+// Domain: x=[0,535] y=[0,1000] z=[-4,1080.39]
+
+xMin  0.0;
+xMax  535.0;
+yMin  0.0;
+yMax  1000.0;
+zMin  -4.0;
+zMax  1080.390043;
+xCells  54;
+yCells  100;
+zCellsAbove  22;
+
+convertToMeters 1;
+
+vertices
+(
+    ($xMin $yMin $zMin) // 0
+    ($xMax $yMin $zMin) // 1
+    ($xMax $yMax $zMin) // 2
+    ($xMin $yMax $zMin) // 3
+    ($xMin $yMin 0.0)   // 4
+    ($xMax $yMin 0.0)   // 5
+    ($xMax $yMax 0.0)   // 6
+    ($xMin $yMax 0.0)   // 7
+    ($xMin $yMin $zMax) // 8
+    ($xMax $yMin $zMax) // 9
+    ($xMax $yMax $zMax) // 10
+    ($xMin $yMax $zMax) // 11
+);
+
+blocks
+(
+    // Underground block: z=[-4, 0], 1 cell
+    hex (0 1 2 3 4 5 6 7)
+    (
+        $xCells
+        $yCells
+        1
+    )
+    simpleGrading (1 1 1)
+
+    // Above-ground block: z=[0, zMax], 22 cells, geometric grading
+    hex (4 5 6 7 8 9 10 11)
+    (
+        $xCells
+        $yCells
+        $zCellsAbove
+    )
+    simpleGrading (1 1 46.005120)
+);
+
+edges
+(
+);
+
+boundary
+(
+    west
+    {
+        type patch;
+        faces
+        (
+            (0 3 7 4)   // block 0 west
+            (4 7 11 8)   // block 1 west
+        );
+    }
+
+    east
+    {
+        type patch;
+        faces
+        (
+            (1 5 6 2)   // block 0 east
+            (5 9 10 6)   // block 1 east
+        );
+    }
+
+    north
+    {
+        type patch;
+        faces
+        (
+            (3 2 6 7)   // block 0 north
+            (7 6 10 11)  // block 1 north
+        );
+    }
+
+    south
+    {
+        type patch;
+        faces
+        (
+            (0 4 5 1)   // block 0 south
+            (4 8 9 5)   // block 1 south
+        );
+    }
+
+    ground
+    {
+        type wall;
+        faces
+        (
+            (0 1 2 3)   // block 0 bottom at z=-4
+        );
+    }
+
+    top
+    {
+        type patch;
+        faces
+        (
+            (8 9 10 11)  // block 1 top at z=zMax
+        );
+    }
+);
+
+// ************************************************************************* //

@@ -1,0 +1,296 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+set -e
+
+[ -z "${WM_PROJECT_DIR}" ] && source "$HOME/OpenFOAM/OpenFOAM-12/etc/bashrc"
+. "${WM_PROJECT_DIR}/bin/tools/RunFunctions"
+
+# ------------------------------------------------------------------
+# Utility: run snappyHexMesh in parallel on current constant/polyMesh
+# ------------------------------------------------------------------
+run_snappy_parallel() {
+    tag="$1"
+    dict="$2"
+    np="${SNAPPY_NPROCS:-}"
+    if [ -z "$np" ]; then
+        np=$(awk '/^[[:space:]]*numberOfSubdomains[[:space:]]+/ {gsub(";", "", $2); print $2; exit}' system/decomposeParDict)
+    fi
+    [ -z "$np" ] && np=8
+
+    if ! command -v mpirun >/dev/null 2>&1; then
+        echo "ERROR: mpirun not found, cannot run snappyHexMesh in parallel"
+        return 1
+    fi
+
+    echo "Running snappyHexMesh (${tag}) in parallel with ${np} ranks"
+    cp "$dict" system/snappyHexMeshDict
+    decomposePar -force -constant > "log.decomposePar.${tag}" 2>&1
+    mpirun -np "$np" snappyHexMesh -parallel -overwrite > "log.snappyHexMesh.${tag}" 2>&1
+    reconstructPar -constant -noFields -noLagrangian -noSets > "log.reconstructPar.${tag}" 2>&1
+    rm -rf processor*
+}
+
+# ------------------------------------------------------------------
+# Utility: extrudeMesh-based region creation (buildings/ground)
+# ------------------------------------------------------------------
+run_extrude_region() {
+    region="$1"
+    echo "Creating mesh for ${region} region"
+    cp -r constant/polyMesh.bckp constant/polyMesh
+    cp "system/${region}/extrudeMeshDict_${region}_layer1" system/extrudeMeshDict
+    extrudeMesh > "log.extrudeMesh.${region}1" 2>&1
+
+    cp "system/${region}/extrudeMeshDict_${region}_layer2" system/extrudeMeshDict
+    extrudeMesh > "log.extrudeMesh.${region}2" 2>&1
+    mv constant/polyMesh/sets/addedCells.gz "constant/polyMesh/sets/addedCells_layer2.gz" 2>/dev/null || true
+    mv constant/polyMesh/sets/addedCells "constant/polyMesh/sets/addedCells_layer2" 2>/dev/null || true
+
+    rm -rf "constant/${region}/polyMesh"
+    mv constant/polyMesh "constant/${region}/"
+    createPatch -region "${region}" -overwrite > "log.createPatch.${region}" 2>&1
+    changeDictionary -region "${region}" > "log.changeDictionary.${region}" 2>&1
+    topoSet -region "${region}" > "log.topoSet.${region}" 2>&1
+}
+
+# ------------------------------------------------------------------
+# Utility: optional minimal STL mode for quick diagnosis
+# ------------------------------------------------------------------
+stl_backup_dir=""
+
+_backup_and_swap_stl() {
+    local orig="$1" replacement="$2"
+    if [ -f "$orig" ] && [ -f "$replacement" ]; then
+        mv "$orig" "$stl_backup_dir/"
+        cp "$replacement" "$orig"
+    else
+        echo "WARNING: STL switch for $(basename "$orig") skipped (required files missing)"
+    fi
+}
+
+enable_minimal_stl_mode() {
+    mode="${STL_DEBUG_MODE:-FULL}"
+    if [ "$mode" != "MINIMAL" ]; then
+        return 0
+    fi
+
+    echo "STL_DEBUG_MODE=MINIMAL: switching to simplified buildings+vegetation STL set"
+    stl_backup_dir="constant/triSurface.__backup_minimal.$$"
+    mkdir -p "$stl_backup_dir"
+
+    local minimal_buildings_stl="${MINIMAL_BUILDINGS_STL:-constant/triSurface/buildings_repaired_clean.stl}"
+    _backup_and_swap_stl constant/triSurface/buildings_repaired.stl "$minimal_buildings_stl"
+    _backup_and_swap_stl constant/triSurface/trees_simplified.stl constant/triSurface/trees.stl
+}
+
+restore_stl_mode() {
+    if [ -z "$stl_backup_dir" ] || [ ! -d "$stl_backup_dir" ]; then
+        return 0
+    fi
+    if [ -f "$stl_backup_dir/buildings_repaired.stl" ]; then
+        mv "$stl_backup_dir/buildings_repaired.stl" constant/triSurface/buildings_repaired.stl
+    fi
+    if [ -f "$stl_backup_dir/trees_simplified.stl" ]; then
+        mv "$stl_backup_dir/trees_simplified.stl" constant/triSurface/trees_simplified.stl
+    fi
+    rm -rf "$stl_backup_dir"
+}
+
+trap restore_stl_mode EXIT
+
+# ------------------------------------------------------------------
+# Load shared configuration
+# ------------------------------------------------------------------
+if [ -f "./case_config.env" ]; then
+    . ./case_config.env
+else
+    echo "ERROR: case_config.env not found"
+    exit 1
+fi
+
+: "${START_TIME:?START_TIME must be set in case_config.env}"
+
+GROUND_LAYERS="${GROUND_LAYERS:-2}"
+
+if [ -z "${Z_OFFSET+x}" ]; then
+  Z_OFFSET=$(
+    python3 - <<'PY'
+import re
+from pathlib import Path
+txt = Path("system/blockMeshDict").read_text(encoding="utf-8", errors="replace")
+m = re.search(r"\bzMin\s+([-\d.eE+]+)\s*;", txt)
+if not m:
+    raise SystemExit("ERROR: cannot find zMin in system/blockMeshDict")
+print(m.group(1))
+PY
+  )
+fi
+
+echo "Mesh generation: blockMesh -> snappyHexMesh (air/veg) -> extrudeMesh (buildings/ground)"
+enable_minimal_stl_mode
+
+# ------------------------------------------------------------------
+# 1) Background mesh
+# ------------------------------------------------------------------
+blockMesh > log.blockMesh 2>&1
+cp -r constant/polyMesh constant/polyMesh.bckp
+
+echo "Generating constant/triSurface/ground.obj from blockMeshDict extents"
+python3 scripts/generate_ground_obj_from_blockmesh.py \
+    --blockMeshDict system/blockMeshDict \
+    --outObj constant/triSurface/ground.obj \
+    --z 0 > log.generate_ground_obj 2>&1
+
+# ------------------------------------------------------------------
+# 2) Surface features for snappyHexMesh
+# ------------------------------------------------------------------
+if command -v surfaceFeatures >/dev/null 2>&1; then
+    surfaceFeatures > log.surfaceFeatures 2>&1
+elif command -v surfaceFeatureExtract >/dev/null 2>&1; then
+    surfaceFeatureExtract > log.surfaceFeatures 2>&1
+else
+    echo "WARNING: surfaceFeatures/surfaceFeatureExtract not found"
+fi
+
+# ------------------------------------------------------------------
+# 3) Air region: snappyHexMesh on background mesh
+# ------------------------------------------------------------------
+echo "Creating air region with snappyHexMesh"
+run_snappy_parallel air system/snappyHexMeshDict.air
+
+rm -rf constant/air/polyMesh
+mv constant/polyMesh constant/air/
+topoSet -dict system/air/topoSetDict -region air > log.topoSet.air 2>&1
+changeDictionary -region air > log.changeDictionary.air 2>&1
+
+# ------------------------------------------------------------------
+# 4) Vegetation region: snappyHexMesh on background mesh
+# ------------------------------------------------------------------
+echo "Creating vegetation region with snappyHexMesh"
+cp -r constant/polyMesh.bckp constant/polyMesh
+run_snappy_parallel veg system/snappyHexMeshDict.veg
+
+rm -rf constant/vegetation/polyMesh
+mv constant/polyMesh constant/vegetation/
+createPatch -region vegetation -overwrite > log.createPatch.veg 2>&1
+changeDictionary -region vegetation > log.changeDictionary.veg 2>&1
+
+echo "Exporting air patch surfaces for solid-region extrusion"
+python3 scripts/export_patch_surface_obj.py \
+    --polyMesh constant/air/polyMesh \
+    --patch buildings \
+    --out constant/triSurface/buildings_from_air_patch.obj \
+    > log.export_patch_surface.buildings 2>&1
+python3 scripts/export_patch_surface_obj.py \
+    --polyMesh constant/air/polyMesh \
+    --patch ground \
+    --out constant/triSurface/ground_from_air_patch.obj \
+    > log.export_patch_surface.ground 2>&1
+
+if [ "${MESH_DEBUG_STAGE:-full}" = "airveg" ]; then
+    echo "MESH_DEBUG_STAGE=airveg: stop after air+vegetation mesh generation"
+    rm -rf constant/polyMesh.bckp
+    echo "Allprepare completed successfully (air+veg debug stage)."
+    exit 0
+fi
+
+# ------------------------------------------------------------------
+# 5) Buildings and ground regions: extrudeMesh layers
+# ------------------------------------------------------------------
+run_extrude_region buildings
+run_extrude_region ground
+
+rm -rf constant/polyMesh.bckp
+
+# ------------------------------------------------------------------
+# 6) Prepare initial fields for all regions
+# ------------------------------------------------------------------
+echo "Preparing initial fields"
+
+mkdir -p 0/vegetation
+for f in 0/vegetation.bckp/*; do
+    [ -f "$f" ] && cp -f "$f" 0/vegetation/ 2>/dev/null || true
+done
+
+echo "Aligning 0/ boundaryField patches with mesh boundaries"
+python3 scripts/align_field_patches.py --case . --start-time "$START_TIME" --fix-all > log.align_field_patches 2>&1
+
+# ------------------------------------------------------------------
+# 7) Sync AOTI parameters + assign solid material cellZones
+# ------------------------------------------------------------------
+echo "Running: sync_aoti_parameters.py ..."
+set +e
+python3 scripts/sync_aoti_parameters.py \
+    --case . \
+    --inx "$AOTI_INX" \
+    --edb "$AOTI_EDB" \
+    --treeList "$AOTI_TREE_LIST" \
+    --vegList "$AOTI_VEG_LIST" \
+    --zOffset "$Z_OFFSET" \
+    $( [ "${STACK_STRUCTURES_ON_GROUND:-1}" = "1" ] && echo "--stackStructuresOnGround" ) \
+    > log.sync_aoti_parameters 2>&1; ec=$?
+set -e
+echo "sync_aoti_parameters.py done (exit=$ec)"
+if [ -f constant/aoti_parameter_sync.json ]; then
+    echo "  -> constant/aoti_parameter_sync.json created"
+else
+    echo "  WARNING: constant/aoti_parameter_sync.json not found"
+fi
+
+echo "Running: assign_solid_material_zones.py ..."
+set +e
+python3 scripts/assign_solid_material_zones.py \
+    --case . \
+    --inx "$INX" \
+    --edx "$AT_EDX" \
+    --vegList "$VEG_LIST" \
+    --nx "$NX" --ny "$NY" --nz "$NZ" \
+    --dx "${DX_REF:-$VOXEL_RES}" --dy "${DY_REF:-$VOXEL_RES}" --dz "$DZ_REF" \
+    --inDx 4.0 --inDy 4.0 --inDz 4.0 \
+    --groundLayers "$GROUND_LAYERS" \
+    --crownRadiusCells "$CROWN_RADIUS_CELLS" \
+    --crownHeightCells "$CROWN_HEIGHT_CELLS" \
+    --zTopMode value \
+    --zOffset "$Z_OFFSET" \
+    $( [ "${STACK_STRUCTURES_ON_GROUND:-1}" = "1" ] && echo "--stackStructuresOnGround" ) \
+    > log.assign_solid_material_zones 2>&1; ec=$?
+set -e
+echo "assign_solid_material_zones.py done (exit=$ec)"
+if [ -f constant/solid_material_zones_meta.json ]; then
+    echo "  -> constant/solid_material_zones_meta.json created"
+else
+    echo "  WARNING: constant/solid_material_zones_meta.json not found"
+fi
+
+for region in buildings ground; do
+    if ! [ -f "constant/${region}/polyMesh/cellZones.gz" ] && ! [ -f "constant/${region}/polyMesh/cellZones" ]; then
+        echo "ERROR: material cellZones missing for ${region} after assign_solid_material_zones.py"
+        echo "Check log.assign_solid_material_zones and ENVI input consistency."
+        exit 1
+    fi
+done
+
+# ------------------------------------------------------------------
+# 8) Set LAD values for air region
+# ------------------------------------------------------------------
+echo "Setting LAD values"
+
+if [ ! -f 0/air/LAD ] && [ ! -f 0/air/LAD.gz ] && [ -f 0/air.bckp/LAD ]; then
+    cp 0/air.bckp/LAD 0/air/LAD
+fi
+python3 scripts/align_field_patches.py --field 0/air/LAD --boundary constant/air/polyMesh/boundary --lad
+
+topoSet -region air > log.topoSet.air.lad 2>&1
+mkdir -p "$START_TIME/air"
+cp 0/air/LAD "$START_TIME/air/LAD" 2>/dev/null || true
+setFields -region air > log.setFields.air 2>&1
+
+# Optional: parallel radiation smoke (decomposePar veg + parallel faceAgglomerate trial)
+if [ "${SMOKE_PARALLEL_RADIATION:-0}" = "1" ]; then
+    echo "SMOKE_PARALLEL_RADIATION=1: running scripts/smoke_parallel_radiation.sh"
+    bash scripts/smoke_parallel_radiation.sh >> log.smoke_parallel_radiation.Allprepare 2>&1 || \
+        echo "WARNING: smoke_parallel_radiation failed (see log.smoke_parallel_radiation.Allprepare)" >&2
+fi
+
+echo "Allprepare completed successfully."
+
+# ----------------------------------------------------------------- end-of-file

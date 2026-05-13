@@ -1,0 +1,25 @@
+{
+  "buildings": {
+    "nCells": 706874,
+    "nWall": 694664,
+    "nRoof": 12210
+  },
+  "ground": {
+    "nCells": 181200,
+    "soilZoneCells": {
+      "ground_soil_0000GG": 155506,
+      "ground_soil_0100ST": 15470,
+      "ground_soil_0000AR": 8780,
+      "ground_soil_0100WW": 939,
+      "ground_soil_0000WW": 505
+    }
+  },
+  "fallbackSoilId": "0000GG",
+  "soilIdsUsedOnGround": [
+    "0000AR",
+    "0000GG",
+    "0000WW",
+    "0100ST",
+    "0100WW"
+  ]
+}

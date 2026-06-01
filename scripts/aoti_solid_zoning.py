@@ -198,6 +198,90 @@ def compute_cell_centers(poly_mesh_dir: Path) -> List[Tuple[float, float, float]
     return [(float(c[0]), float(c[1]), float(c[2])) for c in cell_centers]
 
 
+def compute_cell_z_extents(poly_mesh_dir: Path) -> Tuple[np.ndarray, np.ndarray]:
+    """Return per-cell (z_min, z_max) from polyMesh points/faces/owner."""
+    import gzip
+    import numpy as np
+
+    def _read_of(fp: Path) -> str:
+        if fp.suffix == ".gz":
+            with gzip.open(fp, "rt", encoding="ascii", errors="replace") as f:
+                return f.read()
+        return fp.read_text(encoding="ascii", errors="replace")
+
+    def _parse_vector_list(raw: str):
+        m = re.search(r"(\d+)\s*\n\s*\(", raw)
+        if not m:
+            raise ValueError("Cannot parse vector list")
+        n = int(m.group(1))
+        start = raw.find("(", m.start()) + 1
+        depth = 1
+        end = start
+        for i in range(start, len(raw)):
+            if raw[i] == "(":
+                depth += 1
+            elif raw[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    end = i
+                    break
+        body = raw[start:end]
+        body_clean = body.replace("\n", " ").replace("(", "").replace(")", "")
+        vals = [float(x) for x in body_clean.split() if x]
+        return np.array(vals, dtype=np.float64).reshape(n, 3)
+
+    def _extract_list_body(raw: str) -> Tuple[int, str]:
+        m = re.search(r"\n\s*(\d+)\s*\n", raw)
+        if not m:
+            raise ValueError("Cannot parse list count")
+        n = int(m.group(1))
+        open_idx = raw.find("(", m.end())
+        depth = 0
+        close_idx = -1
+        for i in range(open_idx, len(raw)):
+            if raw[i] == "(":
+                depth += 1
+            elif raw[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    close_idx = i
+                    break
+        return n, raw[open_idx + 1 : close_idx]
+
+    def _parse_label_list(raw: str) -> List[int]:
+        n, body_raw = _extract_list_body(raw)
+        vals = [int(x) for x in re.findall(r"-?\d+", body_raw.strip())]
+        if len(vals) != n:
+            raise ValueError(f"label list size {len(vals)} != {n}")
+        return vals
+
+    def _parse_face_list(raw: str) -> List[List[int]]:
+        n, body = _extract_list_body(raw)
+        faces: List[List[int]] = []
+        for fm in re.finditer(r"(\d+)\s*\(([^)]*)\)", body):
+            n_pts = int(fm.group(1))
+            ids = [int(x) for x in re.findall(r"-?\d+", fm.group(2))]
+            if len(ids) == n_pts:
+                faces.append(ids)
+        if len(faces) != n:
+            raise ValueError(f"face list size {len(faces)} != {n}")
+        return faces
+
+    points = _parse_vector_list(_read_of(poly_mesh_dir / "points.gz"))
+    faces = _parse_face_list(_read_of(poly_mesh_dir / "faces.gz"))
+    owner = _parse_label_list(_read_of(poly_mesh_dir / "owner.gz"))
+
+    n_cells = max(owner) + 1
+    z_min = np.full(n_cells, np.inf, dtype=np.float64)
+    z_max = np.full(n_cells, -np.inf, dtype=np.float64)
+    for face_idx, pt_ids in enumerate(faces):
+        cell_id = owner[face_idx]
+        zs = points[pt_ids, 2]
+        z_min[cell_id] = min(z_min[cell_id], float(zs.min()))
+        z_max[cell_id] = max(z_max[cell_id], float(zs.max()))
+    return z_min, z_max
+
+
 def xyz_to_ijk(
     x: float,
     y: float,
@@ -209,20 +293,20 @@ def xyz_to_ijk(
     dy: float,
     dz: float,
     mirror_y: bool,
-    z_offset: float,
     z_edges: List[float] | None = None,
 ) -> Tuple[int, int, int]:
     """Map world XYZ coordinate to coarse grid (i,j,k) indices.
 
     Returns (i,j,k) clamped to valid range. Negative coords map to 0.
+    Domain ground is at z=0.
     """
     i = max(0, min(int(x / dx), nx - 1))
     j_raw = max(0, min(int(y / dy), ny - 1))
     j = (ny - 1 - j_raw) if mirror_y else j_raw
     if z_edges:
-        k = max(0, min(int(__import__('bisect').bisect_right(z_edges, z + z_offset) - 1), nz - 1))
+        k = max(0, min(int(__import__('bisect').bisect_right(z_edges, z) - 1), nz - 1))
     else:
-        k = max(0, min(int((z + z_offset) / dz), nz - 1))
+        k = max(0, min(int(z / dz), nz - 1))
     return i, j, k
 
 
@@ -237,11 +321,10 @@ def xyz_to_global_label(
     dy: float,
     dz: float,
     mirror_y: bool,
-    z_offset: float,
     z_edges: List[float] | None = None,
 ) -> int:
     """Convert world XYZ to equivalent voxel global cell label."""
-    i, j, k = xyz_to_ijk(x, y, z, nx, ny, nz, dx, dy, dz, mirror_y, z_offset, z_edges)
+    i, j, k = xyz_to_ijk(x, y, z, nx, ny, nz, dx, dy, dz, mirror_y, z_edges)
     return i + nx * j + nx * ny * k
 
 
@@ -255,7 +338,6 @@ def building_column_top_k(
     ztop_coarse: List[List[float]],
     mirror_y: bool,
     z_top_mode: str,
-    z_offset: float = 0.0,
     ground_layers: int = 0,
     stack_structures_on_ground: bool = False,
     z_edges: List[float] | None = None,
@@ -265,12 +347,11 @@ def building_column_top_k(
     if z <= 0:
         return None
     H = z if z_top_mode == "value" else z * dz
+    k_base = 0
     if z_edges:
-        k_base = max(0, min(bisect.bisect_right(z_edges, z_offset) - 1, nz - 1))
         k_struct = min(nz - 1, k_base + max(0, ground_layers)) if stack_structures_on_ground else k_base
         z_base = float(z_edges[k_struct]) if k_struct < len(z_edges) else float(z_edges[-1])
     else:
-        k_base = max(0, min(int(math.floor(z_offset / dz)), nz - 1))
         k_struct = min(nz - 1, k_base + max(0, ground_layers)) if stack_structures_on_ground else k_base
         z_base = float(k_struct) * float(dz)
     H_top = z_base + H
@@ -321,7 +402,6 @@ def compute_voxel_region_sets(
     crown_radius: int,
     crown_height: int,
     z_top_mode: str,
-    z_offset: float = 0.0,
     stack_structures_on_ground: bool = False,
     z_edges: List[float] | None = None,
 ) -> Tuple[Set[int], Set[int], List[List[float]], List[List[str]]]:
@@ -337,12 +417,11 @@ def compute_voxel_region_sets(
         out_dx=out_dx,
         out_dy=out_dy,
     )
+    k_base = 0
     if z_edges:
-        k_base = max(0, min(bisect.bisect_right(z_edges, z_offset) - 1, nz - 1))
         k_struct = min(nz - 1, k_base + max(0, ground_layers)) if stack_structures_on_ground else k_base
         z_base_structures = float(z_edges[k_struct]) if k_struct < len(z_edges) else float(z_edges[-1])
     else:
-        k_base = max(0, min(int(math.floor(z_offset / out_dz)), nz - 1))
         k_struct = min(nz - 1, k_base + max(0, ground_layers)) if stack_structures_on_ground else k_base
         z_base_structures = float(k_struct) * float(out_dz)
     bld = vsr.building_cells(
@@ -395,7 +474,6 @@ def classify_buildings_wall_roof(
     ztop_coarse: List[List[float]],
     mirror_y: bool,
     z_top_mode: str,
-    z_offset: float = 0.0,
     ground_layers: int = 0,
     stack_structures_on_ground: bool = False,
     z_edges: List[float] | None = None,
@@ -416,7 +494,6 @@ def classify_buildings_wall_roof(
             ztop_coarse,
             mirror_y,
             z_top_mode,
-            z_offset=z_offset,
             ground_layers=ground_layers,
             stack_structures_on_ground=stack_structures_on_ground,
             z_edges=z_edges,

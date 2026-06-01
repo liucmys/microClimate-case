@@ -1,0 +1,6 @@
+{
+  "boundaryForcingSec": 28800,
+  "boundaryInflow": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inflow/Inflow_AOTI8-5.5_2024-11-09_07.59.59.Inflow1D",
+  "boundaryProfileRows": 55,
+  "forcingTables": "0/air/Tambient,wambient,cloudCover"
+}

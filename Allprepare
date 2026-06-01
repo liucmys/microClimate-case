@@ -1,5 +1,11 @@
 #!/bin/sh
 cd "${0%/*}" || exit 1
+# Clean stale snappy auxiliary fields from previous runs
+for td in 0 25200; do
+    for fld in cellLevel pointLevel nSurfaceLayers thickness thicknessFraction cellToRegion; do
+        rm -f "${td}/${fld}" "${td}/${fld}.gz" "${td}/air/${fld}" "${td}/air/${fld}.gz" "${td}/vegetation/${fld}" "${td}/vegetation/${fld}.gz" "${td}/buildings/${fld}" "${td}/buildings/${fld}.gz" "${td}/ground/${fld}" "${td}/ground/${fld}.gz" 2>/dev/null
+    done
+done
 set -e
 
 [ -z "${WM_PROJECT_DIR}" ] && source "$HOME/OpenFOAM/OpenFOAM-12/etc/bashrc"
@@ -15,7 +21,7 @@ run_snappy_parallel() {
     if [ -z "$np" ]; then
         np=$(awk '/^[[:space:]]*numberOfSubdomains[[:space:]]+/ {gsub(";", "", $2); print $2; exit}' system/decomposeParDict)
     fi
-    [ -z "$np" ] && np=8
+    [ -z "$np" ] && np=32
 
     if ! command -v mpirun >/dev/null 2>&1; then
         echo "ERROR: mpirun not found, cannot run snappyHexMesh in parallel"
@@ -108,28 +114,22 @@ else
 fi
 
 : "${START_TIME:?START_TIME must be set in case_config.env}"
+: "${INIT_PROFILE_FILE:?INIT_PROFILE_FILE must be set in case_config.env}"
+: "${CANOPY_MODEL_FILE:?CANOPY_MODEL_FILE must be set in case_config.env}"
+: "${CANOPY_LAYOUT_FILE:?CANOPY_LAYOUT_FILE must be set in case_config.env}"
+BOUNDARY_PROFILE_FILE="${BOUNDARY_PROFILE_FILE:-$INIT_PROFILE_FILE}"
 
 GROUND_LAYERS="${GROUND_LAYERS:-2}"
-
-if [ -z "${Z_OFFSET+x}" ]; then
-  Z_OFFSET=$(
-    python3 - <<'PY'
-import re
-from pathlib import Path
-txt = Path("system/blockMeshDict").read_text(encoding="utf-8", errors="replace")
-m = re.search(r"\bzMin\s+([-\d.eE+]+)\s*;", txt)
-if not m:
-    raise SystemExit("ERROR: cannot find zMin in system/blockMeshDict")
-print(m.group(1))
-PY
-  )
-fi
+CASE_INPUT_REF_DIR="constant/case_inputs/reference"
+CASE_REF_INX="${CASE_INPUT_REF_DIR}/AOTI.INX"
+CASE_REF_EDX="${CASE_INPUT_REF_DIR}/AT_initialisation.EDX"
+CASE_REF_VEG_LIST="${CASE_INPUT_REF_DIR}/vegetation_static"
 
 echo "Mesh generation: blockMesh -> snappyHexMesh (air/veg) -> extrudeMesh (buildings/ground)"
 enable_minimal_stl_mode
 
 # ------------------------------------------------------------------
-# 1) Background mesh
+# 1) Background mesh (static system/blockMeshDict: 1 block, 22 z-cells, 1.2 grading)
 # ------------------------------------------------------------------
 blockMesh > log.blockMesh 2>&1
 cp -r constant/polyMesh constant/polyMesh.bckp
@@ -215,34 +215,31 @@ echo "Aligning 0/ boundaryField patches with mesh boundaries"
 python3 scripts/align_field_patches.py --case . --start-time "$START_TIME" --fix-all > log.align_field_patches 2>&1
 
 # ------------------------------------------------------------------
-# 7) Sync AOTI parameters + assign solid material cellZones
+# 7) Assign solid material cellZones from local reference cache
 # ------------------------------------------------------------------
-echo "Running: sync_aoti_parameters.py ..."
-set +e
-python3 scripts/sync_aoti_parameters.py \
-    --case . \
-    --inx "$AOTI_INX" \
-    --edb "$AOTI_EDB" \
-    --treeList "$AOTI_TREE_LIST" \
-    --vegList "$AOTI_VEG_LIST" \
-    --zOffset "$Z_OFFSET" \
-    $( [ "${STACK_STRUCTURES_ON_GROUND:-1}" = "1" ] && echo "--stackStructuresOnGround" ) \
-    > log.sync_aoti_parameters 2>&1; ec=$?
-set -e
-echo "sync_aoti_parameters.py done (exit=$ec)"
-if [ -f constant/aoti_parameter_sync.json ]; then
-    echo "  -> constant/aoti_parameter_sync.json created"
-else
-    echo "  WARNING: constant/aoti_parameter_sync.json not found"
-fi
+for required_input in "$INIT_PROFILE_FILE" "$BOUNDARY_PROFILE_FILE" "$CANOPY_MODEL_FILE"; do
+    if [ ! -f "$required_input" ]; then
+        echo "ERROR: missing runtime case input: $required_input"
+        echo "Run scripts/import_aoti_reference.py once, then edit constant/case_inputs/* as needed."
+        exit 1
+    fi
+done
+
+for required_ref in "$CASE_REF_INX" "$CASE_REF_EDX" "$CASE_REF_VEG_LIST"; do
+    if [ ! -e "$required_ref" ]; then
+        echo "ERROR: missing local reference cache: $required_ref"
+        echo "Run scripts/import_aoti_reference.py once to populate constant/case_inputs/reference/."
+        exit 1
+    fi
+done
 
 echo "Running: assign_solid_material_zones.py ..."
 set +e
 python3 scripts/assign_solid_material_zones.py \
     --case . \
-    --inx "$INX" \
-    --edx "$AT_EDX" \
-    --vegList "$VEG_LIST" \
+    --inx "$CASE_REF_INX" \
+    --edx "$CASE_REF_EDX" \
+    --vegList "$CASE_REF_VEG_LIST" \
     --nx "$NX" --ny "$NY" --nz "$NZ" \
     --dx "${DX_REF:-$VOXEL_RES}" --dy "${DY_REF:-$VOXEL_RES}" --dz "$DZ_REF" \
     --inDx 4.0 --inDy 4.0 --inDz 4.0 \
@@ -250,7 +247,6 @@ python3 scripts/assign_solid_material_zones.py \
     --crownRadiusCells "$CROWN_RADIUS_CELLS" \
     --crownHeightCells "$CROWN_HEIGHT_CELLS" \
     --zTopMode value \
-    --zOffset "$Z_OFFSET" \
     $( [ "${STACK_STRUCTURES_ON_GROUND:-1}" = "1" ] && echo "--stackStructuresOnGround" ) \
     > log.assign_solid_material_zones 2>&1; ec=$?
 set -e
@@ -270,19 +266,83 @@ for region in buildings ground; do
 done
 
 # ------------------------------------------------------------------
-# 8) Set LAD values for air region
+# 8) Set LAD values for air region from local canopy inputs
 # ------------------------------------------------------------------
 echo "Setting LAD values"
 
 if [ ! -f 0/air/LAD ] && [ ! -f 0/air/LAD.gz ] && [ -f 0/air.bckp/LAD ]; then
     cp 0/air.bckp/LAD 0/air/LAD
 fi
+if [ ! -f 0/air/LAD ] && [ -f 0/air/LAD.gz ]; then
+    gzip -dc 0/air/LAD.gz > 0/air/LAD
+fi
 python3 scripts/align_field_patches.py --field 0/air/LAD --boundary constant/air/polyMesh/boundary --lad
-
-topoSet -region air > log.topoSet.air.lad 2>&1
-mkdir -p "$START_TIME/air"
+set +e
+python3 scripts/generate_layered_lad_field.py \
+    --case . \
+    --canopy-model "$CANOPY_MODEL_FILE" \
+    --canopy-layout "$CANOPY_LAYOUT_FILE" \
+    --start-time "$START_TIME" \
+    --lad-source "${LAD_SOURCE_MODE:-stl}" \
+    > log.generate_layered_lad_field 2>&1; lad_ec=$?
+set -e
+if [ "$lad_ec" -eq 20 ]; then
+    echo "canopy_layout.csv missing/empty, falling back to setFields uniform LAD"
+    topoSet -region air > log.topoSet.air.lad 2>&1
+    setFields -region air > log.setFields.air 2>&1
+    mkdir -p "$START_TIME/air"
+    cp 0/air/LAD "$START_TIME/air/LAD" 2>/dev/null || true
+elif [ "$lad_ec" -ne 0 ]; then
+    echo "ERROR: generate_layered_lad_field.py failed (exit=$lad_ec)"
+    exit "$lad_ec"
+fi
+mkdir -p "$START_TIME/air" constant/air
 cp 0/air/LAD "$START_TIME/air/LAD" 2>/dev/null || true
-setFields -region air > log.setFields.air 2>&1
+cp 0/air/LAD constant/air/LAD 2>/dev/null || true
+if [ -f 0/air/LAD ]; then
+    gzip -c 0/air/LAD > 0/air/LAD.gz
+    cp 0/air/LAD.gz "$START_TIME/air/LAD.gz" 2>/dev/null || true
+    cp 0/air/LAD.gz constant/air/LAD.gz 2>/dev/null || true
+fi
+
+echo "Comparing LAD horizontal maps with ENVI AT (layer-wise)"
+python3 scripts/compare_lad_horizontal_with_aoti.py --case . \
+    --z-projection center \
+    --include-reference-bands \
+    > log.compare_lad_horizontal_with_aoti 2>&1 || \
+    echo "WARNING: LAD compare failed (see log.compare_lad_horizontal_with_aoti)" >&2
+
+# ------------------------------------------------------------------
+# 8b) Refresh boundary profile + ambient forcing tables from AOTI Inflow1D
+# ------------------------------------------------------------------
+echo "Refreshing AOTI boundary profile and ambient forcing tables"
+python3 scripts/refresh_aoti_forcing_profiles.py --case . \
+    > log.refresh_aoti_forcing_profiles 2>&1
+
+# ------------------------------------------------------------------
+# 9) Build initial air fields from local runtime inputs
+# ------------------------------------------------------------------
+echo "Building case-local initial air fields"
+if [ -n "${INIT_ANOMALY_FILE:-}" ] && [ -f "$INIT_ANOMALY_FILE" ]; then
+    python3 scripts/build_initial_fields.py \
+        --case . \
+        --profile-file "$INIT_PROFILE_FILE" \
+        --boundary-profile-file "$BOUNDARY_PROFILE_FILE" \
+        --anomaly-file "$INIT_ANOMALY_FILE" \
+        --start-time "$START_TIME" \
+        --end-time "$END_TIME" \
+        --skip-ambient-tables \
+        > log.build_initial_fields 2>&1
+else
+    python3 scripts/build_initial_fields.py \
+        --case . \
+        --profile-file "$INIT_PROFILE_FILE" \
+        --boundary-profile-file "$BOUNDARY_PROFILE_FILE" \
+        --start-time "$START_TIME" \
+        --end-time "$END_TIME" \
+        --skip-ambient-tables \
+        > log.build_initial_fields 2>&1
+fi
 
 # Optional: parallel radiation smoke (decomposePar veg + parallel faceAgglomerate trial)
 if [ "${SMOKE_PARALLEL_RADIATION:-0}" = "1" ]; then

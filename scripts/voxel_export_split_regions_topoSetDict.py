@@ -224,13 +224,14 @@ def build_z_edges(spacing_z: List[float], nz: int) -> List[float]:
     return edges
 
 
-def base_layer_index(z_offset: float, dz: float, nz: int, z_edges: List[float] | None = None) -> int:
+def ground_base_layer_index(dz: float, nz: int, z_edges: List[float] | None = None) -> int:
+    """Index of the lowest voxel layer (ground at z=0)."""
     if nz <= 0:
         return 0
     if z_edges:
-        idx = int(np.searchsorted(np.array(z_edges), z_offset, side="right") - 1)
+        idx = int(np.searchsorted(np.array(z_edges), 0.0, side="right") - 1)
     else:
-        idx = int(math.floor(z_offset / dz))
+        idx = 0
     return max(0, min(idx, nz - 1))
 
 
@@ -334,7 +335,6 @@ def main() -> int:
         action="store_true",
         help="Place buildings/vegetation above groundLayers thickness instead of starting at base elevation.",
     )
-    ap.add_argument("--zOffset", type=float, default=0.0, help="Global terrain/base elevation offset in meters.")
     ap.add_argument("--crownRadiusCells", type=int, default=1)
     ap.add_argument("--crownHeightCells", type=int, default=3)
     ap.add_argument("--dictOut", required=True, type=Path)
@@ -357,7 +357,7 @@ def main() -> int:
         out_dx=args.dx,
         out_dy=args.dy,
     )
-    k_base = base_layer_index(args.zOffset, args.dz, args.nz, z_edges=z_edges)
+    k_base = ground_base_layer_index(args.dz, args.nz, z_edges=z_edges)
     k_struct = min(args.nz - 1, k_base + max(0, args.groundLayers)) if args.stackStructuresOnGround else k_base
     z_base_structures = layer_lower_z(k_struct, args.dz, z_edges=z_edges)
 

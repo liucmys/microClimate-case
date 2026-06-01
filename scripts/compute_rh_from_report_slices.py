@@ -17,9 +17,15 @@ Notes:
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CASE_DIR = SCRIPT_DIR.parent
+if str(CASE_DIR) not in sys.path:
+    sys.path.insert(0, str(CASE_DIR))
 
 from scripts.compare_openfoam_envimet_10m import read_vtk_field  # reuse parser
 from scripts.meteo_utils import rh_from_q_t_p
@@ -65,27 +71,41 @@ def main() -> None:
     args = parse_args()
     case = args.case.resolve()
     time_name = str(args.time)
-    base = case / "postProcessing" / "reportSlices" / time_name
+    candidate_bases = [
+        case / "postProcessing" / "air" / "reportSlices" / time_name,
+        case / "postProcessing" / "reportSlices" / time_name,
+    ]
+    base = next((p for p in candidate_bases if p.exists()), None)
     heights = [h.strip() for h in str(args.heights).split(",") if h.strip()]
-    if not base.exists():
-        raise SystemExit(f"Missing directory: {base}")
+    if base is None:
+        raise SystemExit(
+            "Missing reportSlices directory; checked: "
+            + ", ".join(str(p) for p in candidate_bases)
+        )
 
     for h in heights:
+        merged = base / f"{h}.vtk"
         t_path = base / f"T_{h}.vtk"
         w_path = base / f"w_{h}.vtk"
-        if not t_path.exists():
-            raise SystemExit(f"Missing {t_path}")
-        if not w_path.exists():
-            raise SystemExit(f"Missing {w_path} (you need reportSlices to output field 'w')")
+        template_path = merged if merged.exists() else t_path
 
-        _x, _y, t_k = read_vtk_field(t_path, "T")
-        _x2, _y2, w = read_vtk_field(w_path, "w")
+        if merged.exists():
+            _x, _y, t_k = read_vtk_field(merged, "T")
+            _x2, _y2, w = read_vtk_field(merged, "w")
+        else:
+            if not t_path.exists():
+                raise SystemExit(f"Missing {t_path}")
+            if not w_path.exists():
+                raise SystemExit(f"Missing {w_path} (you need reportSlices to output field 'w')")
+            _x, _y, t_k = read_vtk_field(t_path, "T")
+            _x2, _y2, w = read_vtk_field(w_path, "w")
+
         if t_k.shape[0] != w.shape[0]:
             raise SystemExit(f"Sample size mismatch for {h}: T={t_k.shape[0]} w={w.shape[0]}")
 
         rh_pct = rh_from_q_t_p(q=w, t_k=t_k, p_pa=float(args.p)) * 100.0
         out = base / f"RH_{h}.vtk"
-        write_vtk_scalar_like(t_path, out, "RH", rh_pct)
+        write_vtk_scalar_like(template_path, out, "RH", rh_pct)
         print(f"[OK] {out}")
 
 

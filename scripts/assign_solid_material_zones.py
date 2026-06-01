@@ -51,7 +51,6 @@ def main() -> int:
     ap.add_argument("--crownRadiusCells", type=int, default=2)
     ap.add_argument("--crownHeightCells", type=int, default=6)
     ap.add_argument("--zTopMode", choices=["value", "levels"], default="value")
-    ap.add_argument("--zOffset", type=float, default=0.0, help="Global terrain/base elevation offset in meters.")
     ap.add_argument(
         "--stackStructuresOnGround",
         action="store_true",
@@ -85,7 +84,6 @@ def main() -> int:
         args.crownRadiusCells,
         args.crownHeightCells,
         args.zTopMode,
-        args.zOffset,
         args.stackStructuresOnGround,
         z_edges=vsr.build_z_edges(vsr.parse_spacing_z(args.edx), args.nz) if args.edx else None,
     )
@@ -98,9 +96,9 @@ def main() -> int:
     # Build z_edges once (used by both label-based and XYZ-based paths)
     z_edges = vsr.build_z_edges(vsr.parse_spacing_z(args.edx), args.nz) if args.edx else None
     if z_edges:
-        ground_k_base = max(0, min(int(bisect.bisect_right(z_edges, args.zOffset) - 1), args.nz - 1))
+        ground_k_base = max(0, min(int(bisect.bisect_right(z_edges, 0.0) - 1), args.nz - 1))
     else:
-        ground_k_base = max(0, min(int(args.zOffset // args.dz), args.nz - 1))
+        ground_k_base = 0
 
     b_addr_gz = b_mesh / "cellRegionAddressing.gz"
     g_addr_gz = g_mesh / "cellRegionAddressing.gz"
@@ -118,7 +116,7 @@ def main() -> int:
 
         wall, roof = asz.classify_buildings_wall_roof(
             b_list, bld, args.nx, args.ny, args.nz, args.dz,
-            ztop, args.mirrorY, args.zTopMode, args.zOffset,
+            ztop, args.mirrorY, args.zTopMode,
             args.groundLayers, args.stackStructuresOnGround, z_edges=z_edges,
         )
         g_zones = asz.classify_ground_by_soil(
@@ -148,7 +146,7 @@ def main() -> int:
             return asz.xyz_to_global_label(
                 xyz[0], xyz[1], xyz[2],
                 args.nx, args.ny, args.nz, args.dx, args.dy, args.dz,
-                args.mirrorY, args.zOffset, z_edges=z_edges,
+                args.mirrorY, z_edges=z_edges,
             )
 
         b_list = [to_label(c) for c in b_centers]
@@ -156,7 +154,7 @@ def main() -> int:
 
         wall, roof = asz.classify_buildings_wall_roof(
             b_list, bld, args.nx, args.ny, args.nz, args.dz,
-            ztop, args.mirrorY, args.zTopMode, args.zOffset,
+            ztop, args.mirrorY, args.zTopMode,
             args.groundLayers, args.stackStructuresOnGround, z_edges=z_edges,
         )
         g_zones = asz.classify_ground_by_soil(

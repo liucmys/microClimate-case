@@ -15,7 +15,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-numberOfSubdomains 48;
+numberOfSubdomains 32;
 
 method          scotch;
 
@@ -27,7 +27,7 @@ simpleCoeffs
 
 hierarchicalCoeffs
 {
-    n               ( 4 2 2 );
+    n               ( 4 4 2 );
     delta           0.001;
     order           xyz;
 }

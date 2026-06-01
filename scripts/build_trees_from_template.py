@@ -197,7 +197,6 @@ def instantiate_forest(
     in_dx: float,
     in_dy: float,
     in_dz: float,
-    z_offset: float,
 ) -> trimesh.Trimesh:
     base_vertices = template_mesh.vertices.view(np.ndarray)
     base_faces = template_mesh.faces.view(np.ndarray)
@@ -208,7 +207,7 @@ def instantiate_forest(
 
     for idx, tree in enumerate(trees):
         translation = np.array(
-            [(tree.i + 0.5) * in_dx, (tree.j + 0.5) * in_dy, tree.k * in_dz + z_offset],
+            [(tree.i + 0.5) * in_dx, (tree.j + 0.5) * in_dy, tree.k * in_dz],
             dtype=np.float64,
         )
         voff = idx * nv
@@ -229,7 +228,6 @@ def main() -> int:
     ap.add_argument("--inDx", type=float, default=4.0)
     ap.add_argument("--inDy", type=float, default=4.0)
     ap.add_argument("--inDz", type=float, default=4.0)
-    ap.add_argument("--zOffset", type=float, default=0.0)
     ap.add_argument("--ladEps", type=float, default=1e-6)
     ap.add_argument("--simplifyRatio", type=float, default=0.30)
     ap.add_argument("--templateDir", type=Path, required=True)
@@ -285,11 +283,11 @@ def main() -> int:
     for plant_id in sorted(species_counts):
         plant_trees = [tree for tree in trees if tree.plant_id == plant_id]
         forest_parts.append(
-            instantiate_forest(template_meshes[plant_id], plant_trees, args.inDx, args.inDy, args.inDz, args.zOffset)
+            instantiate_forest(template_meshes[plant_id], plant_trees, args.inDx, args.inDy, args.inDz)
         )
         forest_simplified_parts.append(
             instantiate_forest(
-                simplified_meshes[plant_id], plant_trees, args.inDx, args.inDy, args.inDz, args.zOffset
+                simplified_meshes[plant_id], plant_trees, args.inDx, args.inDy, args.inDz
             )
         )
 
@@ -310,7 +308,7 @@ def main() -> int:
         "species_counts": dict(sorted(species_counts.items())),
         "mirror_y": args.mirrorY,
         "grid_ny": grid_ny,
-        "spacing": {"inDx": args.inDx, "inDy": args.inDy, "inDz": args.inDz, "zOffset": args.zOffset},
+        "spacing": {"inDx": args.inDx, "inDy": args.inDy, "inDz": args.inDz},
         "simplify_ratio": args.simplifyRatio,
         "templates": template_stats,
         "forest_faces": int(len(forest.faces)),

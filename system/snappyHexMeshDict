@@ -25,7 +25,7 @@ geometry
     buildings
     {
         type triSurfaceMesh;
-        file "buildings_repaired.stl";
+        file "buildings_from_inx_candidate.stl";
     }
     trees
     {
@@ -47,7 +47,7 @@ castellatedMeshControls
     nCellsBetweenLevels 1;//2;
     features
     (
-      { file  "buildings_repaired.eMesh"; level 1; }
+      { file  "buildings_from_inx_candidate.eMesh"; level 1; }
       { file  "trees_simplified.eMesh"; level 1; }
     );
 
@@ -55,12 +55,12 @@ castellatedMeshControls
     {
         buildings
         {
-            level (1 2);
+            level (0 0);
             patchInfo { type wall; }
         }
         trees
         {
-            level (1 1);
+            level (0 0);
             patchInfo { type wall; }
         }
     }
@@ -70,12 +70,12 @@ castellatedMeshControls
         buildings
         {
             mode distance;
-            levels ((3.0 1)(10.0 0));
+            levels ((2.0 0));
         }
         trees
         {
             mode distance;
-            levels ((2.0 1)(5.0 0));
+            levels ((2.0 0));
         }
     }
 

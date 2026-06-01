@@ -1,0 +1,10 @@
+{
+  "grass_code": "0100XX",
+  "run_count": 1698,
+  "box_count": 1698,
+  "dx": 4.0,
+  "dy": 4.0,
+  "z0": 0.0,
+  "z1": 0.5,
+  "note": "tree model should continue to use constant/triSurface/trees_simplified.stl"
+}

@@ -16,7 +16,7 @@ FoamFile
 
 defaultFieldValues
 (
-    volScalarFieldValue LAD 0.922
+    volScalarFieldValue LAD 0
 );
 
 regions
@@ -34,4 +34,3 @@ regions
 );
 
 // ************************************************************************* //
-

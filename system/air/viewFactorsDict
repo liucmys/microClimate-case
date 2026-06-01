@@ -15,9 +15,9 @@ FoamFile
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 writeFacesAgglomeration   true;
-writeViewFactorMatrix     true;
+writeViewFactorMatrix     false;
 
-debug                     1;
+debug                     0;
 dumpRays                  false;
 
 maxDynListLength 500000000;
@@ -51,12 +51,12 @@ top
 }
 ground
 {
-    nFacesInCoarsestLevel     5000;
+    nFacesInCoarsestLevel     4000;
     featureAngle              10;
 }
 buildings
 {
-    nFacesInCoarsestLevel     8000;
+    nFacesInCoarsestLevel     4000;
     featureAngle              10;
 }
 trees

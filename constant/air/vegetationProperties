@@ -42,7 +42,7 @@ simplifiedVegetationCoeffs
 
     rsMin               rsMin   [ 0 -1 1 0 0 0 0 ] 150; // stomatal resistance ???
 
-    Rg0                 Rg0     [1 0 -3 0 0 0 0] 800;//404; // global radiation at top of canopy
+    Rg0                 Rg0     [1 0 -3 0 0 0 0] 404; // global radiation at top of canopy
 
     Rl0                 Rl0     [1 0 -3 0 0 0 0] 350; // long-wave radiation at top of canopy
 

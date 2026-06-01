@@ -22,6 +22,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     west;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -31,6 +32,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     east;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -40,6 +42,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     north;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -49,6 +52,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     south;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -58,6 +62,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     ground;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -67,6 +72,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     top;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -76,16 +82,14 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     buildings;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
     air_to_vegetation
     {
-        type            mapped;
-        sampleMode      nearest;
-        sampleRegion    air;
-        samplePatch     buildings;
-        offsetMode      uniform;
+        type            mappedInternal;
+        neighbourRegion air;
         offset          (0 0 0);
     }
 }

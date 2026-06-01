@@ -1,0 +1,19 @@
+{
+  "source": "constant/case_inputs/reference/AOTI.INX",
+  "tag": "zTop matrix-data",
+  "gridCells": [
+    133,
+    250
+  ],
+  "horizontalSpacing_m": [
+    4.0,
+    4.0
+  ],
+  "mode": "extrude",
+  "prismOrVoxelCount": 4075,
+  "volumeSum_m3": 1985264.0,
+  "stlFacets": 11524,
+  "outerFacetEstimate": 11678,
+  "outStl": "constant/triSurface/buildings_from_inx_extrude.stl",
+  "mirrorY": true
+}

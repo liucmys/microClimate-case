@@ -53,10 +53,7 @@ boundaryField
     
     buildings_to_air
     {
-        type            compressible::CFDHAMsolidTemperatureCoupledMixed;
-        qrNbr           qr;
-        qsNbr           qs;
-        value           uniform 300; 
+        type            zeroGradient;
     }
     interior
     {

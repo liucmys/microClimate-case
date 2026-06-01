@@ -1,0 +1,3047 @@
+<ENVI-MET_Datafile>
+<Header>
+<filetype>DATA</filetype>
+<version>1</version>
+<revisiondate>2024/12/3 23:28:28</revisiondate>
+<remark>Envi-Data</remark>
+<checksum>0</checksum>
+<encryptionlevel>0</encryptionlevel>
+</Header>
+  <PROFILE>
+     <ID> 0000HN </ID>
+     <Description> hunningtu </Description>
+     <z0_Length> 0.01000 </z0_Length>
+     <soilprofil> 0000ZB,0000ZB,0000ZB,0000ZB,0000ZB,0000ZB,0000ZB,0000ZB,0000SD,0000LE,0000LE,0000LE,0000LE,0000LE,0000TO,0000TO,0000TO,0000TO,0000TO </soilprofil>
+     <Albedo> 0.23000 </Albedo>
+     <Emissivität> 0.98000 </Emissivität>
+     <ExtraID> 0 </ExtraID>
+     <Irrigated> 0 </Irrigated>
+     <costs> 0.00000 </costs>
+     <Color> 12632256 </Color>
+     <Group>  </Group>
+     <WaterMixingCoefficient> 0.00100 </WaterMixingCoefficient>
+     <WaterTurbidity> 2.10000 </WaterTurbidity>
+  </PROFILE>
+  <PROFILE>
+     <ID> 0000MG </ID>
+     <Description> MANGGUOSHUXIA </Description>
+     <z0_Length> 0.01000 </z0_Length>
+     <soilprofil> 0000GR,0000GR,0000TL,0000TL,0000ZB,0000ZB,0000ZB,0000ZB,0000SD,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE </soilprofil>
+     <Albedo> 0.27000 </Albedo>
+     <Emissivität> 0.90000 </Emissivität>
+     <ExtraID> 0 </ExtraID>
+     <Irrigated> 0 </Irrigated>
+     <costs> 0.00000 </costs>
+     <Color> 16751052 </Color>
+     <Group>  </Group>
+     <WaterMixingCoefficient> 0.00100 </WaterMixingCoefficient>
+     <WaterTurbidity> 2.10000 </WaterTurbidity>
+  </PROFILE>
+  <PROFILE>
+     <ID> 000001 </ID>
+     <Description> LIQING </Description>
+     <z0_Length> 0.01000 </z0_Length>
+     <soilprofil> 0000AK,0000AK,0000AK,0000AK,0000AK,0000AK,0000AK,0000ZB,0000SD,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE,0000LE </soilprofil>
+     <Albedo> 0.10000 </Albedo>
+     <Emissivität> 0.90000 </Emissivität>
+     <ExtraID> 0 </ExtraID>
+     <Irrigated> 0 </Irrigated>
+     <costs> 0.00000 </costs>
+     <Color> 128 </Color>
+     <Group>  </Group>
+     <WaterMixingCoefficient> 0.00100 </WaterMixingCoefficient>
+     <WaterTurbidity> 2.10000 </WaterTurbidity>
+  </PROFILE>
+  <PROFILE>
+     <ID> 0000HG </ID>
+     <Description> HUAGANGYAN </Description>
+     <z0_Length> 0.01000 </z0_Length>
+     <soilprofil> 0000GR,0000GR,0000GR,0000GR,0000LS,0000ZB,0000ZB,0000ZB,0000SD,0000LE,0000LE,0000LE,0000LE,0000LE,0000GR,0000GR,0000GR,0000GR,0000GR </soilprofil>
+     <Albedo> 0.30000 </Albedo>
+     <Emissivität> 0.89000 </Emissivität>
+     <ExtraID> 0 </ExtraID>
+     <Irrigated> 0 </Irrigated>
+     <costs> 0.00000 </costs>
+     <Color> 10079487 </Color>
+     <Group>  </Group>
+     <WaterMixingCoefficient> 0.00100 </WaterMixingCoefficient>
+     <WaterTurbidity> 2.10000 </WaterTurbidity>
+  </PROFILE>
+  <SOURCE>
+     <ID> 000SP1 </ID>
+     <Description> MY SOURCES </Description>
+     <Color> 8185347 </Color>
+     <Group>  </Group>
+     <DefaultHeight> 5.00000 </DefaultHeight>
+     <Sourcetype> 0 </Sourcetype>
+     <SpecialID> 1 </SpecialID>
+     <Emissionprofile_User> 8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000,8.20000 </Emissionprofile_User>
+     <Emissionprofile_NO> 0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Emissionprofile_NO>
+     <Emissionprofile_NO2> 0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Emissionprofile_NO2>
+     <Emissionprofile_O3> 0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Emissionprofile_O3>
+     <Emissionprofile_PM10> 0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Emissionprofile_PM10>
+     <Emissionprofile_PM25> 0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Emissionprofile_PM25>
+     <costs> 0.00000 </costs>
+     <Remark> [Remark for this Source Type] </Remark>
+  </SOURCE>
+  <PLANT>
+     <ID> 0000HT </ID>
+     <Description> huatan </Description>
+     <AlternativeName> (None) </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.20000 </Albedo>
+     <Emissivity> 0.97000 </Emissivity>
+     <Transmittance> 0.98000 </Transmittance>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 1.00000 </Height>
+     <Depth> 1.00000 </Depth>
+     <costs> 0.00000 </costs>
+     <LAD-Profile> 2.80000,2.80000,2.80000,2.80000,2.80000,2.80000,2.80000,2.80000,2.80000,2.80000 </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Group>  </Group>
+     <Color> 8421376 </Color>
+  </PLANT>
+  <PLANT>
+     <ID> 000001 </ID>
+     <Description> Grass </Description>
+     <AlternativeName> (None) </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 0 </Leaftype>
+     <Albedo> 0.20000 </Albedo>
+     <Emissivity> 0.97000 </Emissivity>
+     <Transmittance> 0.98000 </Transmittance>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 0.20000 </Height>
+     <Depth> 0.50000 </Depth>
+     <costs> 0.00000 </costs>
+     <LAD-Profile> 0.30000,0.30000,0.30000,0.30000,0.30000,0.30000,0.30000,0.30000,0.30000,0.30000 </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Group>  </Group>
+     <Color> 65280 </Color>
+  </PLANT>
+  <PLANT3D>
+     <ID> 0000RI </ID>
+     <Description> RIVER </Description>
+     <AlternativeName> Albero nuovo </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.31000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 12.00000 </Height>
+     <Width> 7.00000 </Width>
+     <Depth> 0.60000 </Depth>
+     <RootDiameter> 8.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 7 </xy_cells>
+     <z_cells> 12 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="7" dataJ="7" zlayers="12" defaultValue="0.00000">
+     2,1,3,1.30000
+     3,1,3,1.30000
+     4,1,3,1.30000
+     1,2,3,1.30000
+     2,2,3,1.30000
+     3,2,3,1.30000
+     4,2,3,1.30000
+     5,2,3,1.30000
+     1,3,3,1.30000
+     2,3,3,1.30000
+     3,3,3,1.30000
+     4,3,3,1.30000
+     5,3,3,1.30000
+     1,4,3,1.30000
+     2,4,3,1.30000
+     3,4,3,1.30000
+     4,4,3,1.30000
+     5,4,3,1.30000
+     2,5,3,1.30000
+     3,5,3,1.30000
+     4,5,3,1.30000
+     2,0,4,1.30000
+     3,0,4,1.30000
+     4,0,4,1.30000
+     1,1,4,1.30000
+     2,1,4,1.30000
+     3,1,4,1.30000
+     4,1,4,1.30000
+     5,1,4,1.30000
+     0,2,4,1.30000
+     1,2,4,1.30000
+     2,2,4,1.30000
+     3,2,4,1.30000
+     4,2,4,1.30000
+     5,2,4,1.30000
+     6,2,4,1.30000
+     0,3,4,1.30000
+     1,3,4,1.30000
+     2,3,4,1.30000
+     3,3,4,1.30000
+     4,3,4,1.30000
+     5,3,4,1.30000
+     6,3,4,1.30000
+     0,4,4,1.30000
+     1,4,4,1.30000
+     2,4,4,1.30000
+     3,4,4,1.30000
+     4,4,4,1.30000
+     5,4,4,1.30000
+     6,4,4,1.30000
+     1,5,4,1.30000
+     2,5,4,1.30000
+     3,5,4,1.30000
+     4,5,4,1.30000
+     5,5,4,1.30000
+     2,6,4,1.30000
+     3,6,4,1.30000
+     4,6,4,1.30000
+     2,1,5,1.30000
+     3,1,5,1.30000
+     4,1,5,1.30000
+     1,2,5,1.30000
+     2,2,5,1.30000
+     3,2,5,1.30000
+     4,2,5,1.30000
+     5,2,5,1.30000
+     1,3,5,1.30000
+     2,3,5,1.30000
+     3,3,5,1.30000
+     4,3,5,1.30000
+     5,3,5,1.30000
+     1,4,5,1.30000
+     2,4,5,1.30000
+     3,4,5,1.30000
+     4,4,5,1.30000
+     5,4,5,1.30000
+     2,5,5,1.30000
+     3,5,5,1.30000
+     4,5,5,1.30000
+     2,1,6,1.30000
+     3,1,6,1.30000
+     4,1,6,1.30000
+     1,2,6,1.30000
+     2,2,6,1.30000
+     3,2,6,1.30000
+     4,2,6,1.30000
+     5,2,6,1.30000
+     1,3,6,1.30000
+     2,3,6,1.30000
+     3,3,6,1.30000
+     4,3,6,1.30000
+     5,3,6,1.30000
+     1,4,6,1.30000
+     2,4,6,1.30000
+     3,4,6,1.30000
+     4,4,6,1.30000
+     5,4,6,1.30000
+     2,5,6,1.30000
+     3,5,6,1.30000
+     4,5,6,1.30000
+     2,1,7,1.30000
+     3,1,7,1.30000
+     4,1,7,1.30000
+     1,2,7,1.30000
+     2,2,7,1.30000
+     3,2,7,1.30000
+     4,2,7,1.30000
+     5,2,7,1.30000
+     1,3,7,1.30000
+     2,3,7,1.30000
+     3,3,7,1.30000
+     4,3,7,1.30000
+     5,3,7,1.30000
+     1,4,7,1.30000
+     2,4,7,1.30000
+     3,4,7,1.30000
+     4,4,7,1.30000
+     5,4,7,1.30000
+     2,5,7,1.30000
+     3,5,7,1.30000
+     4,5,7,1.30000
+     2,1,8,1.30000
+     3,1,8,1.30000
+     4,1,8,1.30000
+     1,2,8,1.30000
+     2,2,8,1.30000
+     3,2,8,1.30000
+     4,2,8,1.30000
+     5,2,8,1.30000
+     1,3,8,1.30000
+     2,3,8,1.30000
+     3,3,8,1.30000
+     4,3,8,1.30000
+     5,3,8,1.30000
+     1,4,8,1.30000
+     2,4,8,1.30000
+     3,4,8,1.30000
+     4,4,8,1.30000
+     5,4,8,1.30000
+     2,5,8,1.30000
+     3,5,8,1.30000
+     4,5,8,1.30000
+     2,2,9,1.30000
+     3,2,9,1.30000
+     4,2,9,1.30000
+     2,3,9,1.30000
+     3,3,9,1.30000
+     4,3,9,1.30000
+     2,4,9,1.30000
+     3,4,9,1.30000
+     4,4,9,1.30000
+     3,3,10,1.30000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 16776960 </Color>
+     <Group>  </Group>
+     <Author>  </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00MG15 </ID>
+     <Description> 00MG15 </Description>
+     <AlternativeName> 00MG15 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.27000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 5.00000 </Height>
+     <Width> 3.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 7.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 3 </xy_cells>
+     <z_cells> 5 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="3" dataJ="3" zlayers="5" defaultValue="0.00000">
+     0,0,2,0.30000
+     1,0,2,0.30000
+     2,0,2,0.30000
+     0,1,2,0.30000
+     1,1,2,0.30000
+     2,1,2,0.30000
+     0,2,2,0.30000
+     1,2,2,0.30000
+     2,2,2,0.30000
+     0,0,3,0.40000
+     1,0,3,0.40000
+     2,0,3,0.40000
+     0,1,3,0.40000
+     1,1,3,0.40000
+     2,1,3,0.40000
+     0,2,3,0.40000
+     1,2,3,0.40000
+     2,2,3,0.40000
+     1,1,4,0.29000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 8420607 </Color>
+     <Group>  </Group>
+     <Author> 00MG15 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00MG25 </ID>
+     <Description> 00MG25 </Description>
+     <AlternativeName> 00MG25 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.27000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 7.00000 </Height>
+     <Width> 7.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 7.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 7 </xy_cells>
+     <z_cells> 7 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="7" dataJ="7" zlayers="7" defaultValue="0.00000">
+     2,1,2,0.49000
+     3,1,2,0.49000
+     4,1,2,0.49000
+     1,2,2,0.49000
+     2,2,2,0.49000
+     3,2,2,0.49000
+     4,2,2,0.49000
+     5,2,2,0.49000
+     1,3,2,0.49000
+     2,3,2,0.49000
+     3,3,2,0.49000
+     4,3,2,0.49000
+     5,3,2,0.49000
+     1,4,2,0.49000
+     2,4,2,0.49000
+     3,4,2,0.49000
+     4,4,2,0.49000
+     5,4,2,0.49000
+     2,5,2,0.49000
+     3,5,2,0.49000
+     4,5,2,0.49000
+     2,0,3,0.74000
+     3,0,3,0.74000
+     4,0,3,0.74000
+     1,1,3,0.74000
+     2,1,3,0.74000
+     3,1,3,0.74000
+     4,1,3,0.74000
+     5,1,3,0.74000
+     0,2,3,0.74000
+     1,2,3,0.74000
+     2,2,3,0.74000
+     3,2,3,0.74000
+     4,2,3,0.74000
+     5,2,3,0.74000
+     6,2,3,0.74000
+     0,3,3,0.74000
+     1,3,3,0.74000
+     2,3,3,0.74000
+     3,3,3,0.74000
+     4,3,3,0.74000
+     5,3,3,0.74000
+     6,3,3,0.74000
+     0,4,3,0.74000
+     1,4,3,0.74000
+     2,4,3,0.74000
+     3,4,3,0.74000
+     4,4,3,0.74000
+     5,4,3,0.74000
+     6,4,3,0.74000
+     1,5,3,0.74000
+     2,5,3,0.74000
+     3,5,3,0.74000
+     4,5,3,0.74000
+     5,5,3,0.74000
+     2,6,3,0.74000
+     3,6,3,0.74000
+     4,6,3,0.74000
+     2,1,4,0.74000
+     3,1,4,0.74000
+     4,1,4,0.74000
+     1,2,4,0.74000
+     2,2,4,0.74000
+     3,2,4,0.74000
+     4,2,4,0.74000
+     5,2,4,0.74000
+     1,3,4,0.74000
+     2,3,4,0.74000
+     3,3,4,0.74000
+     4,3,4,0.74000
+     5,3,4,0.74000
+     1,4,4,0.74000
+     2,4,4,0.74000
+     3,4,4,0.74000
+     4,4,4,0.74000
+     5,4,4,0.74000
+     2,5,4,0.74000
+     3,5,4,0.74000
+     4,5,4,0.74000
+     2,2,5,0.63000
+     3,2,5,0.63000
+     4,2,5,0.63000
+     2,3,5,0.63000
+     3,3,5,0.63000
+     4,3,5,0.63000
+     2,4,5,0.63000
+     3,4,5,0.63000
+     4,4,5,0.63000
+     3,3,6,0.18000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 204 </Color>
+     <Group>  </Group>
+     <Author> 00MG25 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00MG35 </ID>
+     <Description> 00MG35 </Description>
+     <AlternativeName> 00MG35 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.27000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 8.00000 </Height>
+     <Width> 9.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 7.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 9 </xy_cells>
+     <z_cells> 8 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="9" dataJ="9" zlayers="8" defaultValue="0.00000">
+     3,1,2,0.78000
+     4,1,2,0.78000
+     5,1,2,0.78000
+     2,2,2,0.78000
+     3,2,2,0.78000
+     4,2,2,0.78000
+     5,2,2,0.78000
+     6,2,2,0.78000
+     1,3,2,0.78000
+     2,3,2,0.78000
+     3,3,2,0.78000
+     4,3,2,0.78000
+     5,3,2,0.78000
+     6,3,2,0.78000
+     7,3,2,0.78000
+     1,4,2,0.78000
+     2,4,2,0.78000
+     3,4,2,0.78000
+     4,4,2,0.78000
+     5,4,2,0.78000
+     6,4,2,0.78000
+     7,4,2,0.78000
+     1,5,2,0.78000
+     2,5,2,0.78000
+     3,5,2,0.78000
+     4,5,2,0.78000
+     5,5,2,0.78000
+     6,5,2,0.78000
+     7,5,2,0.78000
+     2,6,2,0.78000
+     3,6,2,0.78000
+     4,6,2,0.78000
+     5,6,2,0.78000
+     6,6,2,0.78000
+     3,7,2,0.78000
+     4,7,2,0.78000
+     5,7,2,0.78000
+     2,0,3,1.02000
+     3,0,3,1.02000
+     4,0,3,1.02000
+     5,0,3,1.02000
+     6,0,3,1.02000
+     1,1,3,1.02000
+     2,1,3,1.02000
+     3,1,3,1.02000
+     4,1,3,1.02000
+     5,1,3,1.02000
+     6,1,3,1.02000
+     7,1,3,1.02000
+     0,2,3,1.02000
+     1,2,3,1.02000
+     2,2,3,1.02000
+     3,2,3,1.02000
+     4,2,3,1.02000
+     5,2,3,1.02000
+     6,2,3,1.02000
+     7,2,3,1.02000
+     8,2,3,1.02000
+     0,3,3,1.02000
+     1,3,3,1.02000
+     2,3,3,1.02000
+     3,3,3,1.02000
+     4,3,3,1.02000
+     5,3,3,1.02000
+     6,3,3,1.02000
+     7,3,3,1.02000
+     8,3,3,1.02000
+     0,4,3,1.02000
+     1,4,3,1.02000
+     2,4,3,1.02000
+     3,4,3,1.02000
+     4,4,3,1.02000
+     5,4,3,1.02000
+     6,4,3,1.02000
+     7,4,3,1.02000
+     8,4,3,1.02000
+     0,5,3,1.02000
+     1,5,3,1.02000
+     2,5,3,1.02000
+     3,5,3,1.02000
+     4,5,3,1.02000
+     5,5,3,1.02000
+     6,5,3,1.02000
+     7,5,3,1.02000
+     8,5,3,1.02000
+     0,6,3,1.02000
+     1,6,3,1.02000
+     2,6,3,1.02000
+     3,6,3,1.02000
+     4,6,3,1.02000
+     5,6,3,1.02000
+     6,6,3,1.02000
+     7,6,3,1.02000
+     8,6,3,1.02000
+     1,7,3,1.02000
+     2,7,3,1.02000
+     3,7,3,1.02000
+     4,7,3,1.02000
+     5,7,3,1.02000
+     6,7,3,1.02000
+     7,7,3,1.02000
+     2,8,3,1.02000
+     3,8,3,1.02000
+     4,8,3,1.02000
+     5,8,3,1.02000
+     6,8,3,1.02000
+     3,1,4,1.01000
+     4,1,4,1.01000
+     5,1,4,1.01000
+     2,2,4,1.01000
+     3,2,4,1.01000
+     4,2,4,1.01000
+     5,2,4,1.01000
+     6,2,4,1.01000
+     1,3,4,1.01000
+     2,3,4,1.01000
+     3,3,4,1.01000
+     4,3,4,1.01000
+     5,3,4,1.01000
+     6,3,4,1.01000
+     7,3,4,1.01000
+     1,4,4,1.01000
+     2,4,4,1.01000
+     3,4,4,1.01000
+     4,4,4,1.01000
+     5,4,4,1.01000
+     6,4,4,1.01000
+     7,4,4,1.01000
+     1,5,4,1.01000
+     2,5,4,1.01000
+     3,5,4,1.01000
+     4,5,4,1.01000
+     5,5,4,1.01000
+     6,5,4,1.01000
+     7,5,4,1.01000
+     2,6,4,1.01000
+     3,6,4,1.01000
+     4,6,4,1.01000
+     5,6,4,1.01000
+     6,6,4,1.01000
+     3,7,4,1.01000
+     4,7,4,1.01000
+     5,7,4,1.01000
+     3,2,5,0.95000
+     4,2,5,0.95000
+     5,2,5,0.95000
+     2,3,5,0.95000
+     3,3,5,0.95000
+     4,3,5,0.95000
+     5,3,5,0.95000
+     6,3,5,0.95000
+     2,4,5,0.95000
+     3,4,5,0.95000
+     4,4,5,0.95000
+     5,4,5,0.95000
+     6,4,5,0.95000
+     2,5,5,0.95000
+     3,5,5,0.95000
+     4,5,5,0.95000
+     5,5,5,0.95000
+     6,5,5,0.95000
+     3,6,5,0.95000
+     4,6,5,0.95000
+     5,6,5,0.95000
+     3,2,6,0.70000
+     4,2,6,0.70000
+     5,2,6,0.70000
+     2,3,6,0.70000
+     3,3,6,0.70000
+     4,3,6,0.70000
+     5,3,6,0.70000
+     6,3,6,0.70000
+     2,4,6,0.70000
+     3,4,6,0.70000
+     4,4,6,0.70000
+     5,4,6,0.70000
+     6,4,6,0.70000
+     2,5,6,0.70000
+     3,5,6,0.70000
+     4,5,6,0.70000
+     5,5,6,0.70000
+     6,5,6,0.70000
+     3,6,6,0.70000
+     4,6,6,0.70000
+     5,6,6,0.70000
+     4,4,7,0.14000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 2162853 </Color>
+     <Group>  </Group>
+     <Author> 00MG35 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00BL15 </ID>
+     <Description> 00BL15 </Description>
+     <AlternativeName> 00BL15 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.28000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 9.00000 </Height>
+     <Width> 5.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 6.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 5 </xy_cells>
+     <z_cells> 9 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="5" dataJ="5" zlayers="9" defaultValue="0.00000">
+     1,1,3,0.19000
+     2,1,3,0.19000
+     3,1,3,0.19000
+     1,2,3,0.19000
+     2,2,3,0.19000
+     3,2,3,0.19000
+     1,3,3,0.19000
+     2,3,3,0.19000
+     3,3,3,0.19000
+     1,0,4,0.30000
+     2,0,4,0.30000
+     3,0,4,0.30000
+     0,1,4,0.30000
+     1,1,4,0.30000
+     2,1,4,0.30000
+     3,1,4,0.30000
+     4,1,4,0.30000
+     0,2,4,0.30000
+     1,2,4,0.30000
+     2,2,4,0.30000
+     3,2,4,0.30000
+     4,2,4,0.30000
+     0,3,4,0.30000
+     1,3,4,0.30000
+     2,3,4,0.30000
+     3,3,4,0.30000
+     4,3,4,0.30000
+     1,4,4,0.30000
+     2,4,4,0.30000
+     3,4,4,0.30000
+     1,0,5,0.46000
+     2,0,5,0.46000
+     3,0,5,0.46000
+     0,1,5,0.46000
+     1,1,5,0.46000
+     2,1,5,0.46000
+     3,1,5,0.46000
+     4,1,5,0.46000
+     0,2,5,0.46000
+     1,2,5,0.46000
+     2,2,5,0.46000
+     3,2,5,0.46000
+     4,2,5,0.46000
+     0,3,5,0.46000
+     1,3,5,0.46000
+     2,3,5,0.46000
+     3,3,5,0.46000
+     4,3,5,0.46000
+     1,4,5,0.46000
+     2,4,5,0.46000
+     3,4,5,0.46000
+     1,0,6,0.45000
+     2,0,6,0.45000
+     3,0,6,0.45000
+     0,1,6,0.45000
+     1,1,6,0.45000
+     2,1,6,0.45000
+     3,1,6,0.45000
+     4,1,6,0.45000
+     0,2,6,0.45000
+     1,2,6,0.45000
+     2,2,6,0.45000
+     3,2,6,0.45000
+     4,2,6,0.45000
+     0,3,6,0.45000
+     1,3,6,0.45000
+     2,3,6,0.45000
+     3,3,6,0.45000
+     4,3,6,0.45000
+     1,4,6,0.45000
+     2,4,6,0.45000
+     3,4,6,0.45000
+     1,1,7,0.38000
+     2,1,7,0.38000
+     3,1,7,0.38000
+     1,2,7,0.38000
+     2,2,7,0.38000
+     3,2,7,0.38000
+     1,3,7,0.38000
+     2,3,7,0.38000
+     3,3,7,0.38000
+     2,2,8,0.11000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 65535 </Color>
+     <Group>  </Group>
+     <Author> 00BL15 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00BL25 </ID>
+     <Description> 00BL25 </Description>
+     <AlternativeName> 00BL25 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.28000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 12.00000 </Height>
+     <Width> 7.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 6.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 7 </xy_cells>
+     <z_cells> 12 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="7" dataJ="7" zlayers="12" defaultValue="0.00000">
+     2,2,3,0.29000
+     3,2,3,0.29000
+     4,2,3,0.29000
+     2,3,3,0.29000
+     3,3,3,0.29000
+     4,3,3,0.29000
+     2,4,3,0.29000
+     3,4,3,0.29000
+     4,4,3,0.29000
+     2,1,4,0.35000
+     3,1,4,0.35000
+     4,1,4,0.35000
+     1,2,4,0.35000
+     2,2,4,0.35000
+     3,2,4,0.35000
+     4,2,4,0.35000
+     5,2,4,0.35000
+     1,3,4,0.35000
+     2,3,4,0.35000
+     3,3,4,0.35000
+     4,3,4,0.35000
+     5,3,4,0.35000
+     1,4,4,0.35000
+     2,4,4,0.35000
+     3,4,4,0.35000
+     4,4,4,0.35000
+     5,4,4,0.35000
+     2,5,4,0.35000
+     3,5,4,0.35000
+     4,5,4,0.35000
+     2,0,5,0.40000
+     3,0,5,0.40000
+     4,0,5,0.40000
+     1,1,5,0.40000
+     2,1,5,0.40000
+     3,1,5,0.40000
+     4,1,5,0.40000
+     5,1,5,0.40000
+     0,2,5,0.40000
+     1,2,5,0.40000
+     2,2,5,0.40000
+     3,2,5,0.40000
+     4,2,5,0.40000
+     5,2,5,0.40000
+     6,2,5,0.40000
+     0,3,5,0.40000
+     1,3,5,0.40000
+     2,3,5,0.40000
+     3,3,5,0.40000
+     4,3,5,0.40000
+     5,3,5,0.40000
+     6,3,5,0.40000
+     0,4,5,0.40000
+     1,4,5,0.40000
+     2,4,5,0.40000
+     3,4,5,0.40000
+     4,4,5,0.40000
+     5,4,5,0.40000
+     6,4,5,0.40000
+     1,5,5,0.40000
+     2,5,5,0.40000
+     3,5,5,0.40000
+     4,5,5,0.40000
+     5,5,5,0.40000
+     2,6,5,0.40000
+     3,6,5,0.40000
+     4,6,5,0.40000
+     2,0,6,0.40000
+     3,0,6,0.40000
+     4,0,6,0.40000
+     1,1,6,0.40000
+     2,1,6,0.40000
+     3,1,6,0.40000
+     4,1,6,0.40000
+     5,1,6,0.40000
+     0,2,6,0.40000
+     1,2,6,0.40000
+     2,2,6,0.40000
+     3,2,6,0.40000
+     4,2,6,0.40000
+     5,2,6,0.40000
+     6,2,6,0.40000
+     0,3,6,0.40000
+     1,3,6,0.40000
+     2,3,6,0.40000
+     3,3,6,0.40000
+     4,3,6,0.40000
+     5,3,6,0.40000
+     6,3,6,0.40000
+     0,4,6,0.40000
+     1,4,6,0.40000
+     2,4,6,0.40000
+     3,4,6,0.40000
+     4,4,6,0.40000
+     5,4,6,0.40000
+     6,4,6,0.40000
+     1,5,6,0.40000
+     2,5,6,0.40000
+     3,5,6,0.40000
+     4,5,6,0.40000
+     5,5,6,0.40000
+     2,6,6,0.40000
+     3,6,6,0.40000
+     4,6,6,0.40000
+     2,0,7,0.39000
+     3,0,7,0.39000
+     4,0,7,0.39000
+     1,1,7,0.39000
+     2,1,7,0.39000
+     3,1,7,0.39000
+     4,1,7,0.39000
+     5,1,7,0.39000
+     0,2,7,0.39000
+     1,2,7,0.39000
+     2,2,7,0.39000
+     3,2,7,0.39000
+     4,2,7,0.39000
+     5,2,7,0.39000
+     6,2,7,0.39000
+     0,3,7,0.39000
+     1,3,7,0.39000
+     2,3,7,0.39000
+     3,3,7,0.39000
+     4,3,7,0.39000
+     5,3,7,0.39000
+     6,3,7,0.39000
+     0,4,7,0.39000
+     1,4,7,0.39000
+     2,4,7,0.39000
+     3,4,7,0.39000
+     4,4,7,0.39000
+     5,4,7,0.39000
+     6,4,7,0.39000
+     1,5,7,0.39000
+     2,5,7,0.39000
+     3,5,7,0.39000
+     4,5,7,0.39000
+     5,5,7,0.39000
+     2,6,7,0.39000
+     3,6,7,0.39000
+     4,6,7,0.39000
+     2,0,8,0.37000
+     3,0,8,0.37000
+     4,0,8,0.37000
+     1,1,8,0.37000
+     2,1,8,0.37000
+     3,1,8,0.37000
+     4,1,8,0.37000
+     5,1,8,0.37000
+     0,2,8,0.37000
+     1,2,8,0.37000
+     2,2,8,0.37000
+     3,2,8,0.37000
+     4,2,8,0.37000
+     5,2,8,0.37000
+     6,2,8,0.37000
+     0,3,8,0.37000
+     1,3,8,0.37000
+     2,3,8,0.37000
+     3,3,8,0.37000
+     4,3,8,0.37000
+     5,3,8,0.37000
+     6,3,8,0.37000
+     0,4,8,0.37000
+     1,4,8,0.37000
+     2,4,8,0.37000
+     3,4,8,0.37000
+     4,4,8,0.37000
+     5,4,8,0.37000
+     6,4,8,0.37000
+     1,5,8,0.37000
+     2,5,8,0.37000
+     3,5,8,0.37000
+     4,5,8,0.37000
+     5,5,8,0.37000
+     2,6,8,0.37000
+     3,6,8,0.37000
+     4,6,8,0.37000
+     2,1,9,0.30000
+     3,1,9,0.30000
+     4,1,9,0.30000
+     1,2,9,0.30000
+     2,2,9,0.30000
+     3,2,9,0.30000
+     4,2,9,0.30000
+     5,2,9,0.30000
+     1,3,9,0.30000
+     2,3,9,0.30000
+     3,3,9,0.30000
+     4,3,9,0.30000
+     5,3,9,0.30000
+     1,4,9,0.30000
+     2,4,9,0.30000
+     3,4,9,0.30000
+     4,4,9,0.30000
+     5,4,9,0.30000
+     2,5,9,0.30000
+     3,5,9,0.30000
+     4,5,9,0.30000
+     2,2,10,0.17000
+     3,2,10,0.17000
+     4,2,10,0.17000
+     2,3,10,0.17000
+     3,3,10,0.17000
+     4,3,10,0.17000
+     2,4,10,0.17000
+     3,4,10,0.17000
+     4,4,10,0.17000
+     3,3,11,0.02000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 39372 </Color>
+     <Group>  </Group>
+     <Author> 00BL25 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00BL35 </ID>
+     <Description> 00BL35 </Description>
+     <AlternativeName> 00BL35 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.28000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 15.00000 </Height>
+     <Width> 9.00000 </Width>
+     <Depth> 0.45000 </Depth>
+     <RootDiameter> 6.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 9 </xy_cells>
+     <z_cells> 15 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="9" dataJ="9" zlayers="15" defaultValue="0.00000">
+     3,2,3,0.33000
+     4,2,3,0.33000
+     5,2,3,0.33000
+     2,3,3,0.33000
+     3,3,3,0.33000
+     4,3,3,0.33000
+     5,3,3,0.33000
+     6,3,3,0.33000
+     2,4,3,0.33000
+     3,4,3,0.33000
+     4,4,3,0.33000
+     5,4,3,0.33000
+     6,4,3,0.33000
+     2,5,3,0.33000
+     3,5,3,0.33000
+     4,5,3,0.33000
+     5,5,3,0.33000
+     6,5,3,0.33000
+     3,6,3,0.33000
+     4,6,3,0.33000
+     5,6,3,0.33000
+     3,1,4,0.36000
+     4,1,4,0.36000
+     5,1,4,0.36000
+     2,2,4,0.36000
+     3,2,4,0.36000
+     4,2,4,0.36000
+     5,2,4,0.36000
+     6,2,4,0.36000
+     1,3,4,0.36000
+     2,3,4,0.36000
+     3,3,4,0.36000
+     4,3,4,0.36000
+     5,3,4,0.36000
+     6,3,4,0.36000
+     7,3,4,0.36000
+     1,4,4,0.36000
+     2,4,4,0.36000
+     3,4,4,0.36000
+     4,4,4,0.36000
+     5,4,4,0.36000
+     6,4,4,0.36000
+     7,4,4,0.36000
+     1,5,4,0.36000
+     2,5,4,0.36000
+     3,5,4,0.36000
+     4,5,4,0.36000
+     5,5,4,0.36000
+     6,5,4,0.36000
+     7,5,4,0.36000
+     2,6,4,0.36000
+     3,6,4,0.36000
+     4,6,4,0.36000
+     5,6,4,0.36000
+     6,6,4,0.36000
+     3,7,4,0.36000
+     4,7,4,0.36000
+     5,7,4,0.36000
+     3,1,5,0.39000
+     4,1,5,0.39000
+     5,1,5,0.39000
+     2,2,5,0.39000
+     3,2,5,0.39000
+     4,2,5,0.39000
+     5,2,5,0.39000
+     6,2,5,0.39000
+     1,3,5,0.39000
+     2,3,5,0.39000
+     3,3,5,0.39000
+     4,3,5,0.39000
+     5,3,5,0.39000
+     6,3,5,0.39000
+     7,3,5,0.39000
+     1,4,5,0.39000
+     2,4,5,0.39000
+     3,4,5,0.39000
+     4,4,5,0.39000
+     5,4,5,0.39000
+     6,4,5,0.39000
+     7,4,5,0.39000
+     1,5,5,0.39000
+     2,5,5,0.39000
+     3,5,5,0.39000
+     4,5,5,0.39000
+     5,5,5,0.39000
+     6,5,5,0.39000
+     7,5,5,0.39000
+     2,6,5,0.39000
+     3,6,5,0.39000
+     4,6,5,0.39000
+     5,6,5,0.39000
+     6,6,5,0.39000
+     3,7,5,0.39000
+     4,7,5,0.39000
+     5,7,5,0.39000
+     2,0,6,0.39000
+     3,0,6,0.39000
+     4,0,6,0.39000
+     5,0,6,0.39000
+     6,0,6,0.39000
+     1,1,6,0.39000
+     2,1,6,0.39000
+     3,1,6,0.39000
+     4,1,6,0.39000
+     5,1,6,0.39000
+     6,1,6,0.39000
+     7,1,6,0.39000
+     0,2,6,0.39000
+     1,2,6,0.39000
+     2,2,6,0.39000
+     3,2,6,0.39000
+     4,2,6,0.39000
+     5,2,6,0.39000
+     6,2,6,0.39000
+     7,2,6,0.39000
+     8,2,6,0.39000
+     0,3,6,0.39000
+     1,3,6,0.39000
+     2,3,6,0.39000
+     3,3,6,0.39000
+     4,3,6,0.39000
+     5,3,6,0.39000
+     6,3,6,0.39000
+     7,3,6,0.39000
+     8,3,6,0.39000
+     0,4,6,0.39000
+     1,4,6,0.39000
+     2,4,6,0.39000
+     3,4,6,0.39000
+     4,4,6,0.39000
+     5,4,6,0.39000
+     6,4,6,0.39000
+     7,4,6,0.39000
+     8,4,6,0.39000
+     0,5,6,0.39000
+     1,5,6,0.39000
+     2,5,6,0.39000
+     3,5,6,0.39000
+     4,5,6,0.39000
+     5,5,6,0.39000
+     6,5,6,0.39000
+     7,5,6,0.39000
+     8,5,6,0.39000
+     0,6,6,0.39000
+     1,6,6,0.39000
+     2,6,6,0.39000
+     3,6,6,0.39000
+     4,6,6,0.39000
+     5,6,6,0.39000
+     6,6,6,0.39000
+     7,6,6,0.39000
+     8,6,6,0.39000
+     1,7,6,0.39000
+     2,7,6,0.39000
+     3,7,6,0.39000
+     4,7,6,0.39000
+     5,7,6,0.39000
+     6,7,6,0.39000
+     7,7,6,0.39000
+     2,8,6,0.39000
+     3,8,6,0.39000
+     4,8,6,0.39000
+     5,8,6,0.39000
+     6,8,6,0.39000
+     2,0,7,0.39000
+     3,0,7,0.39000
+     4,0,7,0.39000
+     5,0,7,0.39000
+     6,0,7,0.39000
+     1,1,7,0.39000
+     2,1,7,0.39000
+     3,1,7,0.39000
+     4,1,7,0.39000
+     5,1,7,0.39000
+     6,1,7,0.39000
+     7,1,7,0.39000
+     0,2,7,0.39000
+     1,2,7,0.39000
+     2,2,7,0.39000
+     3,2,7,0.39000
+     4,2,7,0.39000
+     5,2,7,0.39000
+     6,2,7,0.39000
+     7,2,7,0.39000
+     8,2,7,0.39000
+     0,3,7,0.39000
+     1,3,7,0.39000
+     2,3,7,0.39000
+     3,3,7,0.39000
+     4,3,7,0.39000
+     5,3,7,0.39000
+     6,3,7,0.39000
+     7,3,7,0.39000
+     8,3,7,0.39000
+     0,4,7,0.39000
+     1,4,7,0.39000
+     2,4,7,0.39000
+     3,4,7,0.39000
+     4,4,7,0.39000
+     5,4,7,0.39000
+     6,4,7,0.39000
+     7,4,7,0.39000
+     8,4,7,0.39000
+     0,5,7,0.39000
+     1,5,7,0.39000
+     2,5,7,0.39000
+     3,5,7,0.39000
+     4,5,7,0.39000
+     5,5,7,0.39000
+     6,5,7,0.39000
+     7,5,7,0.39000
+     8,5,7,0.39000
+     0,6,7,0.39000
+     1,6,7,0.39000
+     2,6,7,0.39000
+     3,6,7,0.39000
+     4,6,7,0.39000
+     5,6,7,0.39000
+     6,6,7,0.39000
+     7,6,7,0.39000
+     8,6,7,0.39000
+     1,7,7,0.39000
+     2,7,7,0.39000
+     3,7,7,0.39000
+     4,7,7,0.39000
+     5,7,7,0.39000
+     6,7,7,0.39000
+     7,7,7,0.39000
+     2,8,7,0.39000
+     3,8,7,0.39000
+     4,8,7,0.39000
+     5,8,7,0.39000
+     6,8,7,0.39000
+     2,0,8,0.39000
+     3,0,8,0.39000
+     4,0,8,0.39000
+     5,0,8,0.39000
+     6,0,8,0.39000
+     1,1,8,0.39000
+     2,1,8,0.39000
+     3,1,8,0.39000
+     4,1,8,0.39000
+     5,1,8,0.39000
+     6,1,8,0.39000
+     7,1,8,0.39000
+     0,2,8,0.39000
+     1,2,8,0.39000
+     2,2,8,0.39000
+     3,2,8,0.39000
+     4,2,8,0.39000
+     5,2,8,0.39000
+     6,2,8,0.39000
+     7,2,8,0.39000
+     8,2,8,0.39000
+     0,3,8,0.39000
+     1,3,8,0.39000
+     2,3,8,0.39000
+     3,3,8,0.39000
+     4,3,8,0.39000
+     5,3,8,0.39000
+     6,3,8,0.39000
+     7,3,8,0.39000
+     8,3,8,0.39000
+     0,4,8,0.39000
+     1,4,8,0.39000
+     2,4,8,0.39000
+     3,4,8,0.39000
+     4,4,8,0.39000
+     5,4,8,0.39000
+     6,4,8,0.39000
+     7,4,8,0.39000
+     8,4,8,0.39000
+     0,5,8,0.39000
+     1,5,8,0.39000
+     2,5,8,0.39000
+     3,5,8,0.39000
+     4,5,8,0.39000
+     5,5,8,0.39000
+     6,5,8,0.39000
+     7,5,8,0.39000
+     8,5,8,0.39000
+     0,6,8,0.39000
+     1,6,8,0.39000
+     2,6,8,0.39000
+     3,6,8,0.39000
+     4,6,8,0.39000
+     5,6,8,0.39000
+     6,6,8,0.39000
+     7,6,8,0.39000
+     8,6,8,0.39000
+     1,7,8,0.39000
+     2,7,8,0.39000
+     3,7,8,0.39000
+     4,7,8,0.39000
+     5,7,8,0.39000
+     6,7,8,0.39000
+     7,7,8,0.39000
+     2,8,8,0.39000
+     3,8,8,0.39000
+     4,8,8,0.39000
+     5,8,8,0.39000
+     6,8,8,0.39000
+     2,0,9,0.38000
+     3,0,9,0.38000
+     4,0,9,0.38000
+     5,0,9,0.38000
+     6,0,9,0.38000
+     1,1,9,0.38000
+     2,1,9,0.38000
+     3,1,9,0.38000
+     4,1,9,0.38000
+     5,1,9,0.38000
+     6,1,9,0.38000
+     7,1,9,0.38000
+     0,2,9,0.38000
+     1,2,9,0.38000
+     2,2,9,0.38000
+     3,2,9,0.38000
+     4,2,9,0.38000
+     5,2,9,0.38000
+     6,2,9,0.38000
+     7,2,9,0.38000
+     8,2,9,0.38000
+     0,3,9,0.38000
+     1,3,9,0.38000
+     2,3,9,0.38000
+     3,3,9,0.38000
+     4,3,9,0.38000
+     5,3,9,0.38000
+     6,3,9,0.38000
+     7,3,9,0.38000
+     8,3,9,0.38000
+     0,4,9,0.38000
+     1,4,9,0.38000
+     2,4,9,0.38000
+     3,4,9,0.38000
+     4,4,9,0.38000
+     5,4,9,0.38000
+     6,4,9,0.38000
+     7,4,9,0.38000
+     8,4,9,0.38000
+     0,5,9,0.38000
+     1,5,9,0.38000
+     2,5,9,0.38000
+     3,5,9,0.38000
+     4,5,9,0.38000
+     5,5,9,0.38000
+     6,5,9,0.38000
+     7,5,9,0.38000
+     8,5,9,0.38000
+     0,6,9,0.38000
+     1,6,9,0.38000
+     2,6,9,0.38000
+     3,6,9,0.38000
+     4,6,9,0.38000
+     5,6,9,0.38000
+     6,6,9,0.38000
+     7,6,9,0.38000
+     8,6,9,0.38000
+     1,7,9,0.38000
+     2,7,9,0.38000
+     3,7,9,0.38000
+     4,7,9,0.38000
+     5,7,9,0.38000
+     6,7,9,0.38000
+     7,7,9,0.38000
+     2,8,9,0.38000
+     3,8,9,0.38000
+     4,8,9,0.38000
+     5,8,9,0.38000
+     6,8,9,0.38000
+     3,1,10,0.36000
+     4,1,10,0.36000
+     5,1,10,0.36000
+     2,2,10,0.36000
+     3,2,10,0.36000
+     4,2,10,0.36000
+     5,2,10,0.36000
+     6,2,10,0.36000
+     1,3,10,0.36000
+     2,3,10,0.36000
+     3,3,10,0.36000
+     4,3,10,0.36000
+     5,3,10,0.36000
+     6,3,10,0.36000
+     7,3,10,0.36000
+     1,4,10,0.36000
+     2,4,10,0.36000
+     3,4,10,0.36000
+     4,4,10,0.36000
+     5,4,10,0.36000
+     6,4,10,0.36000
+     7,4,10,0.36000
+     1,5,10,0.36000
+     2,5,10,0.36000
+     3,5,10,0.36000
+     4,5,10,0.36000
+     5,5,10,0.36000
+     6,5,10,0.36000
+     7,5,10,0.36000
+     2,6,10,0.36000
+     3,6,10,0.36000
+     4,6,10,0.36000
+     5,6,10,0.36000
+     6,6,10,0.36000
+     3,7,10,0.36000
+     4,7,10,0.36000
+     5,7,10,0.36000
+     3,1,11,0.33000
+     4,1,11,0.33000
+     5,1,11,0.33000
+     2,2,11,0.33000
+     3,2,11,0.33000
+     4,2,11,0.33000
+     5,2,11,0.33000
+     6,2,11,0.33000
+     1,3,11,0.33000
+     2,3,11,0.33000
+     3,3,11,0.33000
+     4,3,11,0.33000
+     5,3,11,0.33000
+     6,3,11,0.33000
+     7,3,11,0.33000
+     1,4,11,0.33000
+     2,4,11,0.33000
+     3,4,11,0.33000
+     4,4,11,0.33000
+     5,4,11,0.33000
+     6,4,11,0.33000
+     7,4,11,0.33000
+     1,5,11,0.33000
+     2,5,11,0.33000
+     3,5,11,0.33000
+     4,5,11,0.33000
+     5,5,11,0.33000
+     6,5,11,0.33000
+     7,5,11,0.33000
+     2,6,11,0.33000
+     3,6,11,0.33000
+     4,6,11,0.33000
+     5,6,11,0.33000
+     6,6,11,0.33000
+     3,7,11,0.33000
+     4,7,11,0.33000
+     5,7,11,0.33000
+     3,2,12,0.28000
+     4,2,12,0.28000
+     5,2,12,0.28000
+     2,3,12,0.28000
+     3,3,12,0.28000
+     4,3,12,0.28000
+     5,3,12,0.28000
+     6,3,12,0.28000
+     2,4,12,0.28000
+     3,4,12,0.28000
+     4,4,12,0.28000
+     5,4,12,0.28000
+     6,4,12,0.28000
+     2,5,12,0.28000
+     3,5,12,0.28000
+     4,5,12,0.28000
+     5,5,12,0.28000
+     6,5,12,0.28000
+     3,6,12,0.28000
+     4,6,12,0.28000
+     5,6,12,0.28000
+     3,3,13,0.20000
+     4,3,13,0.20000
+     5,3,13,0.20000
+     3,4,13,0.20000
+     4,4,13,0.20000
+     5,4,13,0.20000
+     3,5,13,0.20000
+     4,5,13,0.20000
+     5,5,13,0.20000
+     4,4,14,0.08000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 13158 </Color>
+     <Group>  </Group>
+     <Author> 00BL35 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00RS15 </ID>
+     <Description> 00RS15 </Description>
+     <AlternativeName> 00RS15 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.31000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 5.00000 </Height>
+     <Width> 5.00000 </Width>
+     <Depth> 0.60000 </Depth>
+     <RootDiameter> 8.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 5 </xy_cells>
+     <z_cells> 5 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="5" dataJ="5" zlayers="5" defaultValue="0.00000">
+     1,0,2,0.24000
+     2,0,2,0.24000
+     3,0,2,0.24000
+     0,1,2,0.24000
+     1,1,2,0.24000
+     2,1,2,0.24000
+     3,1,2,0.24000
+     4,1,2,0.24000
+     0,2,2,0.24000
+     1,2,2,0.24000
+     2,2,2,0.24000
+     3,2,2,0.24000
+     4,2,2,0.24000
+     0,3,2,0.24000
+     1,3,2,0.24000
+     2,3,2,0.24000
+     3,3,2,0.24000
+     4,3,2,0.24000
+     1,4,2,0.24000
+     2,4,2,0.24000
+     3,4,2,0.24000
+     1,0,3,1.37000
+     2,0,3,1.37000
+     3,0,3,1.37000
+     0,1,3,1.37000
+     1,1,3,1.37000
+     2,1,3,1.37000
+     3,1,3,1.37000
+     4,1,3,1.37000
+     0,2,3,1.37000
+     1,2,3,1.37000
+     2,2,3,1.37000
+     3,2,3,1.37000
+     4,2,3,1.37000
+     0,3,3,1.37000
+     1,3,3,1.37000
+     2,3,3,1.37000
+     3,3,3,1.37000
+     4,3,3,1.37000
+     1,4,3,1.37000
+     2,4,3,1.37000
+     3,4,3,1.37000
+     1,1,4,0.98000
+     2,1,4,0.98000
+     3,1,4,0.98000
+     1,2,4,0.98000
+     2,2,4,0.98000
+     3,2,4,0.98000
+     1,3,4,0.98000
+     2,3,4,0.98000
+     3,3,4,0.98000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 13421619 </Color>
+     <Group>  </Group>
+     <Author> 00RS15 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00RS25 </ID>
+     <Description> 00RS25 </Description>
+     <AlternativeName> 00RS25 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.31000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 6.00000 </Height>
+     <Width> 9.00000 </Width>
+     <Depth> 0.60000 </Depth>
+     <RootDiameter> 8.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 9 </xy_cells>
+     <z_cells> 6 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="9" dataJ="9" zlayers="6" defaultValue="0.00000">
+     3,1,2,0.80000
+     4,1,2,0.80000
+     5,1,2,0.80000
+     2,2,2,0.80000
+     3,2,2,0.80000
+     4,2,2,0.80000
+     5,2,2,0.80000
+     6,2,2,0.80000
+     1,3,2,0.80000
+     2,3,2,0.80000
+     3,3,2,0.80000
+     4,3,2,0.80000
+     5,3,2,0.80000
+     6,3,2,0.80000
+     7,3,2,0.80000
+     1,4,2,0.80000
+     2,4,2,0.80000
+     3,4,2,0.80000
+     4,4,2,0.80000
+     5,4,2,0.80000
+     6,4,2,0.80000
+     7,4,2,0.80000
+     1,5,2,0.80000
+     2,5,2,0.80000
+     3,5,2,0.80000
+     4,5,2,0.80000
+     5,5,2,0.80000
+     6,5,2,0.80000
+     7,5,2,0.80000
+     2,6,2,0.80000
+     3,6,2,0.80000
+     4,6,2,0.80000
+     5,6,2,0.80000
+     6,6,2,0.80000
+     3,7,2,0.80000
+     4,7,2,0.80000
+     5,7,2,0.80000
+     2,0,3,1.71000
+     3,0,3,1.71000
+     4,0,3,1.71000
+     5,0,3,1.71000
+     6,0,3,1.71000
+     1,1,3,1.71000
+     2,1,3,1.71000
+     3,1,3,1.71000
+     4,1,3,1.71000
+     5,1,3,1.71000
+     6,1,3,1.71000
+     7,1,3,1.71000
+     0,2,3,1.71000
+     1,2,3,1.71000
+     2,2,3,1.71000
+     3,2,3,1.71000
+     4,2,3,1.71000
+     5,2,3,1.71000
+     6,2,3,1.71000
+     7,2,3,1.71000
+     8,2,3,1.71000
+     0,3,3,1.71000
+     1,3,3,1.71000
+     2,3,3,1.71000
+     3,3,3,1.71000
+     4,3,3,1.71000
+     5,3,3,1.71000
+     6,3,3,1.71000
+     7,3,3,1.71000
+     8,3,3,1.71000
+     0,4,3,1.71000
+     1,4,3,1.71000
+     2,4,3,1.71000
+     3,4,3,1.71000
+     4,4,3,1.71000
+     5,4,3,1.71000
+     6,4,3,1.71000
+     7,4,3,1.71000
+     8,4,3,1.71000
+     0,5,3,1.71000
+     1,5,3,1.71000
+     2,5,3,1.71000
+     3,5,3,1.71000
+     4,5,3,1.71000
+     5,5,3,1.71000
+     6,5,3,1.71000
+     7,5,3,1.71000
+     8,5,3,1.71000
+     0,6,3,1.71000
+     1,6,3,1.71000
+     2,6,3,1.71000
+     3,6,3,1.71000
+     4,6,3,1.71000
+     5,6,3,1.71000
+     6,6,3,1.71000
+     7,6,3,1.71000
+     8,6,3,1.71000
+     1,7,3,1.71000
+     2,7,3,1.71000
+     3,7,3,1.71000
+     4,7,3,1.71000
+     5,7,3,1.71000
+     6,7,3,1.71000
+     7,7,3,1.71000
+     2,8,3,1.71000
+     3,8,3,1.71000
+     4,8,3,1.71000
+     5,8,3,1.71000
+     6,8,3,1.71000
+     2,0,4,1.66000
+     3,0,4,1.66000
+     4,0,4,1.66000
+     5,0,4,1.66000
+     6,0,4,1.66000
+     1,1,4,1.66000
+     2,1,4,1.66000
+     3,1,4,1.66000
+     4,1,4,1.66000
+     5,1,4,1.66000
+     6,1,4,1.66000
+     7,1,4,1.66000
+     0,2,4,1.66000
+     1,2,4,1.66000
+     2,2,4,1.66000
+     3,2,4,1.66000
+     4,2,4,1.66000
+     5,2,4,1.66000
+     6,2,4,1.66000
+     7,2,4,1.66000
+     8,2,4,1.66000
+     0,3,4,1.66000
+     1,3,4,1.66000
+     2,3,4,1.66000
+     3,3,4,1.66000
+     4,3,4,1.66000
+     5,3,4,1.66000
+     6,3,4,1.66000
+     7,3,4,1.66000
+     8,3,4,1.66000
+     0,4,4,1.66000
+     1,4,4,1.66000
+     2,4,4,1.66000
+     3,4,4,1.66000
+     4,4,4,1.66000
+     5,4,4,1.66000
+     6,4,4,1.66000
+     7,4,4,1.66000
+     8,4,4,1.66000
+     0,5,4,1.66000
+     1,5,4,1.66000
+     2,5,4,1.66000
+     3,5,4,1.66000
+     4,5,4,1.66000
+     5,5,4,1.66000
+     6,5,4,1.66000
+     7,5,4,1.66000
+     8,5,4,1.66000
+     0,6,4,1.66000
+     1,6,4,1.66000
+     2,6,4,1.66000
+     3,6,4,1.66000
+     4,6,4,1.66000
+     5,6,4,1.66000
+     6,6,4,1.66000
+     7,6,4,1.66000
+     8,6,4,1.66000
+     1,7,4,1.66000
+     2,7,4,1.66000
+     3,7,4,1.66000
+     4,7,4,1.66000
+     5,7,4,1.66000
+     6,7,4,1.66000
+     7,7,4,1.66000
+     2,8,4,1.66000
+     3,8,4,1.66000
+     4,8,4,1.66000
+     5,8,4,1.66000
+     6,8,4,1.66000
+     3,2,5,0.72000
+     4,2,5,0.72000
+     5,2,5,0.72000
+     2,3,5,0.72000
+     3,3,5,0.72000
+     4,3,5,0.72000
+     5,3,5,0.72000
+     6,3,5,0.72000
+     2,4,5,0.72000
+     3,4,5,0.72000
+     4,4,5,0.72000
+     5,4,5,0.72000
+     6,4,5,0.72000
+     2,5,5,0.72000
+     3,5,5,0.72000
+     4,5,5,0.72000
+     5,5,5,0.72000
+     6,5,5,0.72000
+     3,6,5,0.72000
+     4,6,5,0.72000
+     5,6,5,0.72000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 10053120 </Color>
+     <Group>  </Group>
+     <Author> 00RS25 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <PLANT3D>
+     <ID> 00RS35 </ID>
+     <Description> 00RS35 </Description>
+     <AlternativeName> 00RS35 </AlternativeName>
+     <Planttype> 0 </Planttype>
+     <Leaftype> 1 </Leaftype>
+     <Albedo> 0.31000 </Albedo>
+     <Eps> 0.96000 </Eps>
+     <Transmittance> 0.20000 </Transmittance>
+     <isoprene> 12.00000 </isoprene>
+     <leafweigth> 100.00000 </leafweigth>
+     <rs_min> 0.00000 </rs_min>
+     <Height> 8.00000 </Height>
+     <Width> 15.00000 </Width>
+     <Depth> 0.60000 </Depth>
+     <RootDiameter> 8.00000 </RootDiameter>
+     <cellsize> 1.00000 </cellsize>
+     <xy_cells> 15 </xy_cells>
+     <z_cells> 8 </z_cells>
+     <scalefactor> 1.00000 </scalefactor>
+     <LAD-Profile type="sparematrix-3D" dataI="15" dataJ="15" zlayers="8" defaultValue="0.00000">
+     5,2,2,1.22000
+     6,2,2,1.22000
+     7,2,2,1.22000
+     8,2,2,1.22000
+     9,2,2,1.22000
+     4,3,2,1.22000
+     5,3,2,1.22000
+     6,3,2,1.22000
+     7,3,2,1.22000
+     8,3,2,1.22000
+     9,3,2,1.22000
+     10,3,2,1.22000
+     3,4,2,1.22000
+     4,4,2,1.22000
+     5,4,2,1.22000
+     6,4,2,1.22000
+     7,4,2,1.22000
+     8,4,2,1.22000
+     9,4,2,1.22000
+     10,4,2,1.22000
+     11,4,2,1.22000
+     2,5,2,1.22000
+     3,5,2,1.22000
+     4,5,2,1.22000
+     5,5,2,1.22000
+     6,5,2,1.22000
+     7,5,2,1.22000
+     8,5,2,1.22000
+     9,5,2,1.22000
+     10,5,2,1.22000
+     11,5,2,1.22000
+     12,5,2,1.22000
+     2,6,2,1.22000
+     3,6,2,1.22000
+     4,6,2,1.22000
+     5,6,2,1.22000
+     6,6,2,1.22000
+     7,6,2,1.22000
+     8,6,2,1.22000
+     9,6,2,1.22000
+     10,6,2,1.22000
+     11,6,2,1.22000
+     12,6,2,1.22000
+     2,7,2,1.22000
+     3,7,2,1.22000
+     4,7,2,1.22000
+     5,7,2,1.22000
+     6,7,2,1.22000
+     7,7,2,1.22000
+     8,7,2,1.22000
+     9,7,2,1.22000
+     10,7,2,1.22000
+     11,7,2,1.22000
+     12,7,2,1.22000
+     2,8,2,1.22000
+     3,8,2,1.22000
+     4,8,2,1.22000
+     5,8,2,1.22000
+     6,8,2,1.22000
+     7,8,2,1.22000
+     8,8,2,1.22000
+     9,8,2,1.22000
+     10,8,2,1.22000
+     11,8,2,1.22000
+     12,8,2,1.22000
+     2,9,2,1.22000
+     3,9,2,1.22000
+     4,9,2,1.22000
+     5,9,2,1.22000
+     6,9,2,1.22000
+     7,9,2,1.22000
+     8,9,2,1.22000
+     9,9,2,1.22000
+     10,9,2,1.22000
+     11,9,2,1.22000
+     12,9,2,1.22000
+     3,10,2,1.22000
+     4,10,2,1.22000
+     5,10,2,1.22000
+     6,10,2,1.22000
+     7,10,2,1.22000
+     8,10,2,1.22000
+     9,10,2,1.22000
+     10,10,2,1.22000
+     11,10,2,1.22000
+     4,11,2,1.22000
+     5,11,2,1.22000
+     6,11,2,1.22000
+     7,11,2,1.22000
+     8,11,2,1.22000
+     9,11,2,1.22000
+     10,11,2,1.22000
+     5,12,2,1.22000
+     6,12,2,1.22000
+     7,12,2,1.22000
+     8,12,2,1.22000
+     9,12,2,1.22000
+     5,0,3,1.59000
+     6,0,3,1.59000
+     7,0,3,1.59000
+     8,0,3,1.59000
+     9,0,3,1.59000
+     3,1,3,1.59000
+     4,1,3,1.59000
+     5,1,3,1.59000
+     6,1,3,1.59000
+     7,1,3,1.59000
+     8,1,3,1.59000
+     9,1,3,1.59000
+     10,1,3,1.59000
+     11,1,3,1.59000
+     2,2,3,1.59000
+     3,2,3,1.59000
+     4,2,3,1.59000
+     5,2,3,1.59000
+     6,2,3,1.59000
+     7,2,3,1.59000
+     8,2,3,1.59000
+     9,2,3,1.59000
+     10,2,3,1.59000
+     11,2,3,1.59000
+     12,2,3,1.59000
+     1,3,3,1.59000
+     2,3,3,1.59000
+     3,3,3,1.59000
+     4,3,3,1.59000
+     5,3,3,1.59000
+     6,3,3,1.59000
+     7,3,3,1.59000
+     8,3,3,1.59000
+     9,3,3,1.59000
+     10,3,3,1.59000
+     11,3,3,1.59000
+     12,3,3,1.59000
+     13,3,3,1.59000
+     1,4,3,1.59000
+     2,4,3,1.59000
+     3,4,3,1.59000
+     4,4,3,1.59000
+     5,4,3,1.59000
+     6,4,3,1.59000
+     7,4,3,1.59000
+     8,4,3,1.59000
+     9,4,3,1.59000
+     10,4,3,1.59000
+     11,4,3,1.59000
+     12,4,3,1.59000
+     13,4,3,1.59000
+     0,5,3,1.59000
+     1,5,3,1.59000
+     2,5,3,1.59000
+     3,5,3,1.59000
+     4,5,3,1.59000
+     5,5,3,1.59000
+     6,5,3,1.59000
+     7,5,3,1.59000
+     8,5,3,1.59000
+     9,5,3,1.59000
+     10,5,3,1.59000
+     11,5,3,1.59000
+     12,5,3,1.59000
+     13,5,3,1.59000
+     14,5,3,1.59000
+     0,6,3,1.59000
+     1,6,3,1.59000
+     2,6,3,1.59000
+     3,6,3,1.59000
+     4,6,3,1.59000
+     5,6,3,1.59000
+     6,6,3,1.59000
+     7,6,3,1.59000
+     8,6,3,1.59000
+     9,6,3,1.59000
+     10,6,3,1.59000
+     11,6,3,1.59000
+     12,6,3,1.59000
+     13,6,3,1.59000
+     14,6,3,1.59000
+     0,7,3,1.59000
+     1,7,3,1.59000
+     2,7,3,1.59000
+     3,7,3,1.59000
+     4,7,3,1.59000
+     5,7,3,1.59000
+     6,7,3,1.59000
+     7,7,3,1.59000
+     8,7,3,1.59000
+     9,7,3,1.59000
+     10,7,3,1.59000
+     11,7,3,1.59000
+     12,7,3,1.59000
+     13,7,3,1.59000
+     14,7,3,1.59000
+     0,8,3,1.59000
+     1,8,3,1.59000
+     2,8,3,1.59000
+     3,8,3,1.59000
+     4,8,3,1.59000
+     5,8,3,1.59000
+     6,8,3,1.59000
+     7,8,3,1.59000
+     8,8,3,1.59000
+     9,8,3,1.59000
+     10,8,3,1.59000
+     11,8,3,1.59000
+     12,8,3,1.59000
+     13,8,3,1.59000
+     14,8,3,1.59000
+     0,9,3,1.59000
+     1,9,3,1.59000
+     2,9,3,1.59000
+     3,9,3,1.59000
+     4,9,3,1.59000
+     5,9,3,1.59000
+     6,9,3,1.59000
+     7,9,3,1.59000
+     8,9,3,1.59000
+     9,9,3,1.59000
+     10,9,3,1.59000
+     11,9,3,1.59000
+     12,9,3,1.59000
+     13,9,3,1.59000
+     14,9,3,1.59000
+     1,10,3,1.59000
+     2,10,3,1.59000
+     3,10,3,1.59000
+     4,10,3,1.59000
+     5,10,3,1.59000
+     6,10,3,1.59000
+     7,10,3,1.59000
+     8,10,3,1.59000
+     9,10,3,1.59000
+     10,10,3,1.59000
+     11,10,3,1.59000
+     12,10,3,1.59000
+     13,10,3,1.59000
+     1,11,3,1.59000
+     2,11,3,1.59000
+     3,11,3,1.59000
+     4,11,3,1.59000
+     5,11,3,1.59000
+     6,11,3,1.59000
+     7,11,3,1.59000
+     8,11,3,1.59000
+     9,11,3,1.59000
+     10,11,3,1.59000
+     11,11,3,1.59000
+     12,11,3,1.59000
+     13,11,3,1.59000
+     2,12,3,1.59000
+     3,12,3,1.59000
+     4,12,3,1.59000
+     5,12,3,1.59000
+     6,12,3,1.59000
+     7,12,3,1.59000
+     8,12,3,1.59000
+     9,12,3,1.59000
+     10,12,3,1.59000
+     11,12,3,1.59000
+     12,12,3,1.59000
+     3,13,3,1.59000
+     4,13,3,1.59000
+     5,13,3,1.59000
+     6,13,3,1.59000
+     7,13,3,1.59000
+     8,13,3,1.59000
+     9,13,3,1.59000
+     10,13,3,1.59000
+     11,13,3,1.59000
+     5,14,3,1.59000
+     6,14,3,1.59000
+     7,14,3,1.59000
+     8,14,3,1.59000
+     9,14,3,1.59000
+     5,1,4,1.59000
+     6,1,4,1.59000
+     7,1,4,1.59000
+     8,1,4,1.59000
+     9,1,4,1.59000
+     3,2,4,1.59000
+     4,2,4,1.59000
+     5,2,4,1.59000
+     6,2,4,1.59000
+     7,2,4,1.59000
+     8,2,4,1.59000
+     9,2,4,1.59000
+     10,2,4,1.59000
+     11,2,4,1.59000
+     2,3,4,1.59000
+     3,3,4,1.59000
+     4,3,4,1.59000
+     5,3,4,1.59000
+     6,3,4,1.59000
+     7,3,4,1.59000
+     8,3,4,1.59000
+     9,3,4,1.59000
+     10,3,4,1.59000
+     11,3,4,1.59000
+     12,3,4,1.59000
+     2,4,4,1.59000
+     3,4,4,1.59000
+     4,4,4,1.59000
+     5,4,4,1.59000
+     6,4,4,1.59000
+     7,4,4,1.59000
+     8,4,4,1.59000
+     9,4,4,1.59000
+     10,4,4,1.59000
+     11,4,4,1.59000
+     12,4,4,1.59000
+     1,5,4,1.59000
+     2,5,4,1.59000
+     3,5,4,1.59000
+     4,5,4,1.59000
+     5,5,4,1.59000
+     6,5,4,1.59000
+     7,5,4,1.59000
+     8,5,4,1.59000
+     9,5,4,1.59000
+     10,5,4,1.59000
+     11,5,4,1.59000
+     12,5,4,1.59000
+     13,5,4,1.59000
+     1,6,4,1.59000
+     2,6,4,1.59000
+     3,6,4,1.59000
+     4,6,4,1.59000
+     5,6,4,1.59000
+     6,6,4,1.59000
+     7,6,4,1.59000
+     8,6,4,1.59000
+     9,6,4,1.59000
+     10,6,4,1.59000
+     11,6,4,1.59000
+     12,6,4,1.59000
+     13,6,4,1.59000
+     1,7,4,1.59000
+     2,7,4,1.59000
+     3,7,4,1.59000
+     4,7,4,1.59000
+     5,7,4,1.59000
+     6,7,4,1.59000
+     7,7,4,1.59000
+     8,7,4,1.59000
+     9,7,4,1.59000
+     10,7,4,1.59000
+     11,7,4,1.59000
+     12,7,4,1.59000
+     13,7,4,1.59000
+     1,8,4,1.59000
+     2,8,4,1.59000
+     3,8,4,1.59000
+     4,8,4,1.59000
+     5,8,4,1.59000
+     6,8,4,1.59000
+     7,8,4,1.59000
+     8,8,4,1.59000
+     9,8,4,1.59000
+     10,8,4,1.59000
+     11,8,4,1.59000
+     12,8,4,1.59000
+     13,8,4,1.59000
+     1,9,4,1.59000
+     2,9,4,1.59000
+     3,9,4,1.59000
+     4,9,4,1.59000
+     5,9,4,1.59000
+     6,9,4,1.59000
+     7,9,4,1.59000
+     8,9,4,1.59000
+     9,9,4,1.59000
+     10,9,4,1.59000
+     11,9,4,1.59000
+     12,9,4,1.59000
+     13,9,4,1.59000
+     2,10,4,1.59000
+     3,10,4,1.59000
+     4,10,4,1.59000
+     5,10,4,1.59000
+     6,10,4,1.59000
+     7,10,4,1.59000
+     8,10,4,1.59000
+     9,10,4,1.59000
+     10,10,4,1.59000
+     11,10,4,1.59000
+     12,10,4,1.59000
+     2,11,4,1.59000
+     3,11,4,1.59000
+     4,11,4,1.59000
+     5,11,4,1.59000
+     6,11,4,1.59000
+     7,11,4,1.59000
+     8,11,4,1.59000
+     9,11,4,1.59000
+     10,11,4,1.59000
+     11,11,4,1.59000
+     12,11,4,1.59000
+     3,12,4,1.59000
+     4,12,4,1.59000
+     5,12,4,1.59000
+     6,12,4,1.59000
+     7,12,4,1.59000
+     8,12,4,1.59000
+     9,12,4,1.59000
+     10,12,4,1.59000
+     11,12,4,1.59000
+     5,13,4,1.59000
+     6,13,4,1.59000
+     7,13,4,1.59000
+     8,13,4,1.59000
+     9,13,4,1.59000
+     5,2,5,1.49000
+     6,2,5,1.49000
+     7,2,5,1.49000
+     8,2,5,1.49000
+     9,2,5,1.49000
+     4,3,5,1.49000
+     5,3,5,1.49000
+     6,3,5,1.49000
+     7,3,5,1.49000
+     8,3,5,1.49000
+     9,3,5,1.49000
+     10,3,5,1.49000
+     3,4,5,1.49000
+     4,4,5,1.49000
+     5,4,5,1.49000
+     6,4,5,1.49000
+     7,4,5,1.49000
+     8,4,5,1.49000
+     9,4,5,1.49000
+     10,4,5,1.49000
+     11,4,5,1.49000
+     2,5,5,1.49000
+     3,5,5,1.49000
+     4,5,5,1.49000
+     5,5,5,1.49000
+     6,5,5,1.49000
+     7,5,5,1.49000
+     8,5,5,1.49000
+     9,5,5,1.49000
+     10,5,5,1.49000
+     11,5,5,1.49000
+     12,5,5,1.49000
+     2,6,5,1.49000
+     3,6,5,1.49000
+     4,6,5,1.49000
+     5,6,5,1.49000
+     6,6,5,1.49000
+     7,6,5,1.49000
+     8,6,5,1.49000
+     9,6,5,1.49000
+     10,6,5,1.49000
+     11,6,5,1.49000
+     12,6,5,1.49000
+     2,7,5,1.49000
+     3,7,5,1.49000
+     4,7,5,1.49000
+     5,7,5,1.49000
+     6,7,5,1.49000
+     7,7,5,1.49000
+     8,7,5,1.49000
+     9,7,5,1.49000
+     10,7,5,1.49000
+     11,7,5,1.49000
+     12,7,5,1.49000
+     2,8,5,1.49000
+     3,8,5,1.49000
+     4,8,5,1.49000
+     5,8,5,1.49000
+     6,8,5,1.49000
+     7,8,5,1.49000
+     8,8,5,1.49000
+     9,8,5,1.49000
+     10,8,5,1.49000
+     11,8,5,1.49000
+     12,8,5,1.49000
+     2,9,5,1.49000
+     3,9,5,1.49000
+     4,9,5,1.49000
+     5,9,5,1.49000
+     6,9,5,1.49000
+     7,9,5,1.49000
+     8,9,5,1.49000
+     9,9,5,1.49000
+     10,9,5,1.49000
+     11,9,5,1.49000
+     12,9,5,1.49000
+     3,10,5,1.49000
+     4,10,5,1.49000
+     5,10,5,1.49000
+     6,10,5,1.49000
+     7,10,5,1.49000
+     8,10,5,1.49000
+     9,10,5,1.49000
+     10,10,5,1.49000
+     11,10,5,1.49000
+     4,11,5,1.49000
+     5,11,5,1.49000
+     6,11,5,1.49000
+     7,11,5,1.49000
+     8,11,5,1.49000
+     9,11,5,1.49000
+     10,11,5,1.49000
+     5,12,5,1.49000
+     6,12,5,1.49000
+     7,12,5,1.49000
+     8,12,5,1.49000
+     9,12,5,1.49000
+     5,2,6,1.10000
+     6,2,6,1.10000
+     7,2,6,1.10000
+     8,2,6,1.10000
+     9,2,6,1.10000
+     4,3,6,1.10000
+     5,3,6,1.10000
+     6,3,6,1.10000
+     7,3,6,1.10000
+     8,3,6,1.10000
+     9,3,6,1.10000
+     10,3,6,1.10000
+     3,4,6,1.10000
+     4,4,6,1.10000
+     5,4,6,1.10000
+     6,4,6,1.10000
+     7,4,6,1.10000
+     8,4,6,1.10000
+     9,4,6,1.10000
+     10,4,6,1.10000
+     11,4,6,1.10000
+     2,5,6,1.10000
+     3,5,6,1.10000
+     4,5,6,1.10000
+     5,5,6,1.10000
+     6,5,6,1.10000
+     7,5,6,1.10000
+     8,5,6,1.10000
+     9,5,6,1.10000
+     10,5,6,1.10000
+     11,5,6,1.10000
+     12,5,6,1.10000
+     2,6,6,1.10000
+     3,6,6,1.10000
+     4,6,6,1.10000
+     5,6,6,1.10000
+     6,6,6,1.10000
+     7,6,6,1.10000
+     8,6,6,1.10000
+     9,6,6,1.10000
+     10,6,6,1.10000
+     11,6,6,1.10000
+     12,6,6,1.10000
+     2,7,6,1.10000
+     3,7,6,1.10000
+     4,7,6,1.10000
+     5,7,6,1.10000
+     6,7,6,1.10000
+     7,7,6,1.10000
+     8,7,6,1.10000
+     9,7,6,1.10000
+     10,7,6,1.10000
+     11,7,6,1.10000
+     12,7,6,1.10000
+     2,8,6,1.10000
+     3,8,6,1.10000
+     4,8,6,1.10000
+     5,8,6,1.10000
+     6,8,6,1.10000
+     7,8,6,1.10000
+     8,8,6,1.10000
+     9,8,6,1.10000
+     10,8,6,1.10000
+     11,8,6,1.10000
+     12,8,6,1.10000
+     2,9,6,1.10000
+     3,9,6,1.10000
+     4,9,6,1.10000
+     5,9,6,1.10000
+     6,9,6,1.10000
+     7,9,6,1.10000
+     8,9,6,1.10000
+     9,9,6,1.10000
+     10,9,6,1.10000
+     11,9,6,1.10000
+     12,9,6,1.10000
+     3,10,6,1.10000
+     4,10,6,1.10000
+     5,10,6,1.10000
+     6,10,6,1.10000
+     7,10,6,1.10000
+     8,10,6,1.10000
+     9,10,6,1.10000
+     10,10,6,1.10000
+     11,10,6,1.10000
+     4,11,6,1.10000
+     5,11,6,1.10000
+     6,11,6,1.10000
+     7,11,6,1.10000
+     8,11,6,1.10000
+     9,11,6,1.10000
+     10,11,6,1.10000
+     5,12,6,1.10000
+     6,12,6,1.10000
+     7,12,6,1.10000
+     8,12,6,1.10000
+     9,12,6,1.10000
+     6,4,7,0.22000
+     7,4,7,0.22000
+     8,4,7,0.22000
+     5,5,7,0.22000
+     6,5,7,0.22000
+     7,5,7,0.22000
+     8,5,7,0.22000
+     9,5,7,0.22000
+     4,6,7,0.22000
+     5,6,7,0.22000
+     6,6,7,0.22000
+     7,6,7,0.22000
+     8,6,7,0.22000
+     9,6,7,0.22000
+     10,6,7,0.22000
+     4,7,7,0.22000
+     5,7,7,0.22000
+     6,7,7,0.22000
+     7,7,7,0.22000
+     8,7,7,0.22000
+     9,7,7,0.22000
+     10,7,7,0.22000
+     4,8,7,0.22000
+     5,8,7,0.22000
+     6,8,7,0.22000
+     7,8,7,0.22000
+     8,8,7,0.22000
+     9,8,7,0.22000
+     10,8,7,0.22000
+     5,9,7,0.22000
+     6,9,7,0.22000
+     7,9,7,0.22000
+     8,9,7,0.22000
+     9,9,7,0.22000
+     6,10,7,0.22000
+     7,10,7,0.22000
+     8,10,7,0.22000
+     </LAD-Profile>
+     <RAD-Profile> 0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000,0.10000 </RAD-Profile>
+     <Root-Range-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Root-Range-Profile>
+     <Season-Profile> 1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000 </Season-Profile>
+     <Blossom-Profile> 0.00000,0.00000,0.50000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000 </Blossom-Profile>
+     <DensityWood> 690.00000 </DensityWood>
+     <YoungsModulus> 8770000896.00000 </YoungsModulus>
+     <YoungRatioRtoL> 0.12000 </YoungRatioRtoL>
+     <MORBranch> 65.00000 </MORBranch>
+     <MORConnection> 45.00000 </MORConnection>
+     <PlantGroup> 0 </PlantGroup>
+     <Color> 6697728 </Color>
+     <Group>  </Group>
+     <Author> 00RS35 </Author>
+     <costs> 0.00000 </costs>
+     <ColorStem> 0 </ColorStem>
+     <ColorBlossom> 0 </ColorBlossom>
+     <BlossomRadius> 0.02000 </BlossomRadius>
+     <L-SystemBased> 0 </L-SystemBased>
+     <Axiom> V </Axiom>
+     <IterationDepth> 0 </IterationDepth>
+     <hasUserEdits> 0 </hasUserEdits>
+     <LADMatrix_generated> 0 </LADMatrix_generated>
+     <InitialSegmentLength> 0.00000 </InitialSegmentLength>
+     <SmallSegmentLength> 0.00000 </SmallSegmentLength>
+     <ChangeSegmentLength> 0.00000 </ChangeSegmentLength>
+     <SegmentResolution> 0.00000 </SegmentResolution>
+     <TurtleAngle> 0.00000 </TurtleAngle>
+     <RadiusOuterBranch> 0.00000 </RadiusOuterBranch>
+     <PipeFactor> 0.00000 </PipeFactor>
+     <LeafPosition> 0 </LeafPosition>
+     <LeafsPerNode> 0 </LeafsPerNode>
+     <LeafInternodeLength> 0.00000 </LeafInternodeLength>
+     <LeafMinSegmentOrder> 0 </LeafMinSegmentOrder>
+     <LeafWidth> 0.00000 </LeafWidth>
+     <LeafLength> 0.00000 </LeafLength>
+     <LeafSurface> 0.00000 </LeafSurface>
+     <PetioleAngle> 0.00000 </PetioleAngle>
+     <PetioleLength> 0.00000 </PetioleLength>
+     <LeafRotationalAngle> 0.00000 </LeafRotationalAngle>
+     <FactorHorizontal> 0.00000 </FactorHorizontal>
+     <TropismVector> 0.000000,0.000000,0.000000 </TropismVector>
+     <TropismElstaicity> 0.00000 </TropismElstaicity>
+     <SegmentRemovallist>  </SegmentRemovallist>
+     <NrRules> 0 </NrRules>
+     <Rules_Variable>  </Rules_Variable>
+     <Rules_Replacement>  </Rules_Replacement>
+     <Rules_isConditional>  </Rules_isConditional>
+     <Rules_Condition>  </Rules_Condition>
+     <Rules_Remark>  </Rules_Remark>
+     <TermLString>   </TermLString>
+     <ApplyTermLString> 0 </ApplyTermLString>
+  </PLANT3D>
+  <GREENING>
+     <ID> 000001 </ID>
+     <Name> 000yjh </Name>
+     <HasSubstrate> 1 </HasSubstrate>
+     <SoilID> 0200SL,0200SL,0000SY </SoilID>
+     <ThicknessLayers> 0.05,0.05,0.05 </ThicknessLayers>
+     <subEmissivity> 0.95000 </subEmissivity>
+     <subAlbedo> 0.30000 </subAlbedo>
+     <subWaterCoeff> 0.50000 </subWaterCoeff>
+     <SimplePlantID> 0100FE </SimplePlantID>
+     <LAI> 1.50000 </LAI>
+     <SimplePlantThickness> 0.30000 </SimplePlantThickness>
+     <LeafAngleDistribution> 0.50000 </LeafAngleDistribution>
+     <AirGap> 0.50000 </AirGap>
+     <Color> 32768 </Color>
+     <Group>  </Group>
+     <Costs> 0.00000 </Costs>
+     <AddValue1> 0.00000 </AddValue1>
+     <AddValue2> 0.00000 </AddValue2>
+  </GREENING>
+  <GREENING>
+     <ID> 000002 </ID>
+     <Name> 001yjh </Name>
+     <HasSubstrate> 1 </HasSubstrate>
+     <SoilID> 0200SL,0200SL,0000SY </SoilID>
+     <ThicknessLayers> 0.05,0.05,0.05 </ThicknessLayers>
+     <subEmissivity> 0.95000 </subEmissivity>
+     <subAlbedo> 0.30000 </subAlbedo>
+     <subWaterCoeff> 0.50000 </subWaterCoeff>
+     <SimplePlantID> 0100FE </SimplePlantID>
+     <LAI> 1.50000 </LAI>
+     <SimplePlantThickness> 0.30000 </SimplePlantThickness>
+     <LeafAngleDistribution> 0.50000 </LeafAngleDistribution>
+     <AirGap> 0.10000 </AirGap>
+     <Color> 32768 </Color>
+     <Group>  </Group>
+     <Costs> 0.00000 </Costs>
+     <AddValue1> 0.00000 </AddValue1>
+     <AddValue2> 0.00000 </AddValue2>
+  </GREENING>
+  <GREENING>
+     <ID> 000003 </ID>
+     <Name> New item </Name>
+     <HasSubstrate> 0 </HasSubstrate>
+     <SoilID> 000000,000000,000000 </SoilID>
+     <ThicknessLayers> 0.10,0.10,0.10 </ThicknessLayers>
+     <subEmissivity> 0.95000 </subEmissivity>
+     <subAlbedo> 0.30000 </subAlbedo>
+     <subWaterCoeff> 0.50000 </subWaterCoeff>
+     <SimplePlantID> 000000 </SimplePlantID>
+     <LAI> 1.50000 </LAI>
+     <SimplePlantThickness> 0.30000 </SimplePlantThickness>
+     <LeafAngleDistribution> 0.70000 </LeafAngleDistribution>
+     <AirGap> 0.01000 </AirGap>
+     <Color> 4256135 </Color>
+     <Group>  </Group>
+     <Costs> 0.00000 </Costs>
+     <AddValue1> 0.00000 </AddValue1>
+     <AddValue2> 0.00000 </AddValue2>
+  </GREENING>
+  <GREENING>
+     <ID> 000004 </ID>
+     <Name> New item </Name>
+     <HasSubstrate> 0 </HasSubstrate>
+     <SoilID> 000000,000000,000000 </SoilID>
+     <ThicknessLayers> 0.10,0.10,0.10 </ThicknessLayers>
+     <subEmissivity> 0.95000 </subEmissivity>
+     <subAlbedo> 0.30000 </subAlbedo>
+     <subWaterCoeff> 0.50000 </subWaterCoeff>
+     <SimplePlantID> 000000 </SimplePlantID>
+     <LAI> 1.50000 </LAI>
+     <SimplePlantThickness> 0.30000 </SimplePlantThickness>
+     <LeafAngleDistribution> 0.70000 </LeafAngleDistribution>
+     <AirGap> 0.01000 </AirGap>
+     <Color> 12973009 </Color>
+     <Group>  </Group>
+     <Costs> 0.00000 </Costs>
+     <AddValue1> 0.00000 </AddValue1>
+     <AddValue2> 0.00000 </AddValue2>
+  </GREENING>
+</ENVI-MET_Datafile>

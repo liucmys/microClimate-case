@@ -47,11 +47,7 @@ boundaryField
     }
     ground
     {
-        type            greyDiffusiveRadiationViewFactor;
-        emissivityMode  lookup;
-        emissivity      uniform 0.9;
-        qro             uniform 0;
-        value           uniform 0; 
+        type            zeroGradient;
     }
     north
     {
@@ -71,11 +67,7 @@ boundaryField
     }
     buildings
     {
-        type            greyDiffusiveRadiationViewFactor;
-        emissivityMode  lookup;
-        emissivity      uniform 0.9;
-        qro             uniform 0;
-        value           uniform 0; 
+        type            zeroGradient;
     }
     air_to_vegetation
     {

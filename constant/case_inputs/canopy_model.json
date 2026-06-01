@@ -1,0 +1,103 @@
+{
+  "schema": "microClimate_v1.canopy_model/v1",
+  "H": 8.0,
+  "kc": 0.20117973905426254,
+  "fallbackUniformLad": 0.921505376344086,
+  "treeSpecies": {
+    "00MG35": {
+      "id": "00MG35",
+      "albedo": 0.27,
+      "emissivity": 0.96,
+      "transmittance": 0.2,
+      "height_m": 8.0,
+      "lad_mean_nonzero": 0.921505376344086,
+      "lad_max": 1.02,
+      "kc": 0.20117973905426254,
+      "treeCount": 1041,
+      "ladReferenceLayers": [
+        {
+          "z0_m": 2.0,
+          "z1_m": 3.0,
+          "lad": 0.78
+        },
+        {
+          "z0_m": 3.0,
+          "z1_m": 4.0,
+          "lad": 1.02
+        },
+        {
+          "z0_m": 4.0,
+          "z1_m": 5.0,
+          "lad": 1.01
+        },
+        {
+          "z0_m": 5.0,
+          "z1_m": 6.0,
+          "lad": 0.9500000000000002
+        },
+        {
+          "z0_m": 6.0,
+          "z1_m": 7.0,
+          "lad": 0.7
+        },
+        {
+          "z0_m": 7.0,
+          "z1_m": 8.0,
+          "lad": 0.14
+        }
+      ]
+    }
+  },
+  "aggregateTreeLadReferenceLayers": [
+    {
+      "z0_m": 2.0,
+      "z1_m": 3.0,
+      "lad": 0.78
+    },
+    {
+      "z0_m": 3.0,
+      "z1_m": 4.0,
+      "lad": 1.02
+    },
+    {
+      "z0_m": 4.0,
+      "z1_m": 5.0,
+      "lad": 1.01
+    },
+    {
+      "z0_m": 5.0,
+      "z1_m": 6.0,
+      "lad": 0.9500000000000002
+    },
+    {
+      "z0_m": 6.0,
+      "z1_m": 7.0,
+      "lad": 0.7
+    },
+    {
+      "z0_m": 7.0,
+      "z1_m": 8.0,
+      "lad": 0.14
+    }
+  ],
+  "grassDefaults": {
+    "code": "0100XX",
+    "z0_m": 0.0,
+    "z1_m": 0.5,
+    "lad": 0.3
+  },
+  "source": {
+    "treeSpeciesCounts": [
+      [
+        "00MG35",
+        1041
+      ]
+    ],
+    "grassCodeCounts": [
+      [
+        "0100XX",
+        13791
+      ]
+    ]
+  }
+}

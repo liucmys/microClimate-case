@@ -135,13 +135,12 @@ def world_boxes_for_tree(
     in_dx: float,
     in_dy: float,
     in_dz: float,
-    z_offset: float,
     lad_eps: float,
 ) -> List[Tuple[float, float, float, float, float, float]]:
     half = 0.5 * float(xy_cells) * cellsize
     cx = (tree.i + 0.5) * in_dx
     cy = (tree.j + 0.5) * in_dy
-    z0_ground = tree.k * in_dz + z_offset
+    z0_ground = tree.k * in_dz
     boxes = []
     for pi, pj, pz, val in voxels:
         if val <= lad_eps:
@@ -253,7 +252,6 @@ def main() -> int:
     ap.add_argument("--inDx", type=float, default=4.0)
     ap.add_argument("--inDy", type=float, default=4.0)
     ap.add_argument("--inDz", type=float, default=4.0)
-    ap.add_argument("--zOffset", type=float, default=0.0, help="Global base elevation offset in meters.")
     ap.add_argument("--ladEps", type=float, default=1e-6)
     ap.add_argument("--dedupe", action="store_true", help="Merge identical world voxels (overlapping crowns)")
     ap.add_argument(
@@ -291,7 +289,7 @@ def main() -> int:
     for t in trees:
         cellsize, xy_cells, _zc, vox = templates[t.plant_id]
         tt = replace(t, j=ny - 1 - t.j) if args.mirrorY else t
-        bx = world_boxes_for_tree(tt, cellsize, xy_cells, vox, args.inDx, args.inDy, args.inDz, args.zOffset, args.ladEps)
+        bx = world_boxes_for_tree(tt, cellsize, xy_cells, vox, args.inDx, args.inDy, args.inDz, args.ladEps)
         all_boxes.extend(bx)
         per_id_counts[t.plant_id] = per_id_counts.get(t.plant_id, 0) + len(bx)
 
@@ -328,7 +326,6 @@ def main() -> int:
         "note": note,
         "mirrorY": args.mirrorY,
         "gridNy": ny,
-        "zOffset": args.zOffset,
     }
     print(json.dumps(summary, indent=2, ensure_ascii=True))
     if args.outJson:

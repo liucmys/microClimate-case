@@ -1,0 +1,110 @@
+{
+  "source": {
+    "inx": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/AOTI.INX",
+    "edb": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/projectdatabase.edb",
+    "treeList": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/vegetation/static/AOTI8-5.5_TreeList.ListX",
+    "vegList": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/vegetation/static"
+  },
+  "building": {
+    "wallMaterialId": "0100G1",
+    "roofMaterialId": "0100IR",
+    "mappedWall": {
+      "name": "AOTI_0100G1_wall",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1700,
+      "cap": 900,
+      "lambda1": 0.42,
+      "lambda2": 0.0
+    },
+    "mappedRoof": {
+      "name": "AOTI_0100IR_roof",
+      "buildingMaterialModel": "Hamstad5Brick",
+      "rho": 1400,
+      "cap": 880,
+      "lambda1": 0.28,
+      "lambda2": 0.0
+    }
+  },
+  "vegetation": {
+    "plants2D": [
+      [
+        "0100XX",
+        13791
+      ]
+    ],
+    "plants3D": [
+      [
+        "00MG35 ",
+        1041
+      ]
+    ],
+    "treeList": {
+      "path": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/vegetation/static/AOTI8-5.5_TreeList.ListX",
+      "treeCount": 1041,
+      "speciesCounts": [
+        [
+          "00MG35",
+          1041
+        ]
+      ]
+    },
+    "selectedPlant": {
+      "id": "00MG35",
+      "albedo": 0.27,
+      "emissivity": 0.96,
+      "transmittance": 0.2,
+      "height_m": 8.0,
+      "lad_mean_nonzero": 0.921505376344086,
+      "lad_max": 1.02
+    },
+    "derived": {
+      "H": 8.0,
+      "kc": 0.201,
+      "LAD_init": 0.922
+    }
+  },
+  "surface": {
+    "soilProfileCounts": [
+      [
+        "000000",
+        21025
+      ],
+      [
+        "0000GG",
+        6845
+      ],
+      [
+        "0100ST",
+        3918
+      ],
+      [
+        "0000AR",
+        1313
+      ],
+      [
+        "0100WW",
+        90
+      ],
+      [
+        "0000WW",
+        59
+      ]
+    ],
+    "dominantSoilIdForGround": "0000GG",
+    "mappedPropertiesSingleRegion": {
+      "name": "AOTI_0000GG_ground",
+      "buildingMaterialModel": "HamstadConcrete",
+      "rho": 1980,
+      "cap": 820,
+      "lambda1": 1.35,
+      "lambda2": 0.0
+    },
+    "soilIdsUsedOnGround": [
+      "0000AR",
+      "0000GG",
+      "0000WW",
+      "0100ST",
+      "0100WW"
+    ]
+  }
+}

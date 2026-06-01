@@ -1,0 +1,25 @@
+{
+  "sourcePaths": {
+    "simx": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/AOTI8-5.5.SIMX",
+    "fox": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/QUANYUNHUI-REVIEW-A.FOX",
+    "inx": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/AOTI.INX",
+    "edb": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inputData/projectdatabase.edb",
+    "tree_list": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/vegetation/static/AOTI8-5.5_TreeList.ListX",
+    "veg_list_dir": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/vegetation/static",
+    "at_init_edx": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/AOTI8-5.5_AT_ (initialisation)2024-11-09_07.00.00.EDX",
+    "at_init_edt": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/AOTI8-5.5_AT_ (initialisation)2024-11-09_07.00.00.EDT",
+    "inflow": null
+  },
+  "cachedFiles": [
+    "reference/AOTI.FOX",
+    "reference/AOTI.INX",
+    "reference/AOTI.SIMX",
+    "reference/AT_initialisation.EDX",
+    "reference/projectdatabase.edb",
+    "reference/selected_start.Inflow1D",
+    "reference/vegetation_static/AOTI8-5.5 Vegetation List.VEG_list",
+    "reference/vegetation_static/AOTI8-5.5_TreeList.ListX"
+  ],
+  "selectedInflow": "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/inflow/Inflow_AOTI8-5.5_2024-11-09_07.00.00.Inflow1D",
+  "note": "AT_initialisation.EDT is intentionally not cached because runtime uses initial_anomaly_4m.csv instead."
+}

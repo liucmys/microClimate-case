@@ -1,17 +1,17 @@
 {
   "buildings": {
-    "nCells": 706874,
-    "nWall": 694664,
-    "nRoof": 12210
+    "nCells": 209398,
+    "nWall": 206976,
+    "nRoof": 2422
   },
   "ground": {
-    "nCells": 181200,
+    "nCells": 624380,
     "soilZoneCells": {
-      "ground_soil_0000GG": 155506,
-      "ground_soil_0100ST": 15470,
-      "ground_soil_0000AR": 8780,
-      "ground_soil_0100WW": 939,
-      "ground_soil_0000WW": 505
+      "ground_soil_0000GG": 523100,
+      "ground_soil_0100ST": 75001,
+      "ground_soil_0000AR": 23359,
+      "ground_soil_0000WW": 1200,
+      "ground_soil_0100WW": 1720
     }
   },
   "fallbackSoilId": "0000GG",

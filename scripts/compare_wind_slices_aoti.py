@@ -497,8 +497,8 @@ def parse_args():
         "--envi-edx",
         type=Path,
         default=Path(
-            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-1.0_output/atmosphere/"
-            "AOTI8-1.0 First Flow Field.EDX"
+            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/"
+            "AOTI8-5.5 First Flow Field.EDX"
         ),
         help="AOTI EDX file",
     )
@@ -506,8 +506,8 @@ def parse_args():
         "--envi-edt",
         type=Path,
         default=Path(
-            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-1.0_output/atmosphere/"
-            "AOTI8-1.0 First Flow Field.EDT"
+            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/"
+            "AOTI8-5.5 First Flow Field.EDT"
         ),
         help="AOTI EDT file",
     )

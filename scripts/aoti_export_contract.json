@@ -1,0 +1,28 @@
+{
+  "sliceHeightsM": [1.5, 2.0, 10.0, 100.0, 150.0],
+  "gateThresholds": {
+    "windSpeedMae": 2.0,
+    "temperatureMae": 2.0,
+    "relativeHumidityMae": 10.0,
+    "surfaceTemperatureMae": 5.0,
+    "mrtMae": 5.0
+  },
+  "preserveTemplateKeywords": {
+    "AT": [["objects"], ["building number"]],
+    "FX": [
+      ["index surface grid"],
+      ["soil profile type"],
+      ["z topo"],
+      ["surface inclination"],
+      ["surface exposition"],
+      ["shadow flag"],
+      ["lambert factor"],
+      ["sky-view-faktor"],
+      ["building height"],
+      ["surface albedo"],
+      ["receptors"]
+    ],
+    "RD": [["objects"]],
+    "VEG": [["objects"], ["plant index"], ["plant type id"]]
+  }
+}

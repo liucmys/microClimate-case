@@ -51,7 +51,9 @@ boundaryField
     
     south
     {
-        #include "$FOAM_CASE/0/air/include/k_bc_air"
+        type            inletOutlet;
+        inletValue      uniform 0.1;
+        value           uniform 0.1;
     }
 
     
@@ -67,7 +69,9 @@ boundaryField
     
     west
     {
-        #include "$FOAM_CASE/0/air/include/k_bc_air"
+        type            inletOutlet;
+        inletValue      uniform 0.1;
+        value           uniform 0.1;
     }
 }
 

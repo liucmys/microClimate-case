@@ -29,7 +29,7 @@ def default_aoti_root() -> Path | None:
     inx = env_path("AOTI_INX")
     if inx is not None:
         return inx.parent.parent
-    return Path("/home/leezai/lcs/openfoam/AOTI_example/AOTI8-1.0_output")
+    return Path("/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output")
 
 
 def default_input_path(kind: str) -> Path:
@@ -39,7 +39,7 @@ def default_input_path(kind: str) -> Path:
     if kind == "edb":
         return env_path("AOTI_EDB") or root / "inputData/projectdatabase.edb"
     if kind == "treeList":
-        return env_path("AOTI_TREE_LIST") or root / "vegetation/static/AOTI8-1.0_TreeList.ListX"
+        return env_path("AOTI_TREE_LIST") or root / "vegetation/static/AOTI8-5.5_TreeList.ListX"
     if kind == "vegList":
         return env_path("AOTI_VEG_LIST") or env_path("VEG_LIST") or root / "vegetation/static"
     raise ValueError(f"Unknown input kind: {kind}")
@@ -197,7 +197,6 @@ def sync(
     edb_path: Path,
     tree_list_path: Path | None = None,
     veg_list_path: Path | None = None,
-    z_offset: float = 0.0,
     stack_structures_on_ground: bool = False,
 ) -> None:
     case_dir = case_dir.resolve()
@@ -247,9 +246,18 @@ def sync(
     if setf_path.exists():
         setf_txt = read_text(setf_path)
         setf_txt = re.sub(
-            r"(volScalarFieldValue\s+LAD\s+)([0-9.]+)",
+            r"(defaultFieldValues\s*\(\s*volScalarFieldValue\s+LAD\s+)([0-9.]+)",
+            r"\g<1>0",
+            setf_txt,
+            count=1,
+            flags=re.S,
+        )
+        setf_txt = re.sub(
+            r"(zone\s+trees\s*;\s*fieldValues\s*\(\s*volScalarFieldValue\s+LAD\s+)([0-9.]+)",
             rf"\g<1>{lad_target:.3f}",
             setf_txt,
+            count=1,
+            flags=re.S,
         )
         setf_path.write_text(setf_txt, encoding="utf-8")
 
@@ -298,10 +306,9 @@ def sync(
         crown_r,
         crown_h,
         z_top_mode,
-        z_offset,
         stack_structures_on_ground,
     )
-    ground_k_base = max(0, int(z_offset // res))
+    ground_k_base = 0
     fallback_soil = asz.dominant_non_placeholder_soil(soil_counts)
     g_addr = case_dir / "constant/ground/polyMesh/cellRegionAddressing"
     if g_addr.exists() or (g_addr.parent / (g_addr.name + ".gz")).exists():
@@ -385,7 +392,6 @@ if __name__ == "__main__":
     ap.add_argument("--edb", type=Path, default=default_input_path("edb"))
     ap.add_argument("--treeList", type=Path, default=default_input_path("treeList"))
     ap.add_argument("--vegList", type=Path, default=default_input_path("vegList"))
-    ap.add_argument("--zOffset", type=float, default=0.0, help="Global terrain/base elevation offset in meters.")
     ap.add_argument(
         "--stackStructuresOnGround",
         action="store_true",
@@ -398,6 +404,5 @@ if __name__ == "__main__":
         args.edb,
         tree_list_path=args.treeList,
         veg_list_path=args.vegList,
-        z_offset=args.zOffset,
         stack_structures_on_ground=args.stackStructuresOnGround,
     )

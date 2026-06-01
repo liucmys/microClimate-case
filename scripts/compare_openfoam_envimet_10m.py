@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compare ENVI-met vs OpenFOAM outputs on horizontal slices (default 10/100/150 m):
+Compare ENVI-met vs OpenFOAM outputs on horizontal slices (default 1.5/10 m):
 - Temperature
 - Relative humidity (OpenFOAM: RH vtk if present, else from local w+T)
 - Wind speed (horizontal |U|)
@@ -13,6 +13,7 @@ Outputs:
 Notes:
 - ENVI-met values are read from EDX/EDT (AT file).
 - OpenFOAM values are read from reportSlices/*_z{height}.vtk.
+- Default ENVI comparison domain is physically plausible air + vegetation cells.
 """
 
 from __future__ import annotations
@@ -20,10 +21,16 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CASE_DIR = SCRIPT_DIR.parent
+if str(CASE_DIR) not in sys.path:
+    sys.path.insert(0, str(CASE_DIR))
 
 from scripts.meteo_utils import rh_from_q_t_p
 
@@ -33,15 +40,15 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument(
         "--envi-atmos-dir",
         type=Path,
-        default=Path("/home/leezai/lcs/openfoam/microClimate_vox/AOTI8-1.0_output/atmosphere"),
+        default=Path("/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere"),
         help="Directory containing ENVI AT EDX/EDT files (used when auto-mapping time)",
     )
     ap.add_argument(
         "--envi-edx",
         type=Path,
         default=Path(
-            "/home/leezai/lcs/openfoam/microClimate_vox/AOTI8-1.0_output/atmosphere/"
-            "AOTI8-1.0_AT_2024-11-09_07.59.59.EDX"
+            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/"
+            "AOTI8-5.5_AT_2024-11-09_07.59.59.EDX"
         ),
         help="ENVI-met AT EDX path",
     )
@@ -49,15 +56,15 @@ def parse_args() -> argparse.Namespace:
         "--envi-edt",
         type=Path,
         default=Path(
-            "/home/leezai/lcs/openfoam/microClimate_vox/AOTI8-1.0_output/atmosphere/"
-            "AOTI8-1.0_AT_2024-11-09_07.59.59.EDT"
+            "/home/leezai/lcs/openfoam/AOTI_example/AOTI8-5.5_output/atmosphere/"
+            "AOTI8-5.5_AT_2024-11-09_07.59.59.EDT"
         ),
         help="ENVI-met AT EDT path",
     )
     ap.add_argument(
         "--foam-case",
         type=Path,
-        default=Path("/home/leezai/lcs/openfoam/microClimate_vox/case_voxel_aoti8"),
+        default=Path("/home/leezai/lcs/openfoam/openfoam12/microClimate"),
         help="OpenFOAM case path",
     )
     ap.add_argument(
@@ -79,8 +86,8 @@ def parse_args() -> argparse.Namespace:
         "--z-m",
         type=float,
         nargs="+",
-        default=[10.0, 100.0, 150.0],
-        help="Heights (m) to compare; VTK tags z10, z100, z150 must exist",
+        default=[1.5, 10.0],
+        help="Heights (m) to compare; first-batch defaults are z1p5 and z10",
     )
     ap.add_argument(
         "--z-pairs",
@@ -151,12 +158,12 @@ def resolve_envi_paths(args: argparse.Namespace) -> Tuple[Path, Path]:
     atmos = args.envi_atmos_dir
     mapping = {
         25200: (
-            atmos / "AOTI8-1.0_AT_ (initialisation)2024-11-09_07.00.00.EDX",
-            atmos / "AOTI8-1.0_AT_ (initialisation)2024-11-09_07.00.00.EDT",
+            atmos / "AOTI8-5.5_AT_ (initialisation)2024-11-09_07.00.00.EDX",
+            atmos / "AOTI8-5.5_AT_ (initialisation)2024-11-09_07.00.00.EDT",
         ),
         28800: (
-            atmos / "AOTI8-1.0_AT_2024-11-09_07.59.59.EDX",
-            atmos / "AOTI8-1.0_AT_2024-11-09_07.59.59.EDT",
+            atmos / "AOTI8-5.5_AT_2024-11-09_07.59.59.EDX",
+            atmos / "AOTI8-5.5_AT_2024-11-09_07.59.59.EDT",
         ),
     }
     if foam_time not in mapping:
@@ -240,6 +247,85 @@ def _rotate_grid_nearest(grid: np.ndarray, angle_deg: float) -> np.ndarray:
     return out
 
 
+def _mask_range(
+    values: np.ndarray,
+    low: float,
+    high: float,
+    *,
+    include_low: bool = True,
+    include_high: bool = False,
+) -> np.ndarray:
+    mask = np.isfinite(values)
+    mask &= values >= low if include_low else values > low
+    mask &= values <= high if include_high else values < high
+    return mask
+
+
+def _screen_range(
+    values: np.ndarray,
+    low: float,
+    high: float,
+    *,
+    include_low: bool = True,
+    include_high: bool = False,
+) -> np.ndarray:
+    return np.where(
+        _mask_range(values, low, high, include_low=include_low, include_high=include_high),
+        values,
+        np.nan,
+    )
+
+
+def _build_meteo_plausibility_mask(
+    t_c: np.ndarray,
+    rh: np.ndarray,
+    ws: np.ndarray,
+    q_gkg: np.ndarray,
+) -> np.ndarray:
+    return (
+        _mask_range(t_c, -50.0, 80.0, include_low=False)
+        & _mask_range(rh, 0.0, 100.0, include_high=True)
+        & _mask_range(ws, 0.0, 80.0)
+        & _mask_range(q_gkg, 0.0, 50.0)
+    )
+
+
+def _build_envi_compare_domain(
+    obj_low: np.ndarray,
+    obj_high: np.ndarray,
+    lad_low: np.ndarray | None,
+    lad_high: np.ndarray | None,
+    t_c: np.ndarray,
+    rh: np.ndarray,
+    ws: np.ndarray,
+    q_gkg: np.ndarray,
+) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
+    meteo_valid = np.isfinite(obj_low) & np.isfinite(obj_high)
+    meteo_valid &= _build_meteo_plausibility_mask(t_c, rh, ws, q_gkg)
+
+    # The default comparison domain is air plus vegetation. This keeps canopy
+    # meteorology while excluding building/interior placeholders.
+    air_mask = (obj_low == 0) & (obj_high == 0)
+    vegetation_mask = np.zeros_like(air_mask, dtype=bool)
+    if lad_low is not None and lad_high is not None:
+        vegetation_mask = (
+            (np.isfinite(lad_low) & (lad_low > 0.0))
+            | (np.isfinite(lad_high) & (lad_high > 0.0))
+        )
+
+    compare_mask = meteo_valid & (air_mask | vegetation_mask)
+    domain_label = "air+vegetation" if lad_low is not None and lad_high is not None else "air-only"
+
+    return compare_mask, {
+        "compare_domain": np.array([domain_label]),
+        "valid_air_cells": np.array([int(np.count_nonzero(compare_mask & air_mask))], dtype=np.int32),
+        "valid_vegetation_cells": np.array(
+            [int(np.count_nonzero(compare_mask & vegetation_mask))], dtype=np.int32
+        ),
+        "valid_compare_cells": np.array([int(np.count_nonzero(compare_mask))], dtype=np.int32),
+    }
+
+
 def read_envi_slice(
     edx_path: Path, edt_path: Path, z_target_m: float, apply_rotation: bool
 ) -> Dict[str, np.ndarray]:
@@ -274,18 +360,21 @@ def read_envi_slice(
 
     data = arr.reshape((nvar, nz, ny, nx))
 
-    def find_var(keywords: List[str]) -> int:
+    def find_var(keywords: List[str], required: bool = True) -> int:
         for i, name in enumerate(var_names):
             low = name.lower()
             if all(k.lower() in low for k in keywords):
                 return i
-        raise ValueError(f"Cannot find variable by keywords: {keywords}")
+        if required:
+            raise ValueError(f"Cannot find variable by keywords: {keywords}")
+        return -1
 
     oidx = find_var(["objects"])
     tidx = find_var(["potential", "temperature"])
     rhidx = find_var(["relative", "humidity"])
     wsidx = find_var(["wind speed"])
     qidx = find_var(["specific", "humidity"])
+    lad_idx = find_var(["vegetation", "lad"], required=False)
 
     obj_low = data[oidx, z_low, :, :]
     obj_high = data[oidx, z_high, :, :]
@@ -294,17 +383,17 @@ def read_envi_slice(
     rh = (1.0 - alpha) * data[rhidx, z_low, :, :] + alpha * data[rhidx, z_high, :, :]
     ws = (1.0 - alpha) * data[wsidx, z_low, :, :] + alpha * data[wsidx, z_high, :, :]
     q_gkg = (1.0 - alpha) * data[qidx, z_low, :, :] + alpha * data[qidx, z_high, :, :]
+    lad_low = data[lad_idx, z_low, :, :] if lad_idx >= 0 else None
+    lad_high = data[lad_idx, z_high, :, :] if lad_idx >= 0 else None
 
-    mask_air = np.isfinite(obj_low) & np.isfinite(obj_high) & (obj_low == 0) & (obj_high == 0)
-    t_c = np.where(mask_air, t_c, np.nan)
-    rh = np.where(mask_air, rh, np.nan)
-    ws = np.where(mask_air, ws, np.nan)
-    q_gkg = np.where(mask_air, q_gkg, np.nan)
-
-    t_c = np.where((t_c > -50) & (t_c < 80), t_c, np.nan)
-    rh = np.where((rh >= 0) & (rh <= 100), rh, np.nan)
-    ws = np.where((ws >= 0) & (ws < 80), ws, np.nan)
-    q_gkg = np.where((q_gkg >= 0) & (q_gkg < 50), q_gkg, np.nan)
+    compare_mask, domain_meta = _build_envi_compare_domain(
+        obj_low, obj_high, lad_low, lad_high, t_c, rh, ws, q_gkg
+    )
+    t_c = np.where(compare_mask, t_c, np.nan)
+    rh = np.where(compare_mask, rh, np.nan)
+    ws = np.where(compare_mask, ws, np.nan)
+    q_gkg = np.where(compare_mask, q_gkg, np.nan)
+    obj = np.where(compare_mask, obj, np.nan)
 
     model_rotation_deg = _extract_float("model_rotation", txt, 0.0)
     if apply_rotation and abs(model_rotation_deg) > 1e-9:
@@ -329,6 +418,7 @@ def read_envi_slice(
         "nx": np.array([nx], dtype=np.int32),
         "ny": np.array([ny], dtype=np.int32),
         "model_rotation_deg": np.array([model_rotation_deg], dtype=np.float64),
+        **domain_meta,
     }
 
 
@@ -397,18 +487,93 @@ def read_vtk_field(vtk_path: Path, field_name: str) -> Tuple[np.ndarray, np.ndar
     return x, y, arr
 
 
-def build_openfoam_grids(case_dir: Path, time_name: str, z_m: float) -> Dict[str, np.ndarray]:
-    base = case_dir / "postProcessing" / "reportSlices" / time_name
-    tag = vtk_height_tag(z_m)
-    t_vtk = base / f"T_{tag}.vtk"
-    u_vtk = base / f"U_{tag}.vtk"
-    w_vtk = base / f"w_{tag}.vtk"
-    if not t_vtk.exists() or not u_vtk.exists() or not w_vtk.exists():
-        raise FileNotFoundError(f"Missing T/U/w vtk for {tag} under {base}")
+def quantize_openfoam_slice(
+    x: np.ndarray,
+    y: np.ndarray,
+    t_c: np.ndarray,
+    ws_xy: np.ndarray,
+    ws_3d: np.ndarray,
+    rh: np.ndarray,
+    q_gkg: np.ndarray,
+    dx_m: float = 4.0,
+    dy_m: float = 4.0,
+) -> Dict[str, np.ndarray]:
+    origin_x = dx_m * np.rint(np.nanmin(x) / dx_m)
+    origin_y = dy_m * np.rint(np.nanmin(y) / dy_m)
 
-    x_t, y_t, t_k = read_vtk_field(t_vtk, "T")
-    x_u, y_u, u = read_vtk_field(u_vtk, "U")
-    _, _, w_kgkg = read_vtk_field(w_vtk, "w")
+    ix = np.rint((x - origin_x) / dx_m).astype(np.int32)
+    iy = np.rint((y - origin_y) / dy_m).astype(np.int32)
+
+    if ix.size == 0 or iy.size == 0:
+        raise ValueError("OpenFOAM slice contains no sample points")
+    if int(ix.min()) < 0 or int(iy.min()) < 0:
+        raise ValueError("Quantized OpenFOAM slice produced negative grid indices")
+
+    nx = int(ix.max()) + 1
+    ny = int(iy.max()) + 1
+    flat = iy.astype(np.int64) * nx + ix.astype(np.int64)
+    n_cells = nx * ny
+
+    counts = np.bincount(flat, minlength=n_cells)
+    filled = counts > 0
+    filled_cells = int(np.count_nonzero(filled))
+    duplicate_cells = int(np.count_nonzero(counts > 1))
+
+    def mean_grid(values: np.ndarray) -> np.ndarray:
+        sums = np.bincount(flat, weights=values, minlength=n_cells)
+        grid = np.full(n_cells, np.nan, dtype=float)
+        grid[filled] = sums[filled] / counts[filled]
+        return grid.reshape((ny, nx))
+
+    return {
+        "T_c": mean_grid(t_c),
+        "WS_xy": mean_grid(ws_xy),
+        "WS_3d": mean_grid(ws_3d),
+        "RH_pct": mean_grid(rh),
+        "q_gkg": mean_grid(q_gkg),
+        "x": origin_x + dx_m * np.arange(nx, dtype=float),
+        "y": origin_y + dy_m * np.arange(ny, dtype=float),
+        "raw_points": np.array([x.size], dtype=np.int32),
+        "filled_cells": np.array([filled_cells], dtype=np.int32),
+        "fill_ratio": np.array([filled_cells / n_cells if n_cells else 0.0], dtype=np.float64),
+        "duplicate_cells": np.array([duplicate_cells], dtype=np.int32),
+        "grid_dx_m": np.array([dx_m], dtype=np.float64),
+        "grid_dy_m": np.array([dy_m], dtype=np.float64),
+    }
+
+
+def build_openfoam_grids(case_dir: Path, time_name: str, z_m: float) -> Dict[str, np.ndarray]:
+    tag = vtk_height_tag(z_m)
+
+    candidate_bases = [
+        case_dir / "postProcessing" / "air" / "reportSlices" / time_name,
+        case_dir / "postProcessing" / "reportSlices" / time_name,
+    ]
+    base = next((p for p in candidate_bases if p.exists()), None)
+    if base is None:
+        raise FileNotFoundError(
+            f"Missing reportSlices directory for time {time_name}; checked: "
+            + ", ".join(str(p) for p in candidate_bases)
+        )
+
+    merged_vtk = base / f"{tag}.vtk"
+    split_t_vtk = base / f"T_{tag}.vtk"
+    split_u_vtk = base / f"U_{tag}.vtk"
+    split_w_vtk = base / f"w_{tag}.vtk"
+
+    if merged_vtk.exists():
+        x_t, y_t, t_k = read_vtk_field(merged_vtk, "T")
+        x_u, y_u, u = read_vtk_field(merged_vtk, "U")
+        _, _, w_kgkg = read_vtk_field(merged_vtk, "w")
+    elif split_t_vtk.exists() and split_u_vtk.exists() and split_w_vtk.exists():
+        x_t, y_t, t_k = read_vtk_field(split_t_vtk, "T")
+        x_u, y_u, u = read_vtk_field(split_u_vtk, "U")
+        _, _, w_kgkg = read_vtk_field(split_w_vtk, "w")
+    else:
+        raise FileNotFoundError(
+            f"Missing OpenFOAM slice vtk for {tag} under {base}; expected either {merged_vtk.name} or T/U/w split files"
+        )
+
     if t_k.shape[0] != u.shape[0] or t_k.shape[0] != w_kgkg.shape[0]:
         raise ValueError("T, U, w sample sizes do not match")
 
@@ -425,67 +590,73 @@ def build_openfoam_grids(case_dir: Path, time_name: str, z_m: float) -> Dict[str
     if rh_vtk.exists():
         _, _, rh = read_vtk_field(rh_vtk, "RH")
     else:
-        p = 101325.0
-        rh = rh_from_q_t_p(q=w_kgkg, t_k=t_k, p_pa=p) * 100.0
+        rh = rh_from_q_t_p(q=w_kgkg, t_k=t_k, p_pa=101325.0) * 100.0
         rh_mode = "from_w_local"
 
-    xu = np.unique(x)
-    yu = np.unique(y)
-    nx = xu.size
-    ny = yu.size
+    foam = quantize_openfoam_slice(x, y, t_c, ws_xy, ws_3d, rh, q_gkg)
 
-    t_grid = np.full((ny, nx), np.nan, dtype=float)
-    wsxy_grid = np.full((ny, nx), np.nan, dtype=float)
-    ws3d_grid = np.full((ny, nx), np.nan, dtype=float)
-    rh_grid = np.full((ny, nx), np.nan, dtype=float)
-    q_grid = np.full((ny, nx), np.nan, dtype=float)
+    foam["T_c"] = _screen_range(foam["T_c"], -50.0, 80.0, include_low=False)
+    foam["RH_pct"] = _screen_range(foam["RH_pct"], 0.0, 100.0, include_high=True)
+    foam["WS_xy"] = _screen_range(foam["WS_xy"], 0.0, 80.0)
+    foam["WS_3d"] = _screen_range(foam["WS_3d"], 0.0, 80.0)
+    foam["q_gkg"] = _screen_range(foam["q_gkg"], 0.0, 50.0)
 
-    x_to_i = {v: i for i, v in enumerate(xu)}
-    y_to_j = {v: j for j, v in enumerate(yu)}
-    for xi, yi, tv, wxy, w3d, rv, qv in zip(x, y, t_c, ws_xy, ws_3d, rh, q_gkg):
-        i = x_to_i[xi]
-        j = y_to_j[yi]
-        t_grid[j, i] = tv
-        wsxy_grid[j, i] = wxy
-        ws3d_grid[j, i] = w3d
-        rh_grid[j, i] = rv
-        q_grid[j, i] = qv
+    foam["rh_mode"] = np.array([rh_mode])
+    return foam
 
-    t_grid = np.where((t_grid > -50) & (t_grid < 80), t_grid, np.nan)
-    rh_grid = np.where((rh_grid >= 0) & (rh_grid <= 100), rh_grid, np.nan)
-    wsxy_grid = np.where((wsxy_grid >= 0) & (wsxy_grid < 80), wsxy_grid, np.nan)
-    ws3d_grid = np.where((ws3d_grid >= 0) & (ws3d_grid < 80), ws3d_grid, np.nan)
-    q_grid = np.where((q_grid >= 0) & (q_grid < 50), q_grid, np.nan)
 
-    return {
-        "T_c": t_grid,
-        "WS_xy": wsxy_grid,
-        "WS_3d": ws3d_grid,
-        "RH_pct": rh_grid,
-        "q_gkg": q_grid,
-        "x": xu,
-        "y": yu,
-        "rh_mode": np.array([rh_mode]),
-    }
+def interpolate_small_holes(
+    field: np.ndarray,
+    valid_target: np.ndarray,
+    max_radius: int = 1,
+    min_neighbors: int = 3,
+    max_hole_neighbors: int = 8,
+) -> tuple[np.ndarray, np.ndarray]:
+    filled = field.copy()
+    mask = np.zeros_like(valid_target, dtype=bool)
+    ny, nx = field.shape
+    for j in range(ny):
+        for i in range(nx):
+            if np.isfinite(field[j, i]) or not valid_target[j, i]:
+                continue
+            vals: list[float] = []
+            total_candidates = 0
+            for dj in range(-max_radius, max_radius + 1):
+                for di in range(-max_radius, max_radius + 1):
+                    if dj == 0 and di == 0:
+                        continue
+                    jj = j + dj
+                    ii = i + di
+                    if 0 <= jj < ny and 0 <= ii < nx:
+                        total_candidates += 1
+                        if np.isfinite(field[jj, ii]):
+                            vals.append(float(field[jj, ii]))
+            if len(vals) >= min_neighbors and total_candidates <= max_hole_neighbors:
+                filled[j, i] = float(np.mean(vals))
+                mask[j, i] = True
+    return filled, mask
 
 
 def compare_on_overlap(
     envi: Dict[str, np.ndarray], foam: Dict[str, np.ndarray]
 ) -> Dict[str, Dict[str, float | np.ndarray]]:
-    # Align by top-left overlap size; both are regular dx=dy=4m grids.
     ny = min(envi["T_c"].shape[0], foam["T_c"].shape[0])
     nx = min(envi["T_c"].shape[1], foam["T_c"].shape[1])
 
     out: Dict[str, Dict[str, float | np.ndarray]] = {}
-    # Wind speed is compared against ENVI Wind Speed scalar
+    envi_valid_target = np.isfinite(envi["T_c"][:ny, :nx]) & np.isfinite(envi["RH_pct"][:ny, :nx]) & np.isfinite(envi["WS"][:ny, :nx]) & np.isfinite(envi["q_gkg"][:ny, :nx])
+    out["interp_masks"] = {}
+
     for key in ("T_c", "RH_pct", "q_gkg"):
         a = envi[key][:ny, :nx]
-        b = foam[key][:ny, :nx]
+        b_raw = foam[key][:ny, :nx]
         if key == "T_c":
             if np.isfinite(np.nanmedian(a)) and np.nanmedian(a) > 150:
                 a = a - 273.15
-            if np.isfinite(np.nanmedian(b)) and np.nanmedian(b) > 150:
-                b = b - 273.15
+            if np.isfinite(np.nanmedian(b_raw)) and np.nanmedian(b_raw) > 150:
+                b_raw = b_raw - 273.15
+        b, interp_mask = interpolate_small_holes(b_raw, envi_valid_target)
+        out["interp_masks"][key] = interp_mask
         m = np.isfinite(a) & np.isfinite(b)
         diff = np.full_like(a, np.nan, dtype=float)
         diff[m] = b[m] - a[m]
@@ -499,11 +670,22 @@ def compare_on_overlap(
             bias = float("nan")
             rmse = float("nan")
 
-        out[key] = {"envi": a, "foam": b, "diff": diff, "mae": mae, "bias": bias, "rmse": rmse}
+        out[key] = {
+            "envi": a,
+            "foam": b,
+            "foam_raw": b_raw,
+            "diff": diff,
+            "mae": mae,
+            "bias": bias,
+            "rmse": rmse,
+            "valid_overlap_cells": float(np.count_nonzero(m)),
+        }
 
     a_ws = envi["WS"][:ny, :nx]
     for ws_key in ("WS_xy", "WS_3d"):
-        b_ws = foam[ws_key][:ny, :nx]
+        b_raw = foam[ws_key][:ny, :nx]
+        b_ws, interp_mask = interpolate_small_holes(b_raw, envi_valid_target)
+        out["interp_masks"][ws_key] = interp_mask
         m = np.isfinite(a_ws) & np.isfinite(b_ws)
         diff = np.full_like(a_ws, np.nan, dtype=float)
         diff[m] = b_ws[m] - a_ws[m]
@@ -515,16 +697,25 @@ def compare_on_overlap(
             mae = float("nan")
             bias = float("nan")
             rmse = float("nan")
-        out[ws_key] = {"envi": a_ws, "foam": b_ws, "diff": diff, "mae": mae, "bias": bias, "rmse": rmse}
+        out[ws_key] = {
+            "envi": a_ws,
+            "foam": b_ws,
+            "foam_raw": b_raw,
+            "diff": diff,
+            "mae": mae,
+            "bias": bias,
+            "rmse": rmse,
+            "valid_overlap_cells": float(np.count_nonzero(m)),
+        }
 
     out["shape"] = {"ny": float(ny), "nx": float(nx)}
     return out
-
 
 def save_plots(
     comp: Dict[str, Dict[str, float | np.ndarray]], out_png: Path, z_label: str
 ) -> None:
     import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
 
     fig, axes = plt.subplots(4, 3, figsize=(14, 18), constrained_layout=True)
     items = [
@@ -533,6 +724,150 @@ def save_plots(
         ("WS_xy", "Wind Speed |U_xy| (m/s)"),
         ("q_gkg", "Specific humidity (g/kg)"),
     ]
+
+    value_cmap = plt.cm.get_cmap("viridis").copy()
+    value_cmap.set_bad(color="#ffffff")
+    diff_cmap = plt.cm.get_cmap("coolwarm").copy()
+    diff_cmap.set_bad(color="#ffffff")
+    hole_cmap = ListedColormap(["#00000000", "#ff00ff"])
+    hole_cmap.set_bad(color="#00000000")
+    hole_norm_vmin = 0
+    hole_norm_vmax = 1
+
+    foam_valid_all = np.isfinite(comp["T_c"]["foam"]) & np.isfinite(comp["RH_pct"]["foam"]) & np.isfinite(comp["WS_xy"]["foam"]) & np.isfinite(comp["q_gkg"]["foam"])
+    foam_raw_valid_all = np.isfinite(comp["T_c"]["foam_raw"]) & np.isfinite(comp["RH_pct"]["foam_raw"]) & np.isfinite(comp["WS_xy"]["foam_raw"]) & np.isfinite(comp["q_gkg"]["foam_raw"])
+    unresolved_holes = (~foam_valid_all & foam_raw_valid_all).astype(int)
+    raw_invalid = (~foam_raw_valid_all).astype(int)
+    unresolved_holes = unresolved_holes.astype(float)
+    unresolved_holes[unresolved_holes == 0] = np.nan
+    raw_invalid = raw_invalid.astype(float)
+    raw_invalid[raw_invalid == 0] = np.nan
+    unresolved_or_raw_holes = np.where(np.isnan(unresolved_holes), raw_invalid, unresolved_holes)
+    unresolved_or_raw_holes = np.where(np.isfinite(unresolved_or_raw_holes), 1.0, np.nan)
+    interp_union = np.zeros_like(foam_valid_all, dtype=bool)
+    for mask in comp.get("interp_masks", {}).values():
+        interp_union |= mask
+    interp_overlay = interp_union.astype(float)
+    interp_overlay[interp_overlay == 0] = np.nan
+    unresolved_overlay = (envi_valid := (np.isfinite(comp["T_c"]["envi"]) & np.isfinite(comp["RH_pct"]["envi"]) & np.isfinite(comp["WS_xy"]["envi"]) & np.isfinite(comp["q_gkg"]["envi"]))) & ~foam_valid_all
+    unresolved_overlay = unresolved_overlay.astype(float)
+    unresolved_overlay[unresolved_overlay == 0] = np.nan
+    building_like_mask = (~envi_valid).astype(float)
+    building_like_mask[building_like_mask == 0] = np.nan
+    white_mask_cmap = ListedColormap(["#00000000", "#ffffff"])
+    white_mask_cmap.set_bad(color="#00000000")
+    pink_mask_cmap = ListedColormap(["#00000000", "#ff00ff"])
+    pink_mask_cmap.set_bad(color="#00000000")
+    white_mask_vmin = 0
+    white_mask_vmax = 1
+    pink_mask_vmin = 0
+    pink_mask_vmax = 1
+    del envi_valid
+
+    from matplotlib import colormaps
+    value_cmap = colormaps.get_cmap("viridis").copy()
+    value_cmap.set_bad(color="#ffffff")
+    diff_cmap = colormaps.get_cmap("coolwarm").copy()
+    diff_cmap.set_bad(color="#ffffff")
+    hole_cmap = pink_mask_cmap
+    hole_norm_vmin = 0
+    hole_norm_vmax = 1
+    white_overlay = building_like_mask
+    pink_overlay = unresolved_overlay
+    interp_mask_overlay = interp_overlay
+    white_overlay_cmap = white_mask_cmap
+    pink_overlay_cmap = pink_mask_cmap
+    interp_overlay_cmap = ListedColormap(["#00000000", "#00ffff"])
+    interp_overlay_cmap.set_bad(color="#00000000")
+    interp_overlay_vmin = 0
+    interp_overlay_vmax = 1
+    white_overlay_vmin = 0
+    white_overlay_vmax = 1
+    pink_overlay_vmin = 0
+    pink_overlay_vmax = 1
+    _ = unresolved_or_raw_holes
+
+    white_mask = white_overlay
+    pink_mask = pink_overlay
+    interp_mask = interp_mask_overlay
+    white_mask_cmap = white_overlay_cmap
+    pink_mask_cmap = pink_overlay_cmap
+    interp_mask_cmap = interp_overlay_cmap
+    white_mask_vmin = white_overlay_vmin
+    white_mask_vmax = white_overlay_vmax
+    pink_mask_vmin = pink_overlay_vmin
+    pink_mask_vmax = pink_overlay_vmax
+    interp_mask_vmin = interp_overlay_vmin
+    interp_mask_vmax = interp_overlay_vmax
+
+    del foam_valid_all, foam_raw_valid_all, raw_invalid, unresolved_holes, unresolved_or_raw_holes, interp_union, interp_overlay, unresolved_overlay, building_like_mask
+    del white_overlay, pink_overlay, interp_mask_overlay, white_overlay_cmap, pink_overlay_cmap, interp_overlay_cmap
+    del white_overlay_vmin, white_overlay_vmax, pink_overlay_vmin, pink_overlay_vmax, interp_overlay_vmin, interp_overlay_vmax
+    del hole_cmap, hole_norm_vmin, hole_norm_vmax
+
+    value_cmap = colormaps.get_cmap("viridis").copy()
+    value_cmap.set_bad(color="#ffffff")
+    diff_cmap = colormaps.get_cmap("coolwarm").copy()
+    diff_cmap.set_bad(color="#ffffff")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    from matplotlib.colors import ListedColormap as _ListedColormapUnused
+    del _ListedColormapUnused
+
     for r, (k, title) in enumerate(items):
         a = comp[k]["envi"]
         b = comp[k]["foam"]
@@ -542,22 +877,89 @@ def save_plots(
         vmin = np.nanpercentile(np.concatenate([a[np.isfinite(a)], b[np.isfinite(b)]]), 2)
         vmax = np.nanpercentile(np.concatenate([a[np.isfinite(a)], b[np.isfinite(b)]]), 98)
 
-        im0 = axes[r, 0].imshow(a, origin="lower", cmap="viridis", vmin=vmin, vmax=vmax)
+        im0 = axes[r, 0].imshow(a, origin="lower", cmap=value_cmap, vmin=vmin, vmax=vmax)
         axes[r, 0].set_title(f"ENVI {z_label} {title}")
+        axes[r, 0].imshow(white_mask, origin="lower", cmap=white_mask_cmap, vmin=white_mask_vmin, vmax=white_mask_vmax)
         plt.colorbar(im0, ax=axes[r, 0], fraction=0.046)
 
-        im1 = axes[r, 1].imshow(b, origin="lower", cmap="viridis", vmin=vmin, vmax=vmax)
-        axes[r, 1].set_title(f"OpenFOAM {z_label} {title}")
+        im1 = axes[r, 1].imshow(b, origin="lower", cmap=value_cmap, vmin=vmin, vmax=vmax)
+        interp_count = int(np.count_nonzero(comp["interp_masks"].get(k, np.zeros_like(b, dtype=bool))))
+        axes[r, 1].set_title(f"OpenFOAM {z_label} {title} (interp {interp_count})")
+        axes[r, 1].imshow(white_mask, origin="lower", cmap=white_mask_cmap, vmin=white_mask_vmin, vmax=white_mask_vmax)
+        axes[r, 1].imshow(pink_mask, origin="lower", cmap=pink_mask_cmap, vmin=pink_mask_vmin, vmax=pink_mask_vmax)
         plt.colorbar(im1, ax=axes[r, 1], fraction=0.046)
 
         dlim = np.nanpercentile(np.abs(d[np.isfinite(d)]), 98) if np.any(np.isfinite(d)) else 1.0
-        im2 = axes[r, 2].imshow(d, origin="lower", cmap="coolwarm", vmin=-dlim, vmax=dlim)
+        im2 = axes[r, 2].imshow(d, origin="lower", cmap=diff_cmap, vmin=-dlim, vmax=dlim)
         axes[r, 2].set_title(f"Diff (OpenFOAM - ENVI)")
+        axes[r, 2].imshow(white_mask, origin="lower", cmap=white_mask_cmap, vmin=white_mask_vmin, vmax=white_mask_vmax)
+        axes[r, 2].imshow(pink_mask, origin="lower", cmap=pink_mask_cmap, vmin=pink_mask_vmin, vmax=pink_mask_vmax)
         plt.colorbar(im2, ax=axes[r, 2], fraction=0.046)
+
+        if r == 0:
+            axes[r, 1].imshow(interp_mask, origin="lower", cmap=interp_mask_cmap, vmin=interp_mask_vmin, vmax=interp_mask_vmax, alpha=0.35)
+            axes[r, 1].text(0.01, 0.01, "white=building/invalid ENVI, pink=unresolved OF hole, cyan=interpolated cells", transform=axes[r, 1].transAxes, fontsize=7, color="black", bbox={"facecolor": "white", "alpha": 0.7, "edgecolor": "none"})
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=180)
     plt.close(fig)
+
+    mask_fig, mask_axes = plt.subplots(1, 3, figsize=(14, 5), constrained_layout=True)
+    foam_valid = np.isfinite(comp["T_c"]["foam"]) & np.isfinite(comp["RH_pct"]["foam"]) & np.isfinite(comp["WS_xy"]["foam"]) & np.isfinite(comp["q_gkg"]["foam"])
+    envi_valid = np.isfinite(comp["T_c"]["envi"]) & np.isfinite(comp["RH_pct"]["envi"]) & np.isfinite(comp["WS_xy"]["envi"]) & np.isfinite(comp["q_gkg"]["envi"])
+    overlap_valid = foam_valid & envi_valid
+    mask_cmap = ListedColormap(["#ffffff", "#000000"])
+    for ax, mask, title in (
+        (mask_axes[0], foam_valid, f"OpenFOAM valid mask {z_label}"),
+        (mask_axes[1], envi_valid, f"ENVI valid mask {z_label}"),
+        (mask_axes[2], overlap_valid, f"Overlap valid mask {z_label}"),
+    ):
+        im = ax.imshow(mask.astype(int), origin="lower", cmap=mask_cmap, vmin=0, vmax=1)
+        ax.set_title(title)
+        plt.colorbar(im, ax=ax, fraction=0.046, ticks=[0, 1])
+    mask_png = out_png.with_name(out_png.stem + "_valid_mask.png")
+    mask_fig.savefig(mask_png, dpi=180)
+    plt.close(mask_fig)
+
+    nan_fig, nan_axes = plt.subplots(1, 2, figsize=(10, 5), constrained_layout=True)
+    nan_only = np.isfinite(envi_valid.astype(float))
+    foam_nan = (~foam_valid).astype(int)
+    overlap_gap = (envi_valid & ~foam_valid).astype(int)
+    for ax, mask, title in (
+        (nan_axes[0], foam_nan, f"OpenFOAM NaN cells {z_label}"),
+        (nan_axes[1], overlap_gap, f"ENVI-valid / OF-missing {z_label}"),
+    ):
+        im = ax.imshow(mask, origin="lower", cmap=ListedColormap(["#ffffff", "#ff00ff"]), vmin=0, vmax=1)
+        ax.set_title(title)
+        plt.colorbar(im, ax=ax, fraction=0.046, ticks=[0, 1])
+    nan_png = out_png.with_name(out_png.stem + "_nan_mask.png")
+    nan_fig.savefig(nan_png, dpi=180)
+    plt.close(nan_fig)
+
+    print(f"[OK] Valid mask ({z_label}): {mask_png}")
+    print(f"[OK] NaN mask ({z_label}): {nan_png}")
+
+    return mask_png, nan_png
+
+def summarize_nan_masks(
+    comp: Dict[str, Dict[str, float | np.ndarray]]
+) -> Dict[str, int]:
+    foam_valid = np.isfinite(comp["T_c"]["foam"]) & np.isfinite(comp["RH_pct"]["foam"]) & np.isfinite(comp["WS_xy"]["foam"]) & np.isfinite(comp["q_gkg"]["foam"])
+    foam_raw_valid = np.isfinite(comp["T_c"]["foam_raw"]) & np.isfinite(comp["RH_pct"]["foam_raw"]) & np.isfinite(comp["WS_xy"]["foam_raw"]) & np.isfinite(comp["q_gkg"]["foam_raw"])
+    envi_valid = np.isfinite(comp["T_c"]["envi"]) & np.isfinite(comp["RH_pct"]["envi"]) & np.isfinite(comp["WS_xy"]["envi"]) & np.isfinite(comp["q_gkg"]["envi"])
+    overlap_gap_raw = envi_valid & ~foam_raw_valid
+    overlap_gap_filled = envi_valid & ~foam_valid
+    interp_total = 0
+    for mask in comp.get("interp_masks", {}).values():
+        interp_total += int(np.count_nonzero(mask))
+    return {
+        "foam_missing_cells_raw": int(np.count_nonzero(~foam_raw_valid)),
+        "envi_valid_of_missing_cells_raw": int(np.count_nonzero(overlap_gap_raw)),
+        "foam_valid_cells_filled": int(np.count_nonzero(foam_valid)),
+        "envi_valid_of_missing_cells_filled": int(np.count_nonzero(overlap_gap_filled)),
+        "interp_total_cells": interp_total,
+    }
+
 
 
 def append_summary_section(
@@ -581,7 +983,19 @@ def append_summary_section(
     zch = float(envi_meta["z_center_high_m"][0])
     za = float(envi_meta["z_alpha"][0])
     rot = float(envi_meta["model_rotation_deg"][0])
+    compare_domain = str(envi_meta["compare_domain"][0])
+    valid_air_cells = int(envi_meta["valid_air_cells"][0])
+    valid_veg_cells = int(envi_meta["valid_vegetation_cells"][0])
+    valid_compare_cells = int(envi_meta["valid_compare_cells"][0])
     rh_mode = str(foam_meta["rh_mode"][0])
+    raw_points = int(foam_meta["raw_points"][0])
+    filled_cells = int(foam_meta["filled_cells"][0])
+    fill_ratio = float(foam_meta["fill_ratio"][0])
+    duplicate_cells = int(foam_meta["duplicate_cells"][0])
+    grid_dx = float(foam_meta["grid_dx_m"][0])
+    grid_dy = float(foam_meta["grid_dy_m"][0])
+    foam_nx = int(np.asarray(foam_meta["x"]).size)
+    foam_ny = int(np.asarray(foam_meta["y"]).size)
     rh_note = (
         "OpenFOAM RH from RH_*.vtk"
         if rh_mode == "direct"
@@ -593,7 +1007,12 @@ def append_summary_section(
 - Overlap window: `{nx} x {ny}`
 - RH source: {rh_note}
 - ENVI vertical interpolation: low={zcl:.3f} m, high={zch:.3f} m, alpha={za:.3f}
+- ENVI compare domain: `{compare_domain}` (`air={valid_air_cells}`, `vegetation={valid_veg_cells}`, `total={valid_compare_cells}`)
 - ENVI model_rotation: {rot:.5f} deg ({'applied' if args.apply_model_rotation else 'not applied'})
+- OpenFOAM quantized grid: `{foam_nx} x {foam_ny}` at `{grid_dx:.1f} x {grid_dy:.1f} m`
+- OpenFOAM raw points / filled cells: `{raw_points} / {filled_cells}` (fill ratio `{fill_ratio:.4f}`)
+- OpenFOAM duplicate quantized cells: `{duplicate_cells}`
+- Valid overlap cells: `T={int(comp["T_c"]["valid_overlap_cells"])}`, `RH={int(comp["RH_pct"]["valid_overlap_cells"])}`, `WS={int(comp["WS_xy"]["valid_overlap_cells"])}`, `q={int(comp["q_gkg"]["valid_overlap_cells"])}`
 
 ### Error statistics (OpenFOAM - ENVI)
 | Variable | MAE | Bias | RMSE | Unit |
@@ -633,6 +1052,7 @@ def write_combined_summary(
     txt += """
 ## Notes
 - Bias sign: `Bias > 0` means OpenFOAM is higher than ENVI.
+- Default ENVI compare domain is physically plausible `air + vegetation` cells; building/interior placeholders are excluded.
 - ENVI temperature uses **potential air temperature** from the AT file (see EDX `name_variables`).
 - OpenFOAM wind speed is reported as both **horizontal** \\(|U_{xy}|\\) and **3D** \\(|U|\\); ENVI “Wind Speed” is the reported scalar wind.
 - Specific humidity: ENVI in g/kg; OpenFOAM `w` converted with `*1000`.
@@ -664,11 +1084,19 @@ def main() -> None:
         envi["z_target_m"] = np.array([float(envi_z_m)], dtype=np.float64)
         foam = build_openfoam_grids(args.foam_case, args.foam_time, float(foam_z_m))
         comp = compare_on_overlap(envi, foam)
+        mask_png = None
+        nan_png = None
         if not args.no_plots:
-            save_plots(comp, out_png, z_label=z_label)
+            mask_png, nan_png = save_plots(comp, out_png, z_label=z_label)
+        nan_stats = summarize_nan_masks(comp)
         append_summary_section(comp, sections, args, envi, foam, z_target_m=foam_z_m)
+        sections.append(
+            f"- Raw OF missing cells: `{nan_stats['foam_missing_cells_raw']}`; raw ENVI-valid but OF-missing cells: `{nan_stats['envi_valid_of_missing_cells_raw']}`; filled OF valid cells: `{nan_stats['foam_valid_cells_filled']}`; filled ENVI-valid but OF-missing cells: `{nan_stats['envi_valid_of_missing_cells_filled']}`; interpolated cell count (sum across variables): `{nan_stats['interp_total_cells']}`\n"
+        )
         if not args.no_plots:
             figure_names.append(str(out_png.resolve()))
+            figure_names.append(str(mask_png.resolve()))
+            figure_names.append(str(nan_png.resolve()))
             print(f"[OK] Figure ({z_label}): {out_png}")
 
     write_combined_summary(sections, out_md, args, figure_names)
@@ -677,4 +1105,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

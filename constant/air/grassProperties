@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     |                                                 |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant/air";
+    object      grassProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+grassModel      simpleGrass;
+grass           true;
+solverFreq      1;
+
+simpleGrassCoeffs
+{
+    grassPatches    (ground);
+    nEvapSides      1;
+    Cd              0.2;
+    beta            0.78;
+    betaLW          0.83;
+    LAI             1.0;
+    l               0.1;
+    albedoSoil      0.2366;
+    emissivitySoil  0.95;
+    rs              200;
+    ra              -1;
+    debug           0;
+}
+
+residualControl
+{
+    Tg              1e-8;
+}
+
+// ************************************************************************* //

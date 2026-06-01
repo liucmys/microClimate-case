@@ -65,15 +65,34 @@ def run_chain(
     skip_second_fa: bool = False,
     skip_calc_lai: bool = False,
     serial_veg_vfg: bool = False,
+    serial_fa: bool = False,
 ) -> int:
     bashrc = Path(os.environ.get("HOME", "/home/leezai")) / "OpenFOAM" / "OpenFOAM-12" / "etc" / "bashrc"
+    if serial_fa:
+        fa_cmd = (
+            "runApplication faceAgglomerate -region vegetation\n"
+            "runApplication decomposePar -region vegetation\n"
+        )
+    else:
+        fa_cmd = (
+            "runApplication decomposePar -region vegetation\n"
+            f"runParallel -np {rad_np} faceAgglomerate -region vegetation\n"
+            "reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vfdbg.pre 2>&1\n"
+        )
     second_fa = (
         ""
         if skip_second_fa
-        else """
+        else (
+            """
 rm -f log.faceAgglomerate
-runParallel faceAgglomerate -region vegetation
+runApplication faceAgglomerate -region vegetation
 """
+            if serial_fa
+            else f"""
+rm -f log.faceAgglomerate
+runParallel -np {rad_np} faceAgglomerate -region vegetation
+"""
+        )
     )
     calc_lai = "" if skip_calc_lai else "runApplication calcLAI -region air\n"
     vfg = (
@@ -83,7 +102,7 @@ rm -rf processor*
 runApplication viewFactorsGen -region vegetation
 """
         if serial_veg_vfg
-        else "runParallel viewFactorsGen -region vegetation\n"
+        else f"runParallel -np {rad_np} viewFactorsGen -region vegetation\n"
     )
     cmd = f"""
 set +e
@@ -94,13 +113,14 @@ if [ -z "${{WM_PROJECT_DIR:-}}" ]; then echo "OpenFOAM env not loaded"; exit 1; 
 cd '{case}'
 [ -f ./case_config.env ] && . ./case_config.env
 export START_TIME="${{START_TIME:-25200}}"
-python3 scripts/tune_radiation_decompose_np.py {rad_np}
+python3 scripts/tune_radiation_decompose_np.py {rad_np} system/vegetation/decomposeParDict
+python3 scripts/tune_radiation_decompose_np.py {rad_np} system/decomposeParDict
 rm -rf processor*
 rm -f log.decomposePar log.faceAgglomerate log.calcLAI log.viewFactorsGen
-runApplication decomposePar -region vegetation
-runParallel faceAgglomerate -region vegetation
-reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vfdbg.pre 2>&1
-{calc_lai}{second_fa}
+rm -f "${{START_TIME}}/vegetation/facesAgglomeration" "${{START_TIME}}/vegetation/facesAgglomeration.gz"
+rm -f constant/vegetation/facesAgglomeration constant/vegetation/facesAgglomeration.gz
+rm -f 0/vegetation/facesAgglomeration 0/vegetation/facesAgglomeration.gz
+{fa_cmd}{calc_lai}{second_fa}
 {vfg}
 """
     p = subprocess.run(["bash", "-lc", cmd], cwd=str(case))
@@ -111,21 +131,22 @@ def main() -> int:
     case = Path(__file__).resolve().parent.parent
     vf = case / "system" / "vegetation" / "viewFactorsDict"
     bak = case / "system" / "vegetation" / "viewFactorsDict.debug_bak"
-    dp_bak = case / "system" / "decomposeParDict.debug_bak"
+    dp = case / "system" / "vegetation" / "decomposeParDict"
+    dp_bak = case / "system" / "vegetation" / "decomposeParDict.debug_bak"
 
     shutil.copy2(vf, bak)
-    shutil.copy2(case / "system" / "decomposeParDict", dp_bak)
+    shutil.copy2(dp, dp_bak)
 
     print(f"[vf-smoke] case={case}", flush=True)
 
-    # hid, label, rad_np, b_nf, b_ang, ground_nf, atv_nf, atv_ang, top_nf, skip2, skip_lai, serial_veg_vfg
+    # hid, label, rad_np, b_nf, b_ang, ground_nf, atv_nf, atv_ang, top_nf, skip2, skip_lai, serial_veg_vfg, serial_fa
     variants = [
-        ("H4", "np8_parallel_vfg_baseline", 8, 800, 10.0, None, None, None, None, False, False, False),
-        ("H17", "reconstruct_then_serial_vfg", 8, 800, 10.0, None, None, None, None, False, False, True),
+        ("H4", "np8_parallel_vfg_baseline", 8, 800, 10.0, None, None, None, None, False, False, False, False),
+        ("H17", "serial_fa_reconstruct_serial_vfg", 8, 800, 10.0, None, None, None, None, False, False, True, True),
     ]
 
     h17_failed = False
-    for hid, label, rad_np, b_nf, b_ang, g_nf, atv_nf, atv_ang, top_nf, skip2, skip_lai, serial_vfg in variants:
+    for hid, label, rad_np, b_nf, b_ang, g_nf, atv_nf, atv_ang, top_nf, skip2, skip_lai, serial_vfg, serial_fa in variants:
         shutil.copy2(bak, vf)
         patch_vf_block(vf, "buildings", b_nf, b_ang)
         if g_nf is not None:
@@ -135,7 +156,8 @@ def main() -> int:
         if top_nf is not None:
             patch_vf_block(vf, "top", int(top_nf), 10.0)
         print(
-            f"[vf-smoke] {hid} {label} radNp={rad_np} serialVegVFG={serial_vfg} skipSecondFA={skip2} skipCalcLAI={skip_lai}",
+            f"[vf-smoke] {hid} {label} radNp={rad_np} serialVegVFG={serial_vfg} serialFA={serial_fa} "
+            f"skipSecondFA={skip2} skipCalcLAI={skip_lai}",
             flush=True,
         )
         rc = run_chain(
@@ -144,6 +166,7 @@ def main() -> int:
             skip_second_fa=skip2,
             skip_calc_lai=skip_lai,
             serial_veg_vfg=serial_vfg,
+            serial_fa=serial_fa,
         )
         fa_fatal = parse_fa_fatal(case)
         fatal = parse_vfg_fatal(case)
@@ -155,11 +178,11 @@ def main() -> int:
             f"vfg_line={fatal.get('fatalLine')!r}",
             flush=True,
         )
-        shutil.copy2(dp_bak, case / "system" / "decomposeParDict")
+        shutil.copy2(dp_bak, dp)
 
     shutil.copy2(bak, vf)
     bak.unlink(missing_ok=True)
-    shutil.copy2(dp_bak, case / "system" / "decomposeParDict")
+    shutil.copy2(dp_bak, dp)
     dp_bak.unlink(missing_ok=True)
     subprocess.run(["bash", "-lc", f"rm -rf '{case}/processor*'"], check=False)
     print("[vf-smoke] restored viewFactorsDict + decomposeParDict; done", flush=True)

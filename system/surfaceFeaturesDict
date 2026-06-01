@@ -14,7 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-surfaces ("buildings_repaired.stl" "trees_simplified.stl");
+surfaces ("buildings_from_inx_candidate.stl" "trees_simplified.stl");
 
 #includeEtc "caseDicts/surface/surfaceFeaturesDict.cfg"
 

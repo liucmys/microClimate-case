@@ -16,57 +16,53 @@ FoamFile
 
 // Write agglomeration as a volScalarField with calculated boundary values
 writeFacesAgglomeration   true;
-writeViewFactorMatrix   true;
+writeViewFactorMatrix     false;
 
-//Debug option
-debug                     1;
-
-//Dump connectivity rays
+debug                     0;
 dumpRays                  false;
 
 maxDynListLength 500000000;
 
 skyPosVector    (0 0 1);
 
-// Per patch (wildcard possible) the coarsening level
 west
 {
-    nFacesInCoarsestLevel     200;
+    nFacesInCoarsestLevel     50;
     featureAngle              10;
 }
 east
 {
-    nFacesInCoarsestLevel     200;
+    nFacesInCoarsestLevel     50;
     featureAngle              10;
 }
 north
 {
-    nFacesInCoarsestLevel     200;
+    nFacesInCoarsestLevel     50;
     featureAngle              10;
 }
 south
 {
-    nFacesInCoarsestLevel     200;
+    nFacesInCoarsestLevel     50;
     featureAngle              10;
 }
 top
 {
-    nFacesInCoarsestLevel     500;
+    nFacesInCoarsestLevel     100;
     featureAngle              10;
 }
 ground
 {
-    nFacesInCoarsestLevel     5000;
+    nFacesInCoarsestLevel     500;
     featureAngle              10;
 }
 buildings
 {
-    nFacesInCoarsestLevel     8000;
+    nFacesInCoarsestLevel     500;
     featureAngle              10;
 }
 air_to_vegetation
 {
-    nFacesInCoarsestLevel     2000;
+    nFacesInCoarsestLevel     300;
     featureAngle              150;
 }
 

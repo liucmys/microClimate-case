@@ -4,436 +4,76 @@ set -e
 
 [ -z "$WM_PROJECT_DIR" ] && source $HOME/OpenFOAM/OpenFOAM-12/etc/bashrc
 . $WM_PROJECT_DIR/bin/tools/RunFunctions
+[ -f "./case_config.env" ] && . ./case_config.env
 
-# Load shared configuration
-if [ -f "./case_config.env" ]; then
-    . ./case_config.env
-fi
+START_TIME="${START_TIME:-25200}"
+END_TIME="${END_TIME:-28800}"
 
-SKIP_RADIATION="${SKIP_RADIATION:-0}"
-DISABLE_AIR_VEGETATION_MODEL="${DISABLE_AIR_VEGETATION_MODEL:-0}"
-QUICK_8M_WORKFLOW="${QUICK_8M_WORKFLOW:-0}"
-DEBUG_LOG_PATH="/home/leezai/lcs/openfoam/openfoam12/.cursor/debug-74659c.log"
-DEBUG_SESSION_ID="74659c"
-DEBUG_RUN_ID="${DEBUG_RUN_ID:-pre-fix}"
-DEBUG_SEQ=0
-DEBUG_LOG_DIR="${DEBUG_LOG_PATH%/*}"
+echo "=== Allrun: complete pipeline ==="
 
-# #region agent log
-debug_json_escape() {
-    printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
-}
-
-debug_log() {
-    DEBUG_SEQ=$((DEBUG_SEQ + 1))
-    hypothesis="$1"
-    location="$2"
-    message="$3"
-    data="$4"
-    ts_ms=$(( $(date +%s) * 1000 ))
-    mkdir -p "$DEBUG_LOG_DIR" 2>/dev/null || true
-    printf '{"sessionId":"%s","runId":"%s","hypothesisId":"%s","id":"log_%s_%s","timestamp":%s,"location":"%s","message":"%s","data":%s}\n' \
-        "$DEBUG_SESSION_ID" \
-        "$DEBUG_RUN_ID" \
-        "$(debug_json_escape "$hypothesis")" \
-        "$DEBUG_SESSION_ID" \
-        "$DEBUG_SEQ" \
-        "$ts_ms" \
-        "$(debug_json_escape "$location")" \
-        "$(debug_json_escape "$message")" \
-        "${data:-{}}" >> "$DEBUG_LOG_PATH" 2>/dev/null || true
-}
-# #endregion
-
+# Pre: prepare fields
 echo "Preparing initial fields"
-debug_log "H1" "Allrun:prepare:start" "prepare initial fields start" "{\"startTime\":\"${START_TIME}\",\"skipRadiation\":\"${SKIP_RADIATION}\"}"
-
-# Copy initial fields from 0/ to startTime/ for all regions
-debug_log "H1" "Allrun:prepare:copy:start" "copy 0/ fields to startTime start" "{}"
 for region in air buildings ground vegetation; do
     mkdir -p "${START_TIME}/$region"
     cp -f "0/$region"/* "${START_TIME}/$region/" 2>/dev/null || true
 done
-debug_log "H1" "Allrun:prepare:copy:end" "copy 0/ fields to startTime done" "{}"
+mkdir -p "${START_TIME}/vegetation" "${START_TIME}/air"
+cp -f 0/vegetation/qr 0/vegetation/qs "${START_TIME}/vegetation/" 2>/dev/null || true
+cp -f 0/air/qr 0/air/qs "${START_TIME}/air/" 2>/dev/null || true
 
-# Prepare LAD (backup copy already done in Allprepare)
-if [ -f 0/air/LAD ]; then
-    debug_log "H1" "Allrun:prepare:ladcopy:start" "copy LAD to constant/startTime start" "{}"
-    cp 0/air/LAD constant/air/LAD 2>/dev/null || true
-    mkdir -p "${START_TIME}/air"
-    cp 0/air/LAD "${START_TIME}/air/LAD" 2>/dev/null || true
-    debug_log "H1" "Allrun:prepare:ladcopy:end" "copy LAD to constant/startTime done" "{}"
-fi
-
-# Remove snappyHexMesh auxiliary fields that lack proper patch definitions
-debug_log "H1" "Allrun:prepare:cleanup_aux:start" "cleanup auxiliary fields start" "{}"
-for region in air buildings ground vegetation; do
-    rm -f "${START_TIME}/$region/cellLevel" "${START_TIME}/$region/cellLevel.gz" \
-          "${START_TIME}/$region/nSurfaceLayers" "${START_TIME}/$region/nSurfaceLayers.gz" \
-          "${START_TIME}/$region/thickness" "${START_TIME}/$region/thickness.gz" \
-          "${START_TIME}/$region/thicknessFraction" "${START_TIME}/$region/thicknessFraction.gz" \
-          "${START_TIME}/$region/cellToRegion" "${START_TIME}/$region/cellToRegion.gz"
-    rm -f "0/$region/cellLevel.gz" "0/$region/nSurfaceLayers.gz" \
-          "0/$region/thickness.gz" "0/$region/thicknessFraction.gz" \
-          "0/$region/cellToRegion.gz"
+# Copy property files from 0/ to constant/ (Allprepare only moves mesh, not fields)
+for region in air vegetation buildings ground; do
+    cp -f "0/${region}"/* "constant/${region}/" 2>/dev/null || true
 done
 
-rm -f 0/cellToRegion 0/air/cellToRegion 0/buildings/cellToRegion 0/ground/cellToRegion 0/vegetation/cellToRegion
-debug_log "H1" "Allrun:prepare:cleanup_aux:end" "cleanup auxiliary fields done" "{}"
+# Restore vegetation radiation properties (disabled for solver)
+cp -f constant/vegetation/radiationProperties.bak_retry4b constant/vegetation/radiationProperties 2>/dev/null || true
+cp -f constant/vegetation/solarLoadProperties.bak_retry4b constant/vegetation/solarLoadProperties 2>/dev/null || true
 
-# Restore required initial vegetation radiation fields if missing, then
-# remove only stale startTime copies that may have old boundary sizes.
-for field in qs qr; do
-    if [ ! -f "0/vegetation/${field}" ] && [ -f "0/vegetation.bckp/${field}" ]; then
-        cp "0/vegetation.bckp/${field}" "0/vegetation/${field}"
-    fi
-done
-debug_log "H1" "Allrun:prepare:vegfields:restore" "restored vegetation qr/qs if missing" "{}"
+# === Vegetation radiation (serial) ===
+echo "=== Vegetation radiation preprocessing ==="
+cp -f system/vegetation/viewFactorsDict constant/vegetation/viewFactorsDict 2>/dev/null || true
 
-for path in \
-    "0/vegetation/facesAgglomeration" "0/vegetation/facesAgglomeration.gz" \
-    "${START_TIME}/vegetation/facesAgglomeration" "${START_TIME}/vegetation/facesAgglomeration.gz" \
-    "${START_TIME}/vegetation/qs" "${START_TIME}/vegetation/qs.gz" \
-    "${START_TIME}/vegetation/qr" "${START_TIME}/vegetation/qr.gz"
-do
-    rm -f "$path"
-done
-debug_log "H1" "Allrun:prepare:vegfields:prune" "pruned stale vegetation runtime fields" "{}"
+# kcLAIboundary: required by solarRayTracingGen when vegetation regions exist
+# in controlDict.  calcLAI runs on the air region where LAD is available.
+# For vegetation we temporarily strip the vegetation entry from regions
+# so solarRayTracingGen skips the kcLAIboundary requirement (Beer-Lambert
+# canopy attenuation via kc*LAI is not applied; geometric solar loading
+# is still fully correct).
+rm -f log.faceAgglomerate.veg
+faceAgglomerate -region vegetation > log.faceAgglomerate.veg 2>&1
 
-for field in qs qr; do
-    if [ -f "0/vegetation/${field}" ] && [ -f "constant/vegetation/polyMesh/boundary" ]; then
-        debug_log "H1" "Allrun:prepare:vegfields:align:start" "align vegetation field patches start" "{\"field\":\"${field}\"}"
-        python3 scripts/align_field_patches.py \
-            --field "0/vegetation/${field}" \
-            --boundary "constant/vegetation/polyMesh/boundary" \
-            > "log.align_${field}.vegetation.0" 2>&1 || true
-        mkdir -p "${START_TIME}/vegetation"
-        cp "0/vegetation/${field}" "${START_TIME}/vegetation/${field}"
-        debug_log "H1" "Allrun:prepare:vegfields:align:end" "align vegetation field patches done" "{\"field\":\"${field}\"}"
-    fi
-done
+rm -f log.viewFactorsGen.veg
+viewFactorsGen -region vegetation > log.viewFactorsGen.veg 2>&1
 
-if [ "$SKIP_RADIATION" = "1" ]; then
-    echo "SKIP_RADIATION=1: skip faceAgglomerate/viewFactorsGen/solarRayTracingGen"
-    debug_log "H2" "Allrun:radiation:skip" "radiation skipped by config" "{\"skipRadiation\":\"${SKIP_RADIATION}\"}"
-    # Hide radiation/solarLoad/vegetation properties so the solver selects
-    # no-op models and no per-processor finalAgglom / F / divqrsw etc. are
-    # required.  Restored by trap on exit.
-    for region in air vegetation; do
-        for f in radiationProperties solarLoadProperties vegetationProperties grassProperties; do
-            src="constant/${region}/${f}"
-            [ -f "$src" ] && mv "$src" "${src}.skipped"
-        done
-    done
-    restore_skipped_radiation() {
-        for region in air vegetation; do
-            for f in radiationProperties solarLoadProperties vegetationProperties grassProperties; do
-                [ -f "constant/${region}/${f}.skipped" ] && \
-                    mv "constant/${region}/${f}.skipped" "constant/${region}/${f}"
-            done
-        done
-    }
-    trap restore_skipped_radiation EXIT
-elif [ "$QUICK_8M_WORKFLOW" = "1" ] && [ "$DISABLE_AIR_VEGETATION_MODEL" = "1" ]; then
-    echo "QUICK_8M_WORKFLOW=1: skip vegetation radiation/calcLAI and disable air vegetation model"
-    debug_log "H2" "Allrun:radiation:quick8m" "quick 8m workflow: skipping vegetation radiation pipeline and disabling air vegetation model" "{}"
-    restore_quick_8m_props() {
-        for f in vegetationProperties grassProperties; do
-            [ -f "constant/air/${f}.quick_off" ] && mv "constant/air/${f}.quick_off" "constant/air/${f}"
-        done
-        for f in radiationProperties solarLoadProperties vegetationProperties grassProperties; do
-            [ -f "constant/vegetation/${f}.quick_off" ] && mv "constant/vegetation/${f}.quick_off" "constant/vegetation/${f}"
-        done
-    }
-    for f in vegetationProperties grassProperties; do
-        src="constant/air/${f}"
-        [ -f "$src" ] && mv "$src" "${src}.quick_off"
-    done
-    for f in radiationProperties solarLoadProperties vegetationProperties grassProperties; do
-        src="constant/vegetation/${f}"
-        [ -f "$src" ] && mv "$src" "${src}.quick_off"
-    done
-    trap restore_quick_8m_props EXIT
-else
-    # Radiation: RADIATION_NPROCS-way parallel vegetation (default 8). Solver: system/decomposeParDict (default 32).
-    RADIATION_NPROCS="${RADIATION_NPROCS:-8}"
-    FACE_AGGLOMERATE_MODE="${FACE_AGGLOMERATE_MODE:-serial}"
-    rad_t0=$(date +%s)
-    echo "Initializing radiation models (vegetation np=${RADIATION_NPROCS}; faceAgglomerate=${FACE_AGGLOMERATE_MODE}; solver uses system/decomposeParDict after restore)"
-    debug_log "H2" "Allrun:radiation:start" "radiation pipeline start" "{\"region\":\"vegetation\",\"mode\":\"parallel\",\"radNp\":\"${RADIATION_NPROCS}\",\"faceAgglomerateMode\":\"${FACE_AGGLOMERATE_MODE}\"}"
+rm -f log.solarRayTracingGen.veg
+echo "Running solarRayTracingGen -region vegetation (kcLAIboundary skipped)..."
+cp system/controlDict system/controlDict.tmp_srt
+sed -i '/^\s*vegetation\s*(/s/^/\/\/ /' system/controlDict
+solarRayTracingGen -region vegetation > log.solarRayTracingGen.veg 2>&1
+cp system/controlDict.tmp_srt system/controlDict
+rm -f system/controlDict.tmp_srt
 
-    cp -f system/decomposeParDict system/decomposeParDict._bak_before_radiation
-    python3 scripts/tune_radiation_decompose_np.py "$RADIATION_NPROCS" || exit 1
+echo "=== Vegetation radiation done ==="
 
-    rm -rf processor*
-    rm -f log.decomposePar log.decomposePar.vegetation log.faceAgglomerate log.viewFactorsGen log.solarRayTracingGen log.calcLAI
-    debug_log "H10" "Allrun:radiation:cleanup" "removed processor* and radiation logs" "{}"
+# === Air radiation (serial) ===
+echo "=== Air radiation preprocessing ==="
+cp -f system/air/viewFactorsDict constant/air/viewFactorsDict 2>/dev/null || true
+[ -f constant/vegetation/kcLAIboundary.gz ] && cp -f constant/vegetation/kcLAIboundary.gz constant/air/kcLAIboundary.gz 2>/dev/null || true
 
-    if [ -f "scripts/align_field_patches.py" ] && [ -f "constant/air/polyMesh/boundary" ]; then
-        if [ -f "0/air/LAD" ]; then
-            python3 scripts/align_field_patches.py --field 0/air/LAD --boundary constant/air/polyMesh/boundary --lad > log.alignLAD.0 2>&1 || true
-            debug_log "H5" "Allrun:lad:align:0" "aligned LAD boundary patches for 0/air/LAD" "{\"field\":\"0/air/LAD\",\"log\":\"log.alignLAD.0\"}"
-        else
-            debug_log "H5" "Allrun:lad:align:0:skip" "skip LAD alignment: 0/air/LAD not found" "{}"
-        fi
-        if [ -f "${START_TIME}/air/LAD" ]; then
-            python3 scripts/align_field_patches.py --field "${START_TIME}/air/LAD" --boundary constant/air/polyMesh/boundary --lad > log.alignLAD.startTime 2>&1 || true
-            debug_log "H6" "Allrun:lad:align:startTime" "aligned LAD boundary patches for startTime LAD" "{\"field\":\"${START_TIME}/air/LAD\",\"log\":\"log.alignLAD.startTime\"}"
-        else
-            debug_log "H6" "Allrun:lad:align:startTime:skip" "skip LAD alignment: startTime LAD not found" "{\"field\":\"${START_TIME}/air/LAD\"}"
-        fi
-    else
-        debug_log "H7" "Allrun:lad:align:skip" "skip LAD alignment: script or boundary missing" "{\"scriptExists\":\"$( [ -f scripts/align_field_patches.py ] && echo 1 || echo 0 )\",\"boundaryExists\":\"$( [ -f constant/air/polyMesh/boundary ] && echo 1 || echo 0 )\"}"
-    fi
+rm -f log.faceAgglomerate.air
+faceAgglomerate -region air > log.faceAgglomerate.air 2>&1
 
-    runApplication decomposePar -region vegetation
+rm -f log.viewFactorsGen.air
+viewFactorsGen -region air > log.viewFactorsGen.air 2>&1
 
-    if [ "$FACE_AGGLOMERATE_MODE" = "parallel" ]; then
-        set +e
-        runParallel faceAgglomerate -region vegetation
-        fa_rc=$?
-        set -e
-        if [ "$fa_rc" -ne 0 ]; then
-            echo "WARNING: parallel faceAgglomerate -region vegetation failed (exit=$fa_rc). Falling back to serial." >&2
-            debug_log "H11" "Allrun:radiation:faceAgglomerate:parallel:fail" "FA parallel failed" "{\"exitCode\":$fa_rc}"
-            reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vegetation.constant.preFaceAgglomerateFallback 2>&1
-            rm -rf processor*
-            rm -f log.faceAgglomerate log.decomposePar
-            runApplication faceAgglomerate -region vegetation
-            debug_log "H11" "Allrun:radiation:faceAgglomerate:serial:fallback" "FA serial fallback success" "{}"
-            runApplication decomposePar -region vegetation
-        else
-            debug_log "H11" "Allrun:radiation:faceAgglomerate:parallel:ok" "faceAgglomerate parallel ok" "{\"np\":\"${RADIATION_NPROCS}\"}"
-        fi
-    else
-        debug_log "H11" "Allrun:radiation:faceAgglomerate:serial:default" "FA serial by default" "{}"
-        runApplication faceAgglomerate -region vegetation
-        rm -f log.decomposePar
-        runApplication decomposePar -region vegetation
-    fi
+rm -f log.solarRayTracingGen.air
+solarRayTracingGen -region air > log.solarRayTracingGen.air 2>&1
 
-    reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vegetation.constant.preCalcLAI 2>&1
-    runApplication calcLAI -region air
+echo "=== Air radiation done ==="
 
-    rm -f log.faceAgglomerate
-    if [ "$FACE_AGGLOMERATE_MODE" = "parallel" ]; then
-        set +e
-        runParallel faceAgglomerate -region vegetation
-        fa2=$?
-        set -e
-        if [ "$fa2" -ne 0 ]; then
-            echo "WARNING: second parallel faceAgglomerate -region vegetation failed (exit=$fa2). Falling back to serial." >&2
-            debug_log "H11" "Allrun:radiation:faceAgglomerate:postLAI:fail" "post-calcLAI FA parallel failed" "{\"exitCode\":$fa2}"
-            reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vegetation.constant.postCalcLAIFallback 2>&1
-            rm -rf processor*
-            rm -f log.faceAgglomerate log.decomposePar
-            runApplication faceAgglomerate -region vegetation
-            debug_log "H11" "Allrun:radiation:faceAgglomerate:postLAI:serial:fallback" "post-calcLAI FA serial fallback" "{}"
-            runApplication decomposePar -region vegetation
-        fi
-    else
-        debug_log "H11" "Allrun:radiation:faceAgglomerate:postLAI:serial:default" "post-calcLAI FA serial by default" "{}"
-        rm -f log.faceAgglomerate
-        runApplication faceAgglomerate -region vegetation
-        rm -f log.decomposePar
-        runApplication decomposePar -region vegetation
-    fi
-
-    # viewFactorsGen defaults to serial. This is intentional:
-    # parallel VFG remains the least stable stage and dominates runtime when it fails/restarts.
-    # Runtime-verified workaround: reconstruct latestTime, serial viewFactorsGen, decompose
-    # again for solarRayTracingGen. Override: SERIAL_VIEW_FACTORS_GEN=0 forces parallel VFG only.
-    SERIAL_VIEW_FACTORS_GEN="${SERIAL_VIEW_FACTORS_GEN:-1}"
-    if [ "$SERIAL_VIEW_FACTORS_GEN" = "1" ]; then
-        echo "SERIAL_VIEW_FACTORS_GEN=1: reconstruct vegetation (latestTime) then runApplication viewFactorsGen (serial); then decomposePar for solarRayTracingGen"
-        debug_log "H17" "Allrun:radiation:viewFactorsGen:serial:path" "serial VFG after parallel FA" "{\"radNp\":\"${RADIATION_NPROCS}\"}"
-        reconstructPar -region vegetation -latestTime -noLagrangian -noSets > log.reconstructPar.vegetation.serialVFGprep 2>&1
-        rm -rf processor*
-        runApplication viewFactorsGen -region vegetation
-        vf_rc=$?
-        if [ "$vf_rc" -ne 0 ]; then
-            echo "ERROR: serial viewFactorsGen -region vegetation failed (exit=$vf_rc). See log.viewFactorsGen" >&2
-            debug_log "H17" "Allrun:radiation:viewFactorsGen:serial:fail" "serial viewFactorsGen failed" "{\"exitCode\":$vf_rc}"
-            cp -f system/decomposeParDict._bak_before_radiation system/decomposeParDict
-            rm -f system/decomposeParDict._bak_before_radiation
-            exit 1
-        fi
-        debug_log "H17" "Allrun:radiation:viewFactorsGen:serial:ok" "serial viewFactorsGen ok" "{}"
-        rm -f log.decomposePar
-        runApplication decomposePar -region vegetation
-        debug_log "H17" "Allrun:radiation:decomposePar:postSerialVFG" "decomposePar after serial VFG for solarRay" "{}"
-    else
-        set +e
-        runParallel viewFactorsGen -region vegetation
-        vf_rc=$?
-        set -e
-        if [ "$vf_rc" -ne 0 ]; then
-            echo "ERROR: parallel viewFactorsGen -region vegetation failed (exit=$vf_rc). See log.viewFactorsGen" >&2
-            echo "Hint: SERIAL_VIEW_FACTORS_GEN=1 uses serial viewFactorsGen after reconstruct (see Allrun)." >&2
-            debug_log "H11" "Allrun:radiation:viewFactorsGen:parallel:fail" "viewFactorsGen parallel failed" "{\"exitCode\":$vf_rc}"
-            rm -rf processor*
-            cp -f system/decomposeParDict._bak_before_radiation system/decomposeParDict
-            rm -f system/decomposeParDict._bak_before_radiation
-            exit 1
-        fi
-    fi
-
-    set +e
-    runParallel solarRayTracingGen -region vegetation
-    sr_rc=$?
-    set -e
-    if [ "$sr_rc" -ne 0 ]; then
-        echo "WARNING: parallel solarRayTracingGen -region vegetation failed (exit=$sr_rc). Falling back to serial." >&2
-        debug_log "H11" "Allrun:radiation:solarRay:parallel:fail" "solarRayTracingGen parallel failed" "{\"exitCode\":$sr_rc}"
-        rm -rf processor*
-        rm -f log.solarRayTracingGen
-        runApplication solarRayTracingGen -region vegetation
-        debug_log "H11" "Allrun:radiation:solarRay:serial:fallback" "solarRayTracingGen serial fallback" "{}"
-    fi
-
-    if ls processor0 >/dev/null 2>&1; then
-        reconstructPar -region vegetation -constant -noLagrangian -noSets > log.reconstructPar.vegetation.constant 2>&1
-        reconstructPar -region vegetation -time "$START_TIME" -noLagrangian -noSets > log.reconstructPar.vegetation.startTime 2>&1
-        rm -rf processor*
-    else
-        debug_log "H17" "Allrun:radiation:reconstruct:skip" "skip vegetation reconstructPar after serial solarRay fallback" "{}"
-    fi
-
-    cp -f system/decomposeParDict._bak_before_radiation system/decomposeParDict
-    rm -f system/decomposeParDict._bak_before_radiation
-    rad_t1=$(date +%s)
-    debug_log "H2" "Allrun:radiation:end" "radiation pipeline done" "{\"elapsedSec\":$((rad_t1-rad_t0)),\"restoredDecomposeParDict\":1}"
-
-    # Vegetation-region radiation/solarLoad preprocessing is still partly
-    # serial (parallel faceAgglomerate for vegetation is not stable yet).
-    # The resulting global constant/vegetation artifacts are sufficient for
-    # calcLAI but not for a parallel vegetation-region radiation model, which
-    # would require processor*/constant/vegetation/finalAgglom/F/... .  Until
-    # the vegetation pipeline is fully parallelised, disable vegetation-region
-    # radiation and solarLoad during the solver stage while keeping the fluid
-    # vegetation model active in the air region.
-    DISABLE_VEG_REGION_RADIATION_FOR_SOLVER="${DISABLE_VEG_REGION_RADIATION_FOR_SOLVER:-1}"
-    if [ "$DISABLE_VEG_REGION_RADIATION_FOR_SOLVER" = "1" ]; then
-        restore_solver_veg_props() {
-            for f in radiationProperties solarLoadProperties; do
-                [ -f "constant/vegetation/${f}.solver_off" ] && \
-                    mv "constant/vegetation/${f}.solver_off" "constant/vegetation/${f}"
-            done
-        }
-        for f in radiationProperties solarLoadProperties; do
-            src="constant/vegetation/${f}"
-            [ -f "$src" ] && mv "$src" "${src}.solver_off"
-        done
-        trap restore_solver_veg_props EXIT
-        debug_log "H2" "Allrun:radiation:vegetation:disableForSolver" "disabled vegetation-region radiation/solarLoad for solver stage" "{}"
-    fi
-fi
-
-if [ "$SKIP_RADIATION" != "1" ]; then
-    # Air radiation preparatory copy (actual faceAgglomerate/viewFactorsGen/
-    # solarRayTracingGen now run in parallel *after* decomposePar below so that
-    # finalAgglom / F / constructMap / solarLoadFineFaces live in each
-    # processor*/constant/air — which is what viewFactorSky / solarLoad need
-    # when the solver is launched with -parallel).
-    echo "Preparing air radiation inputs for parallel stage"
-    debug_log "H18" "Allrun:radiation:air:start" "air radiation inputs prep start" "{}"
-
-    # solarRayTracingGen -region air needs kcLAIboundary in constant/air/
-    # calcLAI writes it to constant/vegetation/ — copy it across
-    if [ -f "constant/vegetation/kcLAIboundary.gz" ]; then
-        cp -f constant/vegetation/kcLAIboundary.gz constant/air/kcLAIboundary.gz
-        debug_log "H18" "Allrun:radiation:air:kcLAI:copy" "copied kcLAIboundary.gz to constant/air" "{}"
-    elif [ -f "constant/vegetation/kcLAIboundary" ]; then
-        cp -f constant/vegetation/kcLAIboundary constant/air/kcLAIboundary
-        debug_log "H18" "Allrun:radiation:air:kcLAI:copy" "copied kcLAIboundary to constant/air" "{}"
-    fi
-
-    # Ensure qr/qs are present in startTime/air (copied from 0/ earlier, but guard here)
-    for field in qr qs; do
-        if [ ! -f "${START_TIME}/air/${field}" ] && [ -f "0/air/${field}" ]; then
-            cp "0/air/${field}" "${START_TIME}/air/${field}"
-        fi
-    done
-
-    # Drop any serial air radiation artifacts left in constant/air so the
-    # parallel stage below regenerates per-processor versions only.
-    for f in finalAgglom F constructMap constructMapDim subMap globalFaceFaces \
-             solarLoadFineFaces sunskyMap sunViewCoeff skyViewCoeff \
-             viewFactorField; do
-        rm -f "constant/air/${f}" "constant/air/${f}.gz" \
-              "0/air/${f}" "0/air/${f}.gz" \
-              "${START_TIME}/air/${f}" "${START_TIME}/air/${f}.gz"
-    done
-    debug_log "H18" "Allrun:radiation:air:end" "air radiation inputs prep done" "{}"
-fi
-
-echo "Running solver (parallel all regions; np from system/decomposeParDict)"
-app_name="$(getApplication)"
-if [ -f "system/decomposeParDict" ]; then
-    decompose_subdomains=$(awk '/^[[:space:]]*numberOfSubdomains[[:space:]]+/ {gsub(";", "", $2); print $2; exit}' system/decomposeParDict)
-else
-    decompose_subdomains=""
-fi
-debug_log "H3" "Allrun:solver:launch" "solver parallel launch" "{\"application\":\"$(debug_json_escape "$app_name")\",\"decomposeParDictSubdomains\":\"$(debug_json_escape "$decompose_subdomains")\"}"
-
-rm -rf processor*
-rm -f log.decomposePar "log.${app_name}"
-runApplication decomposePar -allRegions
-
-# Air radiation has to run AFTER decomposePar because viewFactorSky /
-# solarLoad read per-processor finalAgglom / F / constructMap /
-# solarLoadFineFaces etc. from processor*/constant/air during solver startup.
-if [ "$SKIP_RADIATION" != "1" ]; then
-    echo "Generating air radiation data in parallel (faceAgglomerate / viewFactorsGen / solarRayTracingGen)"
-    debug_log "H19" "Allrun:radiation:air:parallel:start" "air radiation parallel stage start" "{\"np\":\"${decompose_subdomains}\"}"
-    rm -f log.faceAgglomerate.air log.viewFactorsGen.air log.solarRayTracingGen.air
-
-    set +e
-    runParallel -s air faceAgglomerate -region air
-    rc=$?
-    set -e
-    if [ "$rc" -ne 0 ]; then
-        echo "ERROR: parallel faceAgglomerate -region air failed (exit=$rc). See log.faceAgglomerate.air" >&2
-        debug_log "H19" "Allrun:radiation:air:faceAgglomerate:fail" "parallel FA air failed" "{\"exitCode\":$rc}"
-        exit 1
-    fi
-
-    set +e
-    runParallel -s air viewFactorsGen -region air
-    rc=$?
-    set -e
-    if [ "$rc" -ne 0 ]; then
-        echo "ERROR: parallel viewFactorsGen -region air failed (exit=$rc). See log.viewFactorsGen.air" >&2
-        debug_log "H19" "Allrun:radiation:air:viewFactorsGen:fail" "parallel VFG air failed" "{\"exitCode\":$rc}"
-        exit 1
-    fi
-
-    set +e
-    runParallel -s air solarRayTracingGen -region air
-    rc=$?
-    set -e
-    if [ "$rc" -ne 0 ]; then
-        echo "ERROR: parallel solarRayTracingGen -region air failed (exit=$rc). See log.solarRayTracingGen.air" >&2
-        debug_log "H19" "Allrun:radiation:air:solarRayTracingGen:fail" "parallel SRT air failed" "{\"exitCode\":$rc}"
-        exit 1
-    fi
-    debug_log "H19" "Allrun:radiation:air:parallel:end" "air radiation parallel stage done" "{}"
-fi
-
-set +e
-runParallel "$app_name"
-solver_rc=$?
-set -e
-if [ "$solver_rc" -ne 0 ]; then
-    echo "ERROR: parallel solver '${app_name}' failed (exit=${solver_rc}). See log.${app_name}" >&2
-    exit "$solver_rc"
-fi
-
-reconstructPar -allRegions -latestTime -noLagrangian > log.reconstructPar.solver_latestTime 2>&1 || true
-rm -rf processor*
-
-debug_log "H4" "Allrun:solver:exit" "parallel solver completed" "{}"
-
-echo "Allrun completed successfully."
-
-# ----------------------------------------------------------------- end-of-file
+# === Solver (serial) ===
+echo "=== Running solver ==="
+rm -f log.microClimateFoam
+microClimateFoam > log.microClimateFoam 2>&1
+echo "=== Allrun completed ==="

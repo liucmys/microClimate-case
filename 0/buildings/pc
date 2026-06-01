@@ -53,8 +53,7 @@ boundaryField
     
     buildings_to_air
     {
-        type            compressible::CFDHAMsolidMoistureCoupledImpermeable;
-        value           uniform -1e7;
+        type            zeroGradient;
     }
     interior
     {

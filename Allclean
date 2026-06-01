@@ -47,5 +47,7 @@ rm -f 0/*.gz
 
 rm -rf ./constant/extendedFeatureEdgeMesh
 rm -f ./constant/triSurface/*.eMesh*
+rm -rf exports
+rm -rf analysis_*
 
 # ----------------------------------------------------------------- end-of-file

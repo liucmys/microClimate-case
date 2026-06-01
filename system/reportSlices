@@ -1,0 +1,84 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+
+reportSlices
+{
+    type                surfaces;
+    libs                ("libsampling.so");
+    region              air;
+    writeControl        writeTime;
+    interpolationScheme cellPoint;
+    surfaceFormat       vtk;
+    fields              (U T w);
+
+    surfaces
+    (
+        z1p5
+        {
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            pointAndNormalDict
+            {
+                point       (0 0 1.5);
+                normal      (0 0 1);
+            }
+            interpolate     true;
+            triangulate     false;
+        }
+        z2
+        {
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            pointAndNormalDict
+            {
+                point       (0 0 2.0);
+                normal      (0 0 1);
+            }
+            interpolate     true;
+            triangulate     false;
+        }
+        z10
+        {
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            pointAndNormalDict
+            {
+                point       (0 0 10.0);
+                normal      (0 0 1);
+            }
+            interpolate     true;
+            triangulate     false;
+        }
+        z100
+        {
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            pointAndNormalDict
+            {
+                point       (0 0 100.0);
+                normal      (0 0 1);
+            }
+            interpolate     true;
+            triangulate     false;
+        }
+        z150
+        {
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            pointAndNormalDict
+            {
+                point       (0 0 150.0);
+                normal      (0 0 1);
+            }
+            interpolate     true;
+            triangulate     false;
+        }
+    );
+}
+
+// ************************************************************************* //

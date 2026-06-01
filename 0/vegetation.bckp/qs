@@ -47,11 +47,7 @@ boundaryField
     }
     ground
     {
-        type            solarLoadRadiationViewFactor;
-        albedoMode      lookup;
-        albedo          uniform 0.2;
-        qso             uniform 0;
-        value           uniform 0;
+        type            zeroGradient;
     }
     north
     {
@@ -71,11 +67,7 @@ boundaryField
     }
     buildings
     {
-        type            solarLoadRadiationViewFactor;
-        albedoMode      lookup;
-        albedo          uniform 0.4;
-        qso             uniform 0;
-        value           uniform 0;
+        type            zeroGradient;
     }
     air_to_vegetation
     {

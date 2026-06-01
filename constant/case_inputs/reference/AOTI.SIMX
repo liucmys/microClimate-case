@@ -1,0 +1,42 @@
+<ENVI-MET_Datafile>
+<Header>
+<filetype>SIMX</filetype>
+<version>2</version>
+<revisiondate>25.02.2025 14:12:36</revisiondate>
+<remark></remark>
+<checksum>0</checksum>
+<encryptionlevel>0</encryptionlevel>
+</Header>
+  <mainData>
+     <simName> AOTI8-5.5 </simName>
+     <INXFile> AOTI.INX </INXFile>
+     <filebaseName> AOTI8-5.5 </filebaseName>
+     <outDir>  </outDir>
+     <startDate> 09.11.2024 </startDate>
+     <startTime> 07:00:00 </startTime>
+     <simDuration> 1 </simDuration>
+     <windSpeed> 5.50000 </windSpeed>
+     <windDir> 35.00000 </windDir>
+     <z0> 0.01000 </z0>
+     <T_H> 293.00000 </T_H>
+     <Q_H> 7.32000 </Q_H>
+     <Q_2m> 65.00000 </Q_2m>
+     <windLimit> 5.00000 </windLimit>
+     <windAccuracy> standard </windAccuracy>
+     <scenario>  </scenario>
+  </mainData>
+  <FullForcing>
+     <fileName> QUANYUNHUI-REVIEW-A.FOX </fileName>
+     <forceT> 1 </forceT>
+     <forceQ> 0 </forceQ>
+     <forceWind> 0 </forceWind>
+     <forcePrecip> 0 </forcePrecip>
+     <forceRadClouds> 1 </forceRadClouds>
+     <nudging> 1 </nudging>
+     <nudgingFactor> 1.00000 </nudgingFactor>
+     <verticalTAir> 0 </verticalTAir>
+  </FullForcing>
+  <Parallel>
+     <CPUdemand> ALL </CPUdemand>
+  </Parallel>
+</ENVI-MET_Datafile>

@@ -1,0 +1,58 @@
+{
+  "schema": "microClimate_v1.layered_lad_meta/v2",
+  "canopyModel": "/home/leezai/lcs/openfoam/openfoam12/microClimate_v1/constant/case_inputs/canopy_model.json",
+  "canopyLayout": "/home/leezai/lcs/openfoam/openfoam12/microClimate_v1/constant/case_inputs/canopy_layout.csv",
+  "fallbackUniformLad": 0.921505376344086,
+  "ladSource": "stl",
+  "treeModelStl": "/home/leezai/lcs/openfoam/openfoam12/microClimate_v1/constant/triSurface/trees_simplified.stl",
+  "grassModelStl": "/home/leezai/lcs/openfoam/openfoam12/microClimate_v1/constant/triSurface/grass_simpleplants_0100XX_0p5m.stl",
+  "grassCode": "0100XX",
+  "grassZ1": 0.5,
+  "grassLad": 0.3,
+  "mode": "stl_layers",
+  "n_nonzero": 37448,
+  "mean_nonzero": 0.4736052659688101,
+  "max": 1.02,
+  "tree_stl_masked_cells": 99636,
+  "grass_stl_masked_cells": 4460,
+  "tree_layers": [
+    {
+      "z0_m": 2.0,
+      "z1_m": 3.0,
+      "lad": 0.78,
+      "cells": 12690
+    },
+    {
+      "z0_m": 3.0,
+      "z1_m": 4.0,
+      "lad": 1.02,
+      "cells": 14046
+    },
+    {
+      "z0_m": 4.0,
+      "z1_m": 5.0,
+      "lad": 1.01,
+      "cells": 25791
+    },
+    {
+      "z0_m": 5.0,
+      "z1_m": 6.0,
+      "lad": 0.9500000000000002,
+      "cells": 17355
+    },
+    {
+      "z0_m": 6.0,
+      "z1_m": 7.0,
+      "lad": 0.7,
+      "cells": 10675
+    },
+    {
+      "z0_m": 7.0,
+      "z1_m": 8.0,
+      "lad": 0.14,
+      "cells": 19079
+    }
+  ],
+  "grass_z1_m": 0.5,
+  "grass_lad": 0.3
+}

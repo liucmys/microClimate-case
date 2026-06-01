@@ -19,15 +19,24 @@ limitT
 {
     type            limitTemperature;
     selectionMode   all;
-    min             250.0;
+    min             240.0;
     max             360.0;
 }
 
 limitp
 {
     type            limitPressure;
-    minFactor       0.8;
-    maxFactor       1.2;
+    p               p_rgh;
+    minFactor       0.9;
+    maxFactor       1.1;
+}
+
+limitU
+{
+    type            limitMag;
+    selectionMode   all;
+    field           U;
+    max             10;
 }
 
 // ************************************************************************* //

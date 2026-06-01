@@ -1,0 +1,2369 @@
+{
+    "fileType": "ENVI-met JSON Forcing File",
+    "metaData": {
+        "fileDescription": "FULL FORCING FOR ENVI-met",
+        "remark": "(Remark)",
+        "version": 4
+    },
+    "locationData": {
+        "name": "<Unknown Location>",
+        "lat": 0,
+        "lon": 0,
+        "timezoneLon": 0,
+        "altitude": 0
+    },
+    "timestepList": [
+        {
+            "date": "2018-07-21",
+            "time": "00:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 442,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301.299987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.7326924236458
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "01:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 441,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301.100006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.978251916295
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "02:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 438,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 17.4871416579985
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "03:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 439,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 17.9473295963669
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "04:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 436,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 300.899993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 17.8427113102176
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "05:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 436,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.1774235655511
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "06:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 21,
+            "swDif": 43,
+            "lwRad": 451,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 17.9757238752465
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "07:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 96,
+            "swDif": 126,
+            "lwRad": 459,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 303
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.3463711653776
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "08:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 247,
+            "swDif": 192,
+            "lwRad": 471,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 304.799987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.0448675880303
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "09:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 330,
+            "swDif": 273,
+            "lwRad": 480,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 306.399993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 16.6170272274917
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "10:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 434,
+            "swDif": 322,
+            "lwRad": 491,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 308.100006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 16.5478940440337
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "11:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 456,
+            "swDif": 357,
+            "lwRad": 496,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 309.399993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 16.2982073927732
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "12:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 528,
+            "swDif": 376,
+            "lwRad": 506,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 310.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 16.7045329730577
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "13:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 482,
+            "swDif": 356,
+            "lwRad": 507,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 311.5
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 15.7848514151034
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "14:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 352,
+            "swDif": 367,
+            "lwRad": 505,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 311.899993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 16.9790231978334
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "15:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 218,
+            "swDif": 332,
+            "lwRad": 499,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 312
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 15.79062812021
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "16:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 186,
+            "swDif": 230,
+            "lwRad": 496,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 311.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 15.9566637114178
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "17:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 113,
+            "swDif": 129,
+            "lwRad": 496,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 311
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 17.3837250919663
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "18:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 31,
+            "swDif": 50,
+            "lwRad": 490,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 310.100006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.0908092889932
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "19:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 482,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 309
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 18.1172613349939
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "20:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 474,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 308.100006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 21.3743631402102
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "21:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 469,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 307.200012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 21.3134412764493
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "22:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 464,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 306.200012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 21.7016510641727
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-07-21",
+            "time": "23:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 462,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 305.299987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 22.3947263265429
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.39999997615814,
+                    "wDirValue": 153
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "00:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 404,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 297.299987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.5336613332677
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "01:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 402,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 296.799987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.5800889922414
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "02:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 400,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 296.399993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.6777139801263
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "03:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 402,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 296.100006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.0012316724816
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "04:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 402,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 295.899993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.3780451822816
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "05:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 402,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 295.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.576208511352
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "06:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 1,
+            "lwRad": 407,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 295.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.9117507870433
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "07:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 1,
+            "swDif": 68,
+            "lwRad": 411,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 296.600006103516
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.3390633606621
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "08:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 8,
+            "swDif": 163,
+            "lwRad": 418,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 297.799987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.4254733026551
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "09:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 35,
+            "swDif": 269,
+            "lwRad": 423,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 299.299987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.6183931669099
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "10:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 49,
+            "swDif": 331,
+            "lwRad": 431,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 300.5
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.7258952582738
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "11:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 58,
+            "swDif": 376,
+            "lwRad": 434,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.066405370138
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "12:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 69,
+            "swDif": 391,
+            "lwRad": 435,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 302.5
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.53999239688708
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "13:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 69,
+            "swDif": 348,
+            "lwRad": 438,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 303
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.56078497350665
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "14:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 30,
+            "swDif": 275,
+            "lwRad": 435,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 303
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.30238537962809
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "15:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 3,
+            "swDif": 161,
+            "lwRad": 432,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 302.5
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.03788753389302
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "16:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 68,
+            "lwRad": 430,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 301.700012207031
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.58705273346481
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "17:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 3,
+            "lwRad": 424,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 300.799987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 9.55156804186958
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "18:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 420,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 300.299987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.6007091494674
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "19:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 420,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 299.799987792969
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.1511124011004
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "20:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 416,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 299.399993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.8908349157319
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "21:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 413,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 298.899993896484
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.5729662954946
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "22:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 411,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 298.5
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 10.9201960854137
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        },
+        {
+            "date": "2018-11-09",
+            "time": "23:00:00",
+            "radSurface": 0,
+            "dataSrc": 7,
+            "swDir": 0,
+            "swDif": 0,
+            "lwRad": 410,
+            "lClouds": -999,
+            "mClouds": -999,
+            "hClouds": -999,
+            "precipitation": 0,
+            "backgrPollutants": {
+                "User": -999,
+                "NO": -999,
+                "NO2": -999,
+                "O3": -999,
+                "PM10": -999,
+                "PM25": -999,
+                "C5H8": -999,
+                "RO2": -999,
+                "HO2": -999
+            },
+            "tProfile": [
+                {
+                    "height": 2,
+                    "value": 298
+                }
+            ],
+            "qProfile": [
+                {
+                    "height": 2,
+                    "value": 11.1775097458753
+                }
+            ],
+            "windProfile": [
+                {
+                    "height": 10,
+                    "wSpdValue": 1.89999997615814,
+                    "wDirValue": 197
+                }
+            ],
+            "pProfile": [
+                {
+                    "height": 2,
+                    "value": 1013.25
+                }
+            ]
+        }
+    ]
+}

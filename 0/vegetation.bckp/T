@@ -23,71 +23,43 @@ boundaryField
 {
     west
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     east
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     north
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     south
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     ground
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     top
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     buildings
     {
-        type            mappedValue;
-        field           T;
-        setAverage      0;
-        average         0;
-        interpolationScheme cell;
+        type            fixedValue;
         value           uniform 285;
     }
     air_to_vegetation
     {
-        type            mappedInternalValue;
-        field           T;
+        type            mappedLeafTemperature;
+        field           Tl;
         setAverage      0;
         average         0;
         interpolationScheme cell;

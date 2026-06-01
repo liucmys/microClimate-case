@@ -24,50 +24,50 @@ debug                     0;
 //Dump connectivity rays
 dumpRays                  false;
 
-maxDynListLength 500000000;
+maxDynListLength 800000000;
 
 skyPosVector    (0 0 1);
 
 // Per patch (wildcard possible) the coarsening level
 west
 {
-    nFacesInCoarsestLevel     50;
+    nFacesInCoarsestLevel     200;
     featureAngle              10;
 }
 east
 {
-    nFacesInCoarsestLevel     50;
+    nFacesInCoarsestLevel     200;
     featureAngle              10;
 }
 north
 {
-    nFacesInCoarsestLevel     50;
+    nFacesInCoarsestLevel     200;
     featureAngle              10;
 }
 south
 {
-    nFacesInCoarsestLevel     50;
+    nFacesInCoarsestLevel     200;
     featureAngle              10;
 }
 top
 {
-    nFacesInCoarsestLevel     80;
-    featureAngle              10;
-}
-ground
-{
     nFacesInCoarsestLevel     500;
-    featureAngle              10;
-}
-buildings
-{
-    nFacesInCoarsestLevel     800;
     featureAngle              10;
 }
 air_to_vegetation
 {
-    nFacesInCoarsestLevel     300;
-    featureAngle              150;
+    nFacesInCoarsestLevel     2000;
+    featureAngle              180;
+}
+ground
+{
+    nFacesInCoarsestLevel     1;   // mappedWall faces disconnected; 1 face/agglom to guarantee manifold
+    featureAngle              180;
+}
+buildings
+{
+    nFacesInCoarsestLevel     1;   // mappedWall faces disconnected; 1 face/agglom to guarantee manifold
+    featureAngle              180;
 }
 
 // ************************************************************************* //

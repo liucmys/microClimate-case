@@ -17,7 +17,7 @@ FoamFile
 
 ddtSchemes
 {
-    default         steadyState;
+    default         Euler;
 }
 
 gradSchemes
@@ -29,8 +29,8 @@ gradSchemes
 divSchemes
 {
     default         none;
-    div(phi,U)      bounded Gauss linearUpwind grad(U);
-    div(phi,h)      bounded Gauss limitedLinear 1;
+    div(phi,U)      bounded Gauss upwind;
+    div(phi,h)      bounded Gauss upwind;
     div(phi,e)      bounded Gauss upwind;
     div(phi,K)      bounded Gauss upwind;
     div(phi,Ekp)    bounded Gauss upwind;

@@ -22,7 +22,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    air;
         samplePatch     ground;
-        matchTolerance  0.01;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }

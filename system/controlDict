@@ -15,7 +15,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     urbanMicroclimateFoam;
+application     microClimateFoam;
 
 startFrom       startTime;  // [AOTI: startTime]
 
@@ -23,13 +23,13 @@ startTime       25200;      // [AOTI: 7:00 AM]
 
 stopAt          endTime;
 
-endTime         25201;
+endTime         28800;
 
-deltaT          1;
+deltaT          60;
 
-writeControl    timeStep;
+writeControl    adjustableRunTime;
 
-writeInterval   1;
+writeInterval   1200;
 
 purgeWrite      0;
 
@@ -56,60 +56,127 @@ regionSolvers
 {
     air
     {
-        solver  urbanMicroclimateFoam;
+        solver  microClimateFoam;
     }
     buildings
     {
-        solver  urbanMicroclimateFoam;
+        solver  microClimateFoam;
     }
     ground
     {
-        solver  urbanMicroclimateFoam;
+        solver  microClimateFoam;
     }
     vegetation
     {
-        solver  urbanMicroclimateFoam;
+        solver  microClimateFoam;
     }
 }
 
 functions
 {
     probes
-    {   
-        // Where to load it from
+    {
         libs            ("libsampling.so");
-
         type            probes;
-
-        // Name of the directory for probe data
         name            probes;
-
-        // Write at same frequency as fields
         writeControl    timeStep;
-        writeInterval   10;  
-
-        // Fields to be probed
-        fields          (T U); 
+        writeInterval   10;
+        fields          (T U);
         region air;
-
         probeLocations
         (
             (100.595 86.3716 2.0)
             (119.398 86.1579 2.0)
         );
-    }    
+    }
+
+    reportSlices
+    {
+        type                surfaces;
+        libs                ("libsampling.so");
+        region              air;
+        writeControl        writeTime;
+        interpolationScheme cellPoint;
+        surfaceFormat       vtk;
+        fields              (U T w);
+        surfaces
+        (
+            z1p5
+            {
+                type            cuttingPlane;
+                planeType       pointAndNormal;
+                pointAndNormalDict
+                {
+                    point       (0 0 1.5);
+                    normal      (0 0 1);
+                }
+                interpolate     true;
+                triangulate     false;
+            }
+            z2
+            {
+                type            cuttingPlane;
+                planeType       pointAndNormal;
+                pointAndNormalDict
+                {
+                    point       (0 0 2.0);
+                    normal      (0 0 1);
+                }
+                interpolate     true;
+                triangulate     false;
+            }
+            z10
+            {
+                type            cuttingPlane;
+                planeType       pointAndNormal;
+                pointAndNormalDict
+                {
+                    point       (0 0 10.0);
+                    normal      (0 0 1);
+                }
+                interpolate     true;
+                triangulate     false;
+            }
+            z100
+            {
+                type            cuttingPlane;
+                planeType       pointAndNormal;
+                pointAndNormalDict
+                {
+                    point       (0 0 100.0);
+                    normal      (0 0 1);
+                }
+                interpolate     true;
+                triangulate     false;
+            }
+            z150
+            {
+                type            cuttingPlane;
+                planeType       pointAndNormal;
+                pointAndNormalDict
+                {
+                    point       (0 0 150.0);
+                    normal      (0 0 1);
+                }
+                interpolate     true;
+                triangulate     false;
+            }
+        );
+    }
 }
 
 //urbanMicroclimateFoam controls
 
 initialSolidTimestepFactor    0.001666667;
 
+solidMode       thermalOnly;
+
 minDeltaT       1E-6;
 
-maxDeltaT       40;  // [AOTI: 40]
+maxDeltaT       60;
 
 minFluidIteration    2;   // [AOTI: 2]
-maxFluidIteration    5;
+maxFluidIteration    12;
 
 pcEqnForm    pc-based; //'pc-based' or 'mixed' - default is 'pc-based'
 

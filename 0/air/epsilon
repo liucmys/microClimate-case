@@ -57,7 +57,9 @@ boundaryField
     
     south
     {
-        #include "$FOAM_CASE/0/air/include/epsilon_bc_air"
+        type            inletOutlet;
+        inletValue      uniform 0.001;
+        value           uniform 0.001;
     }
 
     
@@ -73,7 +75,9 @@ boundaryField
     
     west
     {
-        #include "$FOAM_CASE/0/air/include/epsilon_bc_air"
+        type            inletOutlet;
+        inletValue      uniform 0.001;
+        value           uniform 0.001;
     }
 }
 

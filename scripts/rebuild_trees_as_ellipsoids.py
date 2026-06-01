@@ -171,7 +171,7 @@ def build_from_aoti(args: argparse.Namespace) -> tuple[trimesh.Trimesh, dict]:
         height, width = dims_cache[tree.plant_id]
         cx = (tree.i + 0.5) * args.inDx
         cy = (tree.j + 0.5) * args.inDy
-        base_z = tree.k * args.inDz + args.zOffset
+        base_z = tree.k * args.inDz
         center = np.array([cx, cy, base_z + 0.5 * height], dtype=np.float64)
         radii = np.array([0.5 * width, 0.5 * width, 0.5 * height], dtype=np.float64)
         sphere = trimesh.creation.icosphere(subdivisions=args.subdivisions, radius=1.0)
@@ -192,7 +192,7 @@ def build_from_aoti(args: argparse.Namespace) -> tuple[trimesh.Trimesh, dict]:
         "species_counts": dict(sorted(species_counts.items())),
         "grid_ny": grid_ny,
         "mirror_y": args.mirrorY,
-        "spacing": {"inDx": args.inDx, "inDy": args.inDy, "inDz": args.inDz, "zOffset": args.zOffset},
+        "spacing": {"inDx": args.inDx, "inDy": args.inDy, "inDz": args.inDz},
         "dimensions_by_species": {
             pid: {"height": dims_cache[pid][0], "width": dims_cache[pid][1]}
             for pid in sorted(dims_cache)
@@ -268,7 +268,6 @@ def main() -> int:
     ap.add_argument("--inDx", type=float, default=4.0)
     ap.add_argument("--inDy", type=float, default=4.0)
     ap.add_argument("--inDz", type=float, default=4.0)
-    ap.add_argument("--zOffset", type=float, default=0.0)
     ap.add_argument(
         "--componentsGlob",
         type=str,

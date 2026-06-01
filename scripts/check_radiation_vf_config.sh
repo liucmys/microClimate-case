@@ -10,18 +10,25 @@ if ! command -v foamDictionary >/dev/null 2>&1; then
   exit 2
 fi
 
-d_sys="$(foamDictionary system/vegetation/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
-d_con="$(foamDictionary constant/vegetation/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
+veg_sys="$(foamDictionary system/vegetation/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
+veg_con="$(foamDictionary constant/vegetation/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
+air_sys="$(foamDictionary system/air/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
+air_con="$(foamDictionary constant/air/viewFactorsDict -entry debug -value 2>/dev/null | tr -d '[:space:]')"
 
-if [ "$d_sys" != "0" ] || [ "$d_con" != "0" ]; then
-  echo "FAIL: viewFactorsDict debug must be 0 for quiet logs; got system='$d_sys' constant='$d_con'" >&2
+if [ "$veg_sys" != "0" ] || [ "$veg_con" != "0" ]; then
+  echo "FAIL: vegetation viewFactorsDict debug must be 0; got system='$veg_sys' constant='$veg_con'" >&2
+  exit 1
+fi
+
+if [ "$air_sys" != "0" ] || [ "$air_con" != "0" ]; then
+  echo "FAIL: air viewFactorsDict debug must be 0; got system='$air_sys' constant='$air_con'" >&2
   exit 1
 fi
 
 if ! grep -qE 'SERIAL_VIEW_FACTORS_GEN="\$\{SERIAL_VIEW_FACTORS_GEN:-1\}"' Allrun; then
-  echo "FAIL: Allrun should default SERIAL_VIEW_FACTORS_GEN to 1 (serial VFG path)." >&2
+  echo "FAIL: Allrun should default SERIAL_VIEW_FACTORS_GEN to 1 (serial vegetation VFG path)." >&2
   exit 1
 fi
 
-echo "OK: system+constant viewFactorsDict debug=0; Allrun defaults SERIAL_VIEW_FACTORS_GEN=1"
+echo "OK: vegetation+air viewFactorsDict debug=0; Allrun defaults SERIAL_VIEW_FACTORS_GEN=1"
 exit 0

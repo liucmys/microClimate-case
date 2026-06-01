@@ -22,7 +22,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    buildings;
         samplePatch     buildings_to_air;
-        matchTolerance  0.01;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }
@@ -32,7 +32,7 @@ boundary
         sampleMode      nearest;
         sampleRegion    ground;
         samplePatch     ground_to_air;
-        matchTolerance  0.01;
+        matchTolerance  1.0;
         offsetMode      uniform;
         offset          (0 0 0);
     }

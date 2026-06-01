@@ -191,7 +191,6 @@ def main() -> int:
         default="domain",
         help="Y mirror for trees.stl. Default aligns with buildings (domain center).",
     )
-    ap.add_argument("--zOffset", type=float, default=0.0, help="Global base elevation offset in meters.")
     ap.add_argument(
         "--zClip",
         type=float,
@@ -219,8 +218,6 @@ def main() -> int:
             "--inx",
             str(args.inx),
             "--dedupe",
-            "--zOffset",
-            str(args.zOffset),
             "--outStl",
             str(trees_out),
         ],
@@ -251,8 +248,6 @@ def main() -> int:
             str(scripts / "export_buildings_stl_from_inx.py"),
             "--inx",
             str(args.inx),
-            "--zOffset",
-            str(args.zOffset),
             "--outStl",
             str(tmp_b),
             "--no-mirrorY",
